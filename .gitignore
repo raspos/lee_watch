@@ -1,0 +1,9 @@
+data/raw/
+data/processed/*.parquet
+data/processed/*.duckdb
+models/artifacts/*.bin
+node_modules/
+web/dist/
+__pycache__/
+*.pyc
+.env
