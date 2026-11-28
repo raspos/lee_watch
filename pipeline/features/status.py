@@ -124,8 +124,7 @@ def build_spells(m: pd.DataFrame, nba: pd.DataFrame) -> pd.DataFrame:
             d0, d1 = gs.GAME_DATE.min(), gs.GAME_DATE.max()
             covered = ((s_p.start <= d0) & (s_p.end >= d0)).any() if len(s_p) else False
             if not covered:
-                # end at the last NBA game: extending to June 30 lowered the share of official
-                # call-ups reconstructed as unsigned (84.2% -> 83.1%), so it was not adopted
+                # end at the last NBA game (extension to June 30 was tried and reverted; see changelog)
                 cover.append(dict(PLAYER_ID=pid, start=d0, end=d1, kind="implicit_nba_games",
                                   team=0, closed_by="last_game"))
     sp = pd.concat([sp, pd.DataFrame(cover)], ignore_index=True)

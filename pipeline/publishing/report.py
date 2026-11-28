@@ -87,6 +87,21 @@ def main():
     L.append("## 11. 후보 모형별 백테스트 (walk-forward 2021-22~2024-25 평균)\n")
     L.append(table([[TN[r.target], r.model, f(r.brier), f(r.bss, 3), f(r.logloss), f(r.auc, 3), f(r.prauc, 3), f(r.cal_int, 2), f(r.cal_slope, 2), f(r.p20, 3), f(r.r20, 3)]
                     for r in dev.itertuples()], ["목표", "모형", "Brier", "BSS", "LogLoss", "AUC", "PR-AUC", "보정 절편", "보정 기울기", "P@20", "R@20"]))
+    L.append("\n### 하위 집단별 성능 (투웨이·시즌, 선정 모형 M2, walk-forward 4개 시즌)\n")
+    from sklearn.metrics import brier_score_loss, roc_auc_score
+    dp = pd.read_parquet(CAL / "dev_preds_twS.parquet")
+    dp["grp_exp"] = (dp.nba_games_prior > 0).map({True: "NBA 경험 있음", False: "NBA 경험 없음"})
+    dp["grp_pos"] = dp.POSITION.fillna("?").str.split("-").str[0]
+    dp["grp_age"] = pd.cut(dp.age, [0, 23, 26, 50], labels=["≤23", "24-26", "27+"]).astype(str)
+    dp["grp_time"] = (dp.days_since_start < 60).map({True: "초반(60일 미만)", False: "후반(60일 이상)"})
+    rows = []
+    for col, lab in [("grp_exp", "신규/기존"), ("grp_pos", "포지션"), ("grp_age", "나이"), ("grp_time", "시즌 시점")]:
+        for k, g in dp.groupby(col):
+            if len(g) < 200 or g.y.sum() < 5:
+                continue
+            rows.append([lab, k, len(g), int(g.y.sum()), pc(g.M2.mean()), pc(g.y.mean()), f(brier_score_loss(g.y, g.M2)),
+                         f(brier_score_loss(g.y, g.M0)), f(roc_auc_score(g.y, g.M2), 3)])
+    L.append(table(rows, ["구분", "집단", "n", "사건", "평균 예측", "실제", "Brier M2", "Brier M0", "AUC"]))
     L.append("\nM0 기초율, M1 유사 선수 50명, M2 L2 로지스틱(상호작용 9개), M3 LightGBM, M4 CatBoost, M5 주간 이산시간 생존, M6 경쟁 위험(계약/이탈/유지), M7 앙상블.\n")
     L.append("## 12. 최종 모형 선정 이유\n")
     L.append("사전 규칙: BSS>0, 보정 기울기 0.7~1.3, |보정 절편|<0.5를 통과한 후보 중 Brier 최저, 차이 0.0005 미만이면 더 단순한 모형.\n")

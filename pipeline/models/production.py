@@ -175,6 +175,14 @@ def predict_current():
             lo = np.full(len(S), np.nan); hi = np.full(len(S), np.nan)
             lo[mask] = np.percentile(bs, 5, axis=0); hi[mask] = np.percentile(bs, 95, axis=0)
             out[target + "_lo"] = lo; out[target + "_hi"] = hi
+    # two-way contracts cannot be signed after the deadline
+    past = (S["days_to_deadline"] < 0).values
+    for k in ("twS", "twS_lo", "twS_hi", "tw30", "tw7"):
+        if k in out:
+            out.loc[past, k] = np.nan
+    import hashlib
+    feats = S[T.NUM].round(5).astype(str).agg("|".join, axis=1)
+    out["features_hash"] = [hashlib.sha1(f.encode()).hexdigest()[:12] for f in feats]
     # logical consistency: 7d <= 30d <= season ; two-way <= any contract
     viol = {}
     for a, b in (("tw7", "tw30"), ("tw30", "twS"), ("any7", "any30"), ("any30", "anyS"), ("twS", "anyS"),

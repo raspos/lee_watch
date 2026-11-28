@@ -201,14 +201,14 @@ def main():
         ptype = "live" if (IS_PUBLISHING and is_today) else "reconstructed"
         prev = last_val.get((dd, int(rr.PLAYER_ID)))
         if prev is not None:
-            same = (prev[0] == ptype and np.isclose(prev[1] if prev[1] == prev[1] else -1, rr.twS if rr.twS == rr.twS else -1)
-                    and np.isclose(prev[2] if prev[2] == prev[2] else -1, rr.anyS if rr.anyS == rr.anyS else -1))
+            same = (prev[0] == ptype and np.isclose(prev[1] if prev[1] == prev[1] else -1, round(rr.twS, 6) if rr.twS == rr.twS else -1, atol=2e-6)
+                    and np.isclose(prev[2] if prev[2] == prev[2] else -1, round(rr.anyS, 6) if rr.anyS == rr.anyS else -1, atol=2e-6))
             if same or (prev[0] == "live" and ptype == "reconstructed") or (not is_today and ptype == "reconstructed"):
                 continue
         new_rows.append(dict(generated_at=now.isoformat(), data_date=dd, player_id=int(rr.PLAYER_ID),
                              model_version=rr.model_version, pred_type=ptype,
                              **{k: r(getattr(rr, k, None), 6) for k in ["twS", "twS_lo", "twS_hi", "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30"]},
-                             rank_tw=r(rr.rank_tw, 0), n_pool=int(rr.n_pool), features_hash=""))
+                             rank_tw=r(rr.rank_tw, 0), n_pool=int(rr.n_pool), features_hash=rr.features_hash))
     if new_rows:
         with open(logp, "a", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=cols)
@@ -233,9 +233,16 @@ def main():
     for p in "GFC":
         cur_lee["pos_" + p] = cur_lee.POSITION.fillna("").str.contains(p).astype(int)
 
+    # values shown for past dates come from the permanent log, never from a fresh recomputation
+    pub = {(str(rr.data_date), int(rr.player_id)): rr for rr in log.itertuples()}
+
+    class _V:
+        def __init__(self, rr):
+            self.twS = rr.twS; self.anyS = rr.anyS
+
     def p_at(date):
-        x = lee_p[lee_p.landmark == date]
-        return x.iloc[0] if len(x) else None
+        rr = pub.get((pd.Timestamp(date).strftime("%Y-%m-%d"), LEE))
+        return _V(rr) if rr is not None else None
 
     tg = gl_games[gl_games.season == CURRENT]
     team_names = dict(zip(tg.TEAM_ABBREVIATION, tg.TEAM_NAME))
@@ -313,7 +320,8 @@ def main():
 
     # -------------------------------------------------------------- league pool & board
     latest = preds[preds.landmark == today].copy()
-    prev7 = preds[preds.landmark == today - pd.Timedelta(days=7)][["PLAYER_ID", "twS", "anyS"]].rename(columns={"twS": "tw_prev", "anyS": "any_prev"})
+    d7 = (today - pd.Timedelta(days=7)).strftime("%Y-%m-%d")
+    prev7 = log[log.data_date.astype(str) == d7][["player_id", "twS", "anyS"]].rename(columns={"player_id": "PLAYER_ID", "twS": "tw_prev", "anyS": "any_prev"})
     latest = latest.merge(prev7, on="PLAYER_ID", how="left")
     snap_t = cur[cur.landmark == today].set_index("PLAYER_ID")
     board = []

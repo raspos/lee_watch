@@ -102,7 +102,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
           )}
           <div className="sb-sub">
             <div><b>{validated ? pct(l?.anyS) : "—"}</b><span>{tr(lang, "NBA 계약(모든 형태)", "Any NBA contract")}</span></div>
-            <div><b>{validated ? pct(l?.debutS) : "—"}</b><span>{tr(lang, "NBA 데뷔 출전", "NBA debut")}</span></div>
+            <div><b>{validated ? pct(l?.debutS) : "—"}</b><span>{tr(lang, "NBA 데뷔 출전(참고치)", "NBA debut (indicative)")}</span></div>
             <div><b>{validated ? pct(l?.tw30, 1) : "—"}</b><span>{tr(lang, "30일 내 투웨이", "Two-way in 30 days")}</span></div>
           </div>
           <div className="sb-foot">
@@ -290,8 +290,17 @@ function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
 function why(g: Game, lang: Lang) {
   if (g.tw_post == null) return "";
   if (g.tw_pre == null) return tr(lang, "시즌 첫 경기 — 이 경기부터 확률 계산이 시작됩니다.", "Season opener — the odds start here.");
-  const top = (g.contrib || []).filter((c) => c.pp != null).sort((a, b) => Math.abs(b.pp!) - Math.abs(a.pp!));
-  const up = top.find((c) => (c.pp || 0) > 0); const dn = top.find((c) => (c.pp || 0) < 0);
+  // sentence level: fold recent / season / shooting sample / interactions into one "performance" group
+  const PERF = new Set(["recent", "season", "shooting_sample", "interaction"]);
+  const agg: Record<string, { ko: string; en: string; pp: number }> = {};
+  for (const c of g.contrib || []) {
+    if (c.pp == null) continue;
+    const k = PERF.has(c.key) ? "perf" : c.key;
+    const lab = k === "perf" ? { ko: "경기력", en: "Performance" } : { ko: c.ko, en: c.en };
+    agg[k] = { ...lab, pp: (agg[k]?.pp || 0) + c.pp };
+  }
+  const top = Object.values(agg).sort((a, b) => Math.abs(b.pp) - Math.abs(a.pp));
+  const up = top.find((c) => c.pp > 0.05); const dn = top.find((c) => c.pp < -0.05);
   const a = `${pct(g.tw_pre, 1)} → ${pct(g.tw_post, 1)}.`;
   const parts: string[] = [];
   if (up) parts.push(tr(lang, `올린 요인: ${up.ko}`, `Up: ${up.en.toLowerCase()}`));
@@ -409,6 +418,7 @@ function CallupBoard({ board }: { board: Board | null }) {
   const [flt, setFlt] = useState("all");
   const [limit, setLimit] = useState(20);
   const [team, setTeam] = useState("");
+  const [sel, setSel] = useState<number | null>(null);
   if (!board) return null;
   const f = FILTERS.find((x) => x.key === flt)!.f;
   const key: "anyS" | "twS" = board.players.some((p) => p.anyS != null) ? "anyS" : "twS";
@@ -434,13 +444,33 @@ function CallupBoard({ board }: { board: Board | null }) {
             <span>{tr(lang, "투웨이", "Two-way")}</span><span>{tr(lang, "NBA 계약", "NBA deal")}</span><span className="hide-s">{tr(lang, "7일 변화", "7-day")}</span>
           </div>
           {list.slice(0, limit).map((p, i) => (
-            <div className={`brow ${p.id === 1631253 ? "lee" : ""}`} key={p.id}>
+            <div key={p.id}>
+            <div className={`brow ${p.id === 1631253 ? "lee" : ""}`} onClick={() => setSel(sel === p.id ? null : p.id)} role="button" tabIndex={0}
+                 onKeyDown={(e) => e.key === "Enter" && setSel(sel === p.id ? null : p.id)} aria-expanded={sel === p.id}>
               <span className="rank">{ranked.indexOf(p) + 1}</span>
               <span className="who"><Face id={p.id} name={p.name} size={40} /><span><b>{p.name}</b><small>{p.team} · {p.pos || "—"} · {p.gp}{tr(lang, "경기", "g")}</small></span></span>
               <span className="hide-s">{num(p.age, 1)}</span>
               <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted">{tr(lang, "자격 밖", "n/a")}</small>}</span>
               <span className="pv strong">{pct(p.anyS, 1)}</span>
               <span className={`hide-s ${p.d_any == null ? "" : p.d_any >= 0 ? "up" : "down"}`}>{pp(p.d_any)}</span>
+            </div>
+            {sel === p.id && (
+              <div className="bdetail">
+                <Face id={p.id} name={p.name} size={72} />
+                <dl>
+                  <div><dt>{tr(lang, "나이", "Age")}</dt><dd>{num(p.age, 1)}</dd></div>
+                  <div><dt>{tr(lang, "신장", "Height")}</dt><dd>{p.ht ? `${Math.floor(p.ht / 12)}-${p.ht % 12}` : "—"}</dd></div>
+                  <div><dt>PTS/36</dt><dd>{num(p.pts36, 1)}</dd></div>
+                  <div><dt>TS%</dt><dd>{rate3(p.ts)}</dd></div>
+                  <div><dt>3P%</dt><dd>{rate3(p.fg3)}</dd></div>
+                  <div><dt>3PA/36</dt><dd>{num(p.fg3a36, 1)}</dd></div>
+                  <div><dt>{tr(lang, "NBA 통산 경기", "NBA games")}</dt><dd>{p.nba_g}</dd></div>
+                  <div><dt>{tr(lang, "드래프트", "Drafted")}</dt><dd>{p.drafted === 1 ? tr(lang, "지명", "Yes") : p.drafted === 0 ? tr(lang, "미지명", "No") : "—"}</dd></div>
+                  <div><dt>{tr(lang, "30일 내 투웨이", "Two-way 30d")}</dt><dd>{pct(p.tw30, 1)}</dd></div>
+                  <div><dt>{tr(lang, "투웨이 90% 구간", "Two-way 90%")}</dt><dd>{pct(p.twS_lo)}–{pct(p.twS_hi)}</dd></div>
+                </dl>
+              </div>
+            )}
             </div>
           ))}
         </div>
@@ -660,7 +690,10 @@ function Method({ report, latest, photos }: { report: Report | null; latest: Lat
             <li>{tr(lang, "NBA 공식 선수 이동 기록에는 Exhibit 10 계약이 따로 표시되지 않고, 방출 기록의 절반가량은 체결 기록 없이 나타납니다. 그래서 일부 선수의 계약 상태는 추정값입니다.", "The NBA transactions feed does not label Exhibit 10 deals, and about half of waivers have no matching signing row, so some contract states are inferred.")}</li>
             <li>{tr(lang, "공식 콜업 목록 중 84%가 계약 전날 '계약 없음' 상태로 재구성됩니다(연속 10일 계약 제외).", "84% of official call-ups are reconstructed as 'no contract' the day before (excluding consecutive 10-day deals).")}</li>
             <li>{tr(lang, "선발 출전 여부, 온·오프 코트 지표는 공개 경기 기록에 없어 사용하지 않습니다.", "Starts and on/off ratings are not in the public game logs and are not used.")}</li>
-            <li>{tr(lang, "7일·30일 확률은 역사적 기초율보다 나아진 정도가 아주 작습니다. 참고용입니다.", "7- and 30-day probabilities barely beat the historical base rate; treat them as indicative.")}</li>
+            <li>{tr(lang, "2025-26 최종 테스트에서 NBA 계약·데뷔 확률은 순위는 잘 맞혔지만 크기 보정이 약했습니다(보정 기울기 0.63·0.41). 데뷔 확률은 참고치입니다. 그 시즌에는 실제 계약이 예측보다 많았습니다.", "In the 2025-26 final test, contract and debut odds ranked players well but were weakly calibrated (slopes 0.63 and 0.41); treat debut odds as indicative. Actual signings exceeded predictions that season.")}</li>
+            <li>{tr(lang, "7일 확률은 역사적 기초율보다 나아진 정도가 작습니다.", "7-day probabilities improve only slightly on the historical base rate.")}</li>
+            <li>{tr(lang, "출전 1~3경기 선수의 높은 확률은 실제보다 높게 나오는 경향이 있습니다.", "High odds for players with 1–3 games tend to run above actual outcomes.")}</li>
+            <li>{tr(lang, "일부 계약 구간이 실제보다 길게 잡히는 문제를 확인했습니다. 다음 버전(1.1)에서 별도 검증 후 고칩니다.", "Some contract spells are reconstructed as longer than they were; to be fixed in v1.1 after separate validation.")}</li>
             <li>{tr(lang, "구단별 영입 가능성은 검증하지 못해 표시하지 않습니다.", "Team-by-team signing odds are not validated and not shown.")}</li>
           </ul>
         </details>

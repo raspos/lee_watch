@@ -22,7 +22,7 @@ def font(name, size):
 def main():
     latest = json.loads((WEB / "data" / "latest.json").read_text(encoding="utf-8"))
     photos = json.loads((WEB / "data" / "photos.json").read_text(encoding="utf-8"))["items"]
-    p = next(x for x in photos if x["era"] == "national")
+    p = next((x for x in photos if x["era"] == "national"), None) or next(x for x in photos if x["kind"] == "photo")
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), (18, 18, 18))
     ph = Image.open(WEB / p["files"]["1600"]).convert("RGB")
@@ -51,7 +51,8 @@ def main():
     else:
         d.text((x, 300), "NBA까지, 한 경기씩.", font=font("Pretendard-Black.otf", 52), fill=(255, 255, 255))
         d.text((x, 380), "모형 검증 중", font=font("Pretendard-SemiBold.otf", 30), fill=(247, 103, 7))
-    cap = f"사진: 대한민국농구협회 · 국가대표 {p['date'][:7].replace('-', '.')}"
+    cap = (f"사진: 대한민국농구협회 · 국가대표 {p['date'][:7].replace('-', '.')}" if p["era"] == "national"
+           else f"사진: {p['credit']} · {p['date'][:7].replace('-', '.')}")
     d.rectangle([W - tw, H - 40, W, H], fill=(0, 0, 0))
     d.text((W - tw + 14, H - 32), cap, font=font("Pretendard-SemiBold.otf", 18), fill=(220, 214, 200))
     img.save(WEB / "og.png", optimize=True)
