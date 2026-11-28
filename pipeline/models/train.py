@@ -71,15 +71,40 @@ def load(target_pop: str) -> pd.DataFrame:
     return S.reset_index(drop=True)
 
 
-def design(df: pd.DataFrame, med: pd.Series | None = None, inter=True):
+# rate features shrunk toward the training median by minutes played (K_MIN pseudo-minutes),
+# then clipped to the training 1st-99th percentiles. Last-5 rates use last-5 minutes.
+K_MIN = float(__import__("os").environ.get("LEE_WATCH_KMIN", 0))  # dev run 2: 0/150/400 compared, 0 best
+RATE_SEASON = ["pts36", "reb36", "oreb36", "dreb36", "ast36", "stl36", "blk36", "tov36", "pf36", "fg3a36",
+               "fta36", "plus_minus36", "ts", "efg", "usg", "orb_pct", "drb_pct", "ast_pct", "ast_to", "fg3_rate",
+               "pts_sd"]
+RATE_L5 = ["l5_pts36", "l5_ts"]
+
+
+def prep(df: pd.DataFrame, prm: dict | None = None) -> tuple[pd.DataFrame, dict]:
     X = df[NUM].astype(float).copy()
-    if med is None:
-        med = X.median()
-    X = X.fillna(med)
+    mins = df["MIN"].astype(float).fillna(0).values
+    l5m = df["l5_MIN"].astype(float).fillna(0).values if "l5_MIN" in df else mins
+    if prm is None:
+        prm = {"med": X.median(), "lo": X.quantile(0.01), "hi": X.quantile(0.99)}
+    med = prm["med"]
+    if K_MIN > 0:
+        for c in RATE_SEASON:
+            X[c] = (X[c].fillna(med[c]) * mins + med[c] * K_MIN) / (mins + K_MIN)
+        for c in RATE_L5:
+            X[c] = (X[c].fillna(med[c]) * l5m + med[c] * K_MIN) / (l5m + K_MIN)
+        X["trend_pts36"] = X["l5_pts36"] - X["pts36"]
+        X["trend_ts"] = X["l5_ts"] - X["ts"]
+    X = X.clip(prm["lo"], prm["hi"], axis=1)
+    return X, prm
+
+
+def design(df: pd.DataFrame, med=None, inter=True):
+    X, prm = prep(df, med)
+    X = X.fillna(prm["med"])
     if inter:
         for a, b in INTERACTIONS:
             X[f"{a}*{b}"] = X[a] * X[b]
-    return X, med
+    return X, prm
 
 
 # ----------------------------------------------------------------------------- metrics
@@ -153,15 +178,16 @@ def m0_pred_tw(model, te):
 
 
 def m1_fit(tr, y, k=50):
-    X = tr[KNN_FEATS].astype(float)
+    Xp, prm = prep(tr)
+    X = Xp[KNN_FEATS]
     med = X.median(); X = X.fillna(med)
     sc = StandardScaler().fit(X)
     nn = NearestNeighbors(n_neighbors=k).fit(sc.transform(X))
-    return dict(nn=nn, sc=sc, med=med, y=np.asarray(y), prior=float(np.mean(y)))
+    return dict(nn=nn, sc=sc, med=med, prm=prm, y=np.asarray(y), prior=float(np.mean(y)))
 
 
 def m1_pred(model, te):
-    X = model["sc"].transform(te[KNN_FEATS].astype(float).fillna(model["med"]))
+    X = model["sc"].transform(prep(te, model["prm"])[0][KNN_FEATS].fillna(model["med"]))
     _, idx = model["nn"].kneighbors(X)
     k = idx.shape[1]
     # light shrinkage to the base rate (k pseudo-observations = 5)
@@ -203,28 +229,29 @@ def m2_pred(model, te):
 
 def m3_fit(tr, y):
     import lightgbm as lgb
-    X = tr[NUM].astype(float)
+    X, prm = prep(tr)
     m = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=100,
                            subsample=0.8, subsample_freq=1, colsample_bytree=0.7, reg_lambda=5.0,
                            verbose=-1, random_state=0)
     m.fit(X, y)
-    return dict(m=m)
+    return dict(m=m, prm=prm)
 
 
 def m3_pred(model, te):
-    return model["m"].predict_proba(te[NUM].astype(float))[:, 1]
+    return model["m"].predict_proba(prep(te, model["prm"])[0])[:, 1]
 
 
 def m4_fit(tr, y):
     from catboost import CatBoostClassifier
     m = CatBoostClassifier(iterations=500, learning_rate=0.03, depth=4, l2_leaf_reg=10,
                            verbose=0, random_seed=0, thread_count=4)
-    m.fit(tr[NUM].astype(float), y)
-    return dict(m=m)
+    X, prm = prep(tr)
+    m.fit(X, y)
+    return dict(m=m, prm=prm)
 
 
 def m4_pred(model, te):
-    return model["m"].predict_proba(te[NUM].astype(float))[:, 1]
+    return model["m"].predict_proba(prep(te, model["prm"])[0])[:, 1]
 
 
 def roll_forward(te, j):
@@ -314,13 +341,20 @@ def dev(targets=("twS", "anyS", "debutS", "tw30", "tw7", "any30", "any7")):
         for s in DEV_TEST:
             tr = D[D.season < s]; te = D[D.season == s]
             preds, _ = fit_predict_all(tr, te, target)
+            if target in ("twS", "anyS") and s >= "2024-25":
+                # protocol §5: current regime (3 two-way slots) only vs all seasons
+                trr = tr[tr.slots3 == 1]
+                preds["M2_regime"] = m2_pred(m2_fit(trr, trr[target].values.astype(int)), te)
             ens = [k for k in ("M2", "M3", "M4", "M5") if k in preds]
             preds["M7"] = np.mean([preds[k] for k in ens], axis=0)
             for k, p in preds.items():
                 r = metrics(te, te[target].values, p, base=preds["M0"])
                 r.update(target=target, model=k, season=s)
                 results.append(r)
-            allp.append(pd.DataFrame({"season": s, "y": te[target].values, **{k: v for k, v in preds.items()}}))
+            allp.append(pd.DataFrame({"season": s, "PLAYER_ID": te.PLAYER_ID.values, "landmark": te.landmark.values,
+                                      "GP": te.GP.values, "age": te.age.values, "POSITION": te.POSITION.values,
+                                      "nba_games_prior": te.nba_games_prior.values, "days_since_start": te.days_since_start.values,
+                                      "y": te[target].values, **{k: v for k, v in preds.items()}}))
             print(target, s, {k: round(metrics(te, te[target].values, v)["brier"], 5) for k, v in preds.items()}, flush=True)
         curves[target] = pd.concat(allp)
         curves[target].to_parquet(OUT / f"dev_preds_{target}.parquet", index=False)
@@ -337,10 +371,12 @@ def dev(targets=("twS", "anyS", "debutS", "tw30", "tw7", "any30", "any7")):
 
 
 SIMPLICITY = ["M0", "M1", "M2", "M5", "M6", "M3", "M4", "M7"]
+NOT_CANDIDATES = {"M2_regime"}  # reported, only one dev season -> not eligible for selection
 
 
 def select(summ: pd.DataFrame, target: str):
     s = summ.loc[target].copy()
+    s = s[~s.index.isin(NOT_CANDIDATES)]
     ok = s[(s.index != "M0") & (s.bss > 0) & (s.cal_slope.between(0.7, 1.3)) & (s.cal_int.abs() < 0.5)]
     if ok.empty:
         return None, s

@@ -116,6 +116,7 @@ def build_spells(m: pd.DataFrame, nba: pd.DataFrame) -> pd.DataFrame:
     sp.loc[o, "start"] = [min(pd.Timestamp(f"{int(season_of_date(e)[:4])}-07-01"), e - pd.Timedelta(days=120))
                           for e in sp.loc[o, "end"]]
     # implicit spells from NBA game appearances not covered by any spell (e.g. pre-2015 signings)
+    waives = {p: np.sort(g.date.values) for p, g in m[m.event == "waive"].groupby("PLAYER_ID")}
     cover = []
     for pid, g in nba.groupby("PLAYER_ID"):
         s_p = sp[sp.PLAYER_ID == pid]
@@ -123,6 +124,8 @@ def build_spells(m: pd.DataFrame, nba: pd.DataFrame) -> pd.DataFrame:
             d0, d1 = gs.GAME_DATE.min(), gs.GAME_DATE.max()
             covered = ((s_p.start <= d0) & (s_p.end >= d0)).any() if len(s_p) else False
             if not covered:
+                # end at the last NBA game: extending to June 30 lowered the share of official
+                # call-ups reconstructed as unsigned (84.2% -> 83.1%), so it was not adopted
                 cover.append(dict(PLAYER_ID=pid, start=d0, end=d1, kind="implicit_nba_games",
                                   team=0, closed_by="last_game"))
     sp = pd.concat([sp, pd.DataFrame(cover)], ignore_index=True)
@@ -158,9 +161,41 @@ def calendars(gl: pd.DataFrame, nba: pd.DataFrame, m: pd.DataFrame) -> pd.DataFr
     return pd.DataFrame(rows)
 
 
+CURRENT = "2026-27"
+
+
+def tracker_spells(m: pd.DataFrame, gl: pd.DataFrame) -> pd.DataFrame:
+    """Players on the official NBA G League Two-Way Tracker are under contract now,
+    even when the movement feed misses their signing (live season only)."""
+    from pipeline.cleaners.build_db import norm_name
+    p = PROC / "twoway_tracker.csv"
+    if not p.exists():
+        return pd.DataFrame()
+    tw = pd.read_csv(p)
+    cur = gl[gl.season == CURRENT][["PLAYER_ID", "PLAYER_NAME"]].drop_duplicates("PLAYER_ID")
+    cur["nk"] = cur.PLAYER_NAME.map(norm_name)
+    mm = m.sort_values("date")[["PLAYER_ID", "PLAYER_SLUG"]].dropna().drop_duplicates("PLAYER_ID", keep="last")
+    mm["nk"] = mm.PLAYER_SLUG.str.replace("-", " ").map(norm_name)
+    ids = pd.concat([cur[["PLAYER_ID", "nk"]], mm[["PLAYER_ID", "nk"]]]).drop_duplicates("nk")
+    tw["nk"] = tw.name.map(norm_name)
+    tw = tw.merge(ids, on="nk", how="left")
+    # the tracker only tells us who is signed *now*: the spell starts on the tracker fetch date
+    meta = ROOT / "data" / "raw" / "pages" / "twowayplayers.meta.json"
+    try:
+        import json as _j
+        start = pd.Timestamp(_j.loads(meta.read_text())["fetched_at"][:10])
+    except Exception:
+        start = pd.Timestamp.now().normalize()
+    rows = [dict(PLAYER_ID=int(r.PLAYER_ID), start=start, end=season_end_june30(CURRENT), kind="tracker_two_way",
+                 team=0, closed_by="tracker") for r in tw.dropna(subset=["PLAYER_ID"]).itertuples()]
+    print("tracker spells", len(rows), "unmatched", tw.PLAYER_ID.isna().sum())
+    return pd.DataFrame(rows)
+
+
 def main():
     m, nba, gl = load()
     sp = build_spells(m, nba)
+    sp = pd.concat([sp, tracker_spells(m, gl)], ignore_index=True)
     sp.to_parquet(PROC / "contract_spells.parquet", index=False)
     cal = calendars(gl, nba, m)
     cal.to_parquet(PROC / "calendar.parquet", index=False)

@@ -105,9 +105,9 @@
    "Themus Fulks",
    "Xavier Johnson"
   ],
-  "missing_age_rows_share": 4.921441490212483e-05,
-  "age_from_birthdate_share": 0.0356804508040405,
-  "position_missing_share": 0.12851114091317348,
+  "missing_age_rows_share": 0.0,
+  "age_from_birthdate_share": 1.0,
+  "position_missing_share": 0.00183323695510415,
   "official_callups": 673,
   "callups_at_risk_day_before_share": 0.8421926910299004,
   "callups_at_risk_by_type": {

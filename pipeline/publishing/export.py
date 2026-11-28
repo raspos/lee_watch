@@ -26,7 +26,9 @@ PROC = ROOT / "data" / "processed"
 WEB = ROOT / "web" / "public" / "data"
 PRED = Path(os.environ["LEE_WATCH_PRED_DIR"]) if os.environ.get("LEE_WATCH_PRED_DIR") else ROOT / "data" / "predictions"
 LEE = 1631253
-LAUNCH = pd.Timestamp(os.environ.get("LEE_WATCH_LAUNCH", "2026-11-28"))
+# a prediction is "live" only when produced by the publishing workflow (GitHub Actions);
+# anything computed for dates before the first published run is "reconstructed".
+IS_PUBLISHING = os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("LEE_WATCH_PUBLISH") == "1"
 GL_HEADSHOT = "https://ak-static.cms.nba.com/wp-content/uploads/headshots/gleague/1040x760/{}.png"
 NBA_HEADSHOT = "https://cdn.nba.com/headshots/nba/latest/260x190/{}.png"
 
@@ -52,26 +54,35 @@ GROUP_LABEL = {
 }
 
 
+TARGET_KEYS = {
+    "twS": {"twS", "twS_lo", "twS_hi", "tw_pre", "tw_post", "d_tw", "contrib", "lo", "hi", "rank_tw", "prev_twS", "rank", "last_pub", "value"},
+    "anyS": {"anyS", "anyS_lo", "anyS_hi", "any_pre", "any_post", "d_any", "any_lo", "any_hi", "rank_any"},
+    "debutS": {"debutS"}, "tw30": {"tw30"}, "tw7": {"tw7"}, "any30": {"any30"}, "any7": {"any7"},
+}
 PROB_KEYS = {"twS", "twS_lo", "twS_hi", "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30",
              "tw_pre", "tw_post", "any_pre", "any_post", "d_tw", "d_any", "contrib", "lo", "hi", "any_lo", "any_hi",
              "rank_tw", "rank_any", "prev_twS", "rank", "last_pub", "value"}
-GATE = {"on": True}
+GATE = {"passed": set()}
 
 
-def strip_probs(o):
-    """Before the model passes validation no probability leaves the pipeline (protocol §6)."""
+def strip_probs(o, keys=None):
+    """A target's probabilities leave the pipeline only if that target passed the one-shot final
+    test (changelog 2026-11-29: per-target gate)."""
+    keys = PROB_KEYS if keys is None else keys
     if isinstance(o, dict):
-        return {k: (None if k in PROB_KEYS else strip_probs(v)) for k, v in o.items()}
+        return {k: (None if k in keys else strip_probs(v, keys)) for k, v in o.items()}
     if isinstance(o, list):
-        return [strip_probs(x) for x in o]
+        return [strip_probs(x, keys) for x in o]
     return o
 
 
 def jdump(name, obj):
     WEB.mkdir(parents=True, exist_ok=True)
-    if GATE["on"] and name not in ("model-report.json", "photos.json", "comparable-players.json", "nba-rosters.json"):
-        obj = strip_probs(obj)
-        if name == "lee-probability.json":
+    if name not in ("model-report.json", "photos.json", "comparable-players.json", "nba-rosters.json"):
+        blocked = set().union(*[TARGET_KEYS[t] for t in TARGET_KEYS if t not in GATE["passed"]]) if GATE["passed"] != "all" else set()
+        if blocked:
+            obj = strip_probs(obj, blocked)
+        if name == "lee-probability.json" and "twS" not in GATE["passed"]:
             obj["history"] = []
     (WEB / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), default=_d), encoding="utf-8")
 
@@ -160,8 +171,9 @@ def main():
     meta = json.loads((ART / "meta.json").read_text())
     sel = json.loads((CAL / "selection.json").read_text())
     final = json.loads((CAL / "final_test.json").read_text()) if (CAL / "final_test.json").exists() else None
-    validated = bool(final and final["targets"].get("twS", {}).get("passes"))
-    GATE["on"] = not validated
+    passed = {t for t, v in (final or {}).get("targets", {}).items() if v.get("passes")}
+    GATE["passed"] = passed
+    validated = "twS" in passed
     preds, viol = predict_current()
     preds["landmark"] = pd.to_datetime(preds.landmark)
     today = preds.landmark.max()
@@ -173,15 +185,26 @@ def main():
             "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30", "rank_tw", "n_pool",
             "features_hash"]
     existing = pd.read_csv(logp) if logp.exists() else pd.DataFrame(columns=cols)
-    have = set(zip(existing.data_date.astype(str), existing.player_id.astype(int), existing.pred_type)) if len(existing) else set()
+    last_val = {}
+    if len(existing):
+        e2 = existing.sort_values("generated_at")
+        for rr in e2.itertuples():
+            last_val[(str(rr.data_date), int(rr.player_id))] = (rr.pred_type, rr.twS, rr.anyS)
+    live_dates = set(existing[existing.pred_type == "live"].data_date.astype(str)) if len(existing) else set()
+    first_live = min(live_dates) if live_dates else None
     preds["rank_tw"] = preds.groupby("landmark").twS.rank(ascending=False, method="min")
     preds["n_pool"] = preds.groupby("landmark").twS.transform(lambda s: s.notna().sum())
     new_rows = []
     for rr in preds.itertuples():
         dd = rr.landmark.strftime("%Y-%m-%d")
-        ptype = "live" if rr.landmark >= LAUNCH else "reconstructed"
-        if (dd, int(rr.PLAYER_ID), ptype) in have:
-            continue
+        is_today = rr.landmark == today
+        ptype = "live" if (IS_PUBLISHING and is_today) else "reconstructed"
+        prev = last_val.get((dd, int(rr.PLAYER_ID)))
+        if prev is not None:
+            same = (prev[0] == ptype and np.isclose(prev[1] if prev[1] == prev[1] else -1, rr.twS if rr.twS == rr.twS else -1)
+                    and np.isclose(prev[2] if prev[2] == prev[2] else -1, rr.anyS if rr.anyS == rr.anyS else -1))
+            if same or (prev[0] == "live" and ptype == "reconstructed") or (not is_today and ptype == "reconstructed"):
+                continue
         new_rows.append(dict(generated_at=now.isoformat(), data_date=dd, player_id=int(rr.PLAYER_ID),
                              model_version=rr.model_version, pred_type=ptype,
                              **{k: r(getattr(rr, k, None), 6) for k in ["twS", "twS_lo", "twS_hi", "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30"]},
@@ -193,8 +216,11 @@ def main():
                 w.writeheader()
             w.writerows(new_rows)
     log = pd.read_csv(logp)
-    # the public series: first published value per (date, player, type); live never overwritten
-    log = log.sort_values("generated_at").drop_duplicates(["data_date", "player_id", "pred_type"], keep="first")
+    # public series: per (date, player) the latest live value if any, else the reconstructed value;
+    # every row stays in the CSV (append-only)
+    log["_live"] = (log.pred_type == "live").astype(int)
+    log = log.sort_values(["_live", "generated_at"]).drop_duplicates(["data_date", "player_id"], keep="last")
+    LAUNCH = pd.Timestamp(log[log.pred_type == "live"].data_date.min()) if (log.pred_type == "live").any() else None
 
     # -------------------------------------------------------------- Lee
     lee_p = preds[preds.PLAYER_ID == LEE].sort_values("landmark")
@@ -239,7 +265,7 @@ def main():
                           tw_pre=r(pre.twS) if pre is not None else None, tw_post=r(post.twS) if post is not None else None,
                           any_pre=r(pre.anyS) if pre is not None else None, any_post=r(post.anyS) if post is not None else None,
                           d_tw=r(d_tw), headline_ko=h[0], headline_en=h[1], contrib=contrib,
-                          pred_type="live" if d + pd.Timedelta(days=1) >= LAUNCH else "reconstructed"))
+                          pred_type="live" if (LAUNCH is not None and d + pd.Timedelta(days=1) >= LAUNCH) else "reconstructed"))
     for g in games:
         g.pop("d_tw_internal", None)
 

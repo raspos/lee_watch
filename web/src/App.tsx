@@ -159,8 +159,10 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
             </div>
             <Chart option={option} height={300} label={tr(lang, "이현중 계약 확률 추이", "Lee contract probability trend")} />
             <p className="note">
-              {tr(lang, `${fmtDate(prob?.launch, lang, true)} 이전 값은 출시 전 과거 데이터로 재현한 값이고, 이후 값은 공개 당시 예측값입니다.`,
-                `Values before ${fmtDate(prob?.launch, lang, true)} are reconstructed from past data; later values are as published.`)}
+              {prob?.launch
+                ? tr(lang, `${fmtDate(prob.launch, lang, true)} 이전 값은 출시 전 과거 데이터로 재현한 값이고, 이후 값은 공개 당시 예측값입니다.`,
+                    `Values before ${fmtDate(prob.launch, lang, true)} are reconstructed from past data; later values are as published.`)
+                : tr(lang, "출시 전 값은 과거 데이터로 재현한 값입니다.", "Pre-launch values are reconstructed from past data.")}
             </p>
           </>
         ) : <Pending />}
@@ -404,7 +406,9 @@ function CallupBoard({ board }: { board: Board | null }) {
   const [team, setTeam] = useState("");
   if (!board) return null;
   const f = FILTERS.find((x) => x.key === flt)!.f;
-  const list = board.players.filter((p) => p.anyS != null).filter(f).filter((p) => !team || p.team === team);
+  const key: "anyS" | "twS" = board.players.some((p) => p.anyS != null) ? "anyS" : "twS";
+  const ranked = board.players.filter((p) => p[key] != null).sort((a, b) => (b[key] ?? 0) - (a[key] ?? 0));
+  const list = ranked.filter(f).filter((p) => !team || p.team === team);
   const teams = Array.from(new Set(board.players.map((p) => p.team))).sort();
   return (
     <section className="sec light" id="board">
@@ -426,7 +430,7 @@ function CallupBoard({ board }: { board: Board | null }) {
           </div>
           {list.slice(0, limit).map((p, i) => (
             <div className={`brow ${p.id === 1631253 ? "lee" : ""}`} key={p.id}>
-              <span className="rank">{board.players.filter((x) => x.anyS != null).indexOf(p) + 1}</span>
+              <span className="rank">{ranked.indexOf(p) + 1}</span>
               <span className="who"><Face id={p.id} name={p.name} size={40} /><span><b>{p.name}</b><small>{p.team} · {p.pos || "—"} · {p.gp}{tr(lang, "경기", "g")}</small></span></span>
               <span className="hide-s">{num(p.age, 1)}</span>
               <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted">{tr(lang, "자격 밖", "n/a")}</small>}</span>

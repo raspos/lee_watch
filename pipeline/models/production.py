@@ -172,7 +172,7 @@ def predict_current():
     # logical consistency: 7d <= 30d <= season ; two-way <= any contract
     viol = {}
     for a, b in (("tw7", "tw30"), ("tw30", "twS"), ("any7", "any30"), ("any30", "anyS"), ("twS", "anyS"),
-                 ("tw30", "any30"), ("tw7", "any7")):
+                 ("tw30", "any30"), ("tw7", "any7"), ("debutS", "anyS")):
         if a in out and b in out:
             bad = (out[a] > out[b] + 1e-12) & out[a].notna() & out[b].notna()
             viol[f"{a}<={b}"] = float(bad.mean())
