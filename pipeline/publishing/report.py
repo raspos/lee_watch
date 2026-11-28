@@ -134,3 +134,30 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def write_audit(a):
+    L = ["# 데이터 감사 결과", "", "`python -m pipeline.validation.audit` 실행 결과(`docs/data-audit-results.json`)를 정리했다.", ""]
+    L.append(table([
+        ["동일 경기·선수 중복 행", a["duplicate_player_games"], "0이어야 함"],
+        ["한 ID에 여러 이름", a["player_ids_with_multiple_names"], "0이어야 함"],
+        ["한 이름에 여러 ID(동명이인)", len(a["names_with_multiple_ids"]), "ID 기준 병합으로 분리: " + ", ".join(a["names_with_multiple_ids"])],
+        ["관측일 이후 경기가 변수에 들어간 행", a["leak_last_game_on_or_after_landmark"], "표본 3,000행 + 테스트 전체 검사"],
+        ["나이 누락 행 비율", pc(a["missing_age_rows_share"], 3), ""],
+        ["생년월일 기반 나이 비율", pc(a["age_from_birthdate_share"]), ""],
+        ["포지션 누락 비율", pc(a["position_missing_share"]), ""],
+        ["공식 콜업 건수", a["official_callups"], "시즌별 공식 합계와 일치"],
+        ["공식 콜업이 이동 기록에 있는 비율(±3일)", pc(a["callups_found_in_movement_feed"]), ""],
+        ["공식 콜업이 전날 '계약 없음'으로 재구성되는 비율", pc(a["callups_at_risk_day_before_share"]), "연속 10일 계약 제외"],
+        ["체결 기록 없는 방출 비율", pc(a["orphan_waive_share"]), "계약 시작일 추정"],
+        ["공식 투웨이 명단 행", a["twoway_tracker_rows"], "현재 시즌 계약 상태에 반영"],
+        ["무작위 선수-시즌 공식 합계 완전 일치율", pc(a["random_sample_match_rate"], 0), "불일치는 득점·리바운드 1~3개"],
+    ], ["점검", "결과", "비고"]))
+    L.append("\n## 이현중 기록 대조 (NBA G리그 공식 시즌 합계)\n")
+    for o in a["lee_vs_official"]:
+        if "official" in o:
+            L.append(f"- {o['season']} {o['type']}: 공식 {o['official']} / 재계산 {o['rebuilt']} → {'일치' if o['match'] else '불일치'}")
+    L.append("\n## 무작위 표본 (GP, PTS, REB, 3PM)\n")
+    L.append(table([[z["player_id"], z["season"], z["rebuilt"], z["official"], "일치" if z["match"] else "차이"] for z in a["random_sample_vs_official"]],
+                   ["선수 ID", "시즌", "재계산", "공식", "판정"]))
+    (ROOT / "docs" / "data-audit.md").write_text("\n".join(L), encoding="utf-8")

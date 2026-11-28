@@ -45,6 +45,11 @@ def load_bio():
     (GitHub Actions), and raw API files for the current season."""
     if (HIST / "bio_index.parquet").exists() and not (RAW / "index").exists():
         idx = pd.read_parquet(HIST / "bio_index.parquet")
+        cur_idx = RAW / "index_current" / "gl_playerindex.json"
+        if cur_idx.exists():
+            rs = json.loads(cur_idx.read_text(encoding="utf-8"))["resultSets"][0]
+            ci = pd.DataFrame(rs["rowSet"], columns=rs["headers"]).rename(columns={"PERSON_ID": "PLAYER_ID"})
+            idx = pd.concat([idx, ci[~ci.PLAYER_ID.isin(idx.PLAYER_ID)][[c for c in idx.columns if c in ci.columns]]], ignore_index=True)
         ages = pd.read_parquet(HIST / "season_ages.parquet")
         for f in sorted((RAW / "biostats").glob("*.json")) if (RAW / "biostats").exists() else []:
             if f.name.endswith(".meta.json"):

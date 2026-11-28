@@ -37,6 +37,7 @@ def collect():
     for st in ("Regular Season", "Showcase"):
         gl("leaguedashplayerbiostats", {"LeagueID": "20", "PerMode": "Totals", "Season": CURRENT, "SeasonType": st},
            "biostats", f"{CURRENT}_{st.replace(' ', '')}", refresh=True)
+    gl("playerindex", {"LeagueID": "20", "Season": CURRENT, "Historical": 1}, "index_current", "gl_playerindex", refresh=True)
     # bios for players new this season (birthdate, position)
     hist = pd.read_parquet(ROOT / "data" / "historical" / "bios.parquet")
     known = set(hist.PERSON_ID)

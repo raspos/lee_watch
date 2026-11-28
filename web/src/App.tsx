@@ -76,6 +76,11 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
       </div>
       <div className="hero-copy">
         <p className="kicker">DataBrew SPORTS · WATCH</p>
+        <ol className="phases" aria-label={tr(lang, "도전 단계", "Phases")}>
+          {["THE CHASE", "THE CALL", "THE DEBUT", "THE NEXT STEP"].map((ph, i) => (
+            <li key={ph} className={latest?.phase === ph ? "on" : ""}><span>{i + 1}</span>{ph}</li>
+          ))}
+        </ol>
         <h1><span className="h1-ko">이현중 WATCH</span><span className="h1-en">ROAD TO THE NBA</span></h1>
         <p className="tagline">{tr(lang, "NBA까지, 한 경기씩.", "One game at a time, to the NBA.")}</p>
         <div className="scoreboard">
@@ -544,16 +549,25 @@ function LongRoad({ profile, photos }: { profile: Profile | null; photos: Photos
 }
 
 /* ------------------------------------------------------------------ formula (research) */
+const G_EN: Record<string, string> = {
+  "고점유·고효율": "High usage · high eff.", "고점유·저효율": "High usage · low eff.", "저점유·고효율": "Low usage · high eff.", "저점유·저효율": "Low usage · low eff.",
+  "하위 20%": "Bottom 20%", "20-40%": "20–40%", "40-60%": "40–60%", "60-80%": "60–80%", "상위 20%": "Top 20%",
+  "정확도↑·시도↑": "Accurate · high volume", "정확도↑·시도↓": "Accurate · low volume", "정확도↓·시도↑": "Less accurate · high volume", "정확도↓·시도↓": "Less accurate · low volume",
+  "해외 국적·NBA 경험 없음": "Non-US · no NBA games", "미국 국적·NBA 경험 없음": "US · no NBA games", "NBA 경험 있음": "Has NBA games",
+  "2명 정원(~2022-23)": "2 slots (to 2022-23)", "3명 정원(2023-24~)": "3 slots (2023-24 on)", "장신 슈터(6-7 이상)": "Tall shooter (6-7+)", "그 외": "Others",
+  "드래프트 지명": "Drafted", "미지명": "Undrafted", "NBA 출전 경험 있음": "Has NBA games", "NBA 출전 경험 없음": "No NBA games",
+  "≤22": "≤22", "23-24": "23–24", "25-26": "25–26", "27-28": "27–28", "29-30": "29–30", "31+": "31+",
+};
 function Formula({ report, photo }: { report: Report | null; photo?: Photo }) {
   const lang = useLang();
   const r = report?.research;
   const bars = (rows: RateRow[], label: string) => ({
     animation: false,
-    grid: { left: 110, right: 48, top: 8, bottom: 8 },
+    grid: { left: lang === "ko" ? 110 : 150, right: 48, top: 8, bottom: 8 },
     tooltip: { trigger: "item", backgroundColor: "#141414", borderWidth: 0, textStyle: { color: "#f6f2e9" },
       formatter: (p: any) => { const x = rows[p.dataIndex]; return `${x.group}<br/><b>${pct(x.rate, 1)}</b> (${x.events}/${x.n})<br/>90% ${pct(x.lo, 1)}–${pct(x.hi, 1)}`; } },
     xAxis: { type: "value", show: false, max: Math.max(...rows.map((x) => x.hi)) * 1.05 },
-    yAxis: { type: "category", data: rows.map((x) => x.group), inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink2, fontSize: 12 } },
+    yAxis: { type: "category", data: rows.map((x) => (lang === "ko" ? x.group : G_EN[x.group] || x.group)), inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: C.ink2, fontSize: 12 } },
     series: [{ type: "bar", data: rows.map((x) => x.rate), barWidth: 14, itemStyle: { color: C.tw, borderRadius: [0, 4, 4, 0] },
       label: { show: true, position: "right", color: C.ink, formatter: (p: any) => pct(p.value, 0), fontWeight: 600 } }],
     aria: { enabled: true, label: { description: label } },

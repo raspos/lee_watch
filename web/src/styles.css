@@ -281,3 +281,9 @@ ul.plain { padding-left: 18px; } ul.plain li { margin: 6px 0; }
 .foot { background: var(--black); color: #a8a296; padding: 36px 0 48px; font-size: 13px; }
 .foot-line { font-family: var(--sans); font-size: 18px; font-weight: 800; color: #f6f2e9; }
 .foot a { color: var(--orange2); }
+
+.phases { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 18px; flex-wrap: wrap; }
+.phases li { font-family: var(--cond); font-size: 12px; letter-spacing: .08em; color: #6f6a60; border: 1px solid #2f2d29; border-radius: 14px; padding: 3px 10px 3px 4px; display: flex; align-items: center; gap: 6px; }
+.phases li span { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: #2a2825; color: #9a958a; align-items: center; justify-content: center; font-size: 11px; }
+.phases li.on { color: #fff; border-color: var(--orange); }
+.phases li.on span { background: var(--orange); color: #fff; }

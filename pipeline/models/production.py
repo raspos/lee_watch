@@ -85,15 +85,18 @@ def calib_bins(y, p, bins=(0, .01, .02, .05, .1, .2, .3, .5, 1.0)):
 
 
 def final_test():
-    out_path = CAL / "final_test.json"
-    if out_path.exists() and "--force" not in sys.argv:
+    import os
+    dry = os.environ.get("LEE_WATCH_FINAL_DRY")  # e.g. "2024-25" -> rehearsal written to a temp path
+    test_season = dry or T.FINAL_TEST
+    out_path = Path(os.environ["TEMP"] if "TEMP" in os.environ else "/tmp") / "final_dry.json" if dry else CAL / "final_test.json"
+    if out_path.exists() and not dry:
         raise SystemExit("final test already run once; refusing to re-run (protocol §5)")
     sel = selection()
-    res = {"run_at": datetime.now(timezone.utc).isoformat(), "test_season": T.FINAL_TEST, "targets": {}}
+    res = {"run_at": datetime.now(timezone.utc).isoformat(), "test_season": test_season, "targets": {}}
     for target, code in sel.items():
         D = T.load(T.TARGETS[target]["pop"])
         D = D[D.observed == 1]
-        tr = D[D.season < T.FINAL_TEST]; te = D[D.season == T.FINAL_TEST]
+        tr = D[D.season < test_season]; te = D[D.season == test_season]
         base = predict_spec(fit_spec("M0", tr, target), te, target)
         r = {"selected": code, "M0": T.metrics(te, te[target].values, base)}
         if code:
@@ -101,11 +104,14 @@ def final_test():
             r["model"] = T.metrics(te, te[target].values, p, base=base)
             r["calibration"] = calib_bins(te[target].values, p)
             r["passes"] = bool(r["model"]["bss"] > 0)
+            te_ids = te[["PLAYER_ID", "landmark", "GP"]].assign(y=te[target].values, p=p)
+            te_ids.to_parquet(out_path.parent / f"final_preds_{target}{'_dry' if dry else ''}.parquet", index=False)
         else:
             r["passes"] = False
         res["targets"][target] = r
         print(target, code, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.get("model", {}).items()})
     out_path.write_text(json.dumps(res, indent=1, default=float))
+    print("written", out_path)
 
 
 def fit_production():
