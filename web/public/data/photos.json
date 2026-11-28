@@ -1,0 +1,386 @@
+{
+ "items": [
+  {
+   "id": "davidson-2019",
+   "era": "college",
+   "date": "2019-11-07",
+   "event_ko": "데이비슨대 — 미 해군사관학교 방문 (Veterans Classic)",
+   "event_en": "Davidson College at the U.S. Naval Academy (Veterans Classic)",
+   "source": "Wikimedia Commons / United States Naval Academy Photo Archive",
+   "original_url": "https://commons.wikimedia.org/wiki/File:Lee_Hyun-jung_(cropped).jpg",
+   "license": "Public domain (미국 연방정부 저작물)",
+   "credit": "U.S. Naval Academy / Public domain",
+   "files": {
+    "1600": "photos/davidson-2019-1600.webp",
+    "800": "photos/davidson-2019-800.webp"
+   },
+   "size": [
+    1920,
+    2502
+   ],
+   "kind": "photo",
+   "context": "team_tour"
+  },
+  {
+   "id": "gleague-headshot-2026",
+   "era": "gleague2",
+   "date": "2026-11",
+   "event_ko": "립시티 리믹스 공식 프로필",
+   "event_en": "Rip City Remix official headshot",
+   "source": "NBA G League (gleague.nba.com)",
+   "original_url": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/gleague/1040x760/1631253.png",
+   "license": "NBA/G League 공식 헤드샷. 원본 주소 링크로만 표시(재배포 안 함).",
+   "credit": "NBA G League",
+   "files": {
+    "1600": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/gleague/1040x760/1631253.png",
+    "800": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/gleague/1040x760/1631253.png"
+   },
+   "size": [
+    1040,
+    760
+   ],
+   "kind": "headshot",
+   "context": "profile"
+  },
+  {
+   "id": "korea-2025-12-01-183dc3",
+   "era": "national",
+   "date": "2025-12-01",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (홈)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (home)",
+   "caption_ko": "이현중 3점슛 시도 (2)",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afac3183dc3",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22044)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-12-01-183dc3-1600.webp",
+    "800": "photos/korea-2025-12-01-183dc3-800.webp"
+   },
+   "size": [
+    804,
+    543
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-12-01-223def",
+   "era": "national",
+   "date": "2025-12-01",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (홈)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (home)",
+   "caption_ko": "이현중 레이업1",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afac3223def",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22044)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-12-01-223def-1600.webp",
+    "800": "photos/korea-2025-12-01-223def-800.webp"
+   },
+   "size": [
+    2930,
+    2092
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-12-01-26d862",
+   "era": "national",
+   "date": "2025-12-01",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (홈)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (home)",
+   "caption_ko": "이현중 환호",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afac326d862",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22044)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-12-01-26d862-1600.webp",
+    "800": "photos/korea-2025-12-01-26d862-800.webp"
+   },
+   "size": [
+    1306,
+    870
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-11-28-e34550",
+   "era": "national",
+   "date": "2025-11-28",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (원정)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (away)",
+   "caption_ko": "이현중 (6)",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afa85e34550",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22043)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-11-28-e34550-1600.webp",
+    "800": "photos/korea-2025-11-28-e34550-800.webp"
+   },
+   "size": [
+    2400,
+    1601
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-11-28-e51e34",
+   "era": "national",
+   "date": "2025-11-28",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (원정)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (away)",
+   "caption_ko": "이현중 (5)",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afa85e51e34",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22043)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-11-28-e51e34-1600.webp",
+    "800": "photos/korea-2025-11-28-e51e34-800.webp"
+   },
+   "size": [
+    2400,
+    1601
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-11-28-ea56bf",
+   "era": "national",
+   "date": "2025-11-28",
+   "event_ko": "FIBA 농구 월드컵 2027 아시아 예선 1차 윈도우 vs 중국 (원정)",
+   "event_en": "FIBA World Cup 2027 Asian Qualifiers W1 vs China (away)",
+   "caption_ko": "이현중 (2)",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=69afa85ea56bf",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=22043)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-11-28-ea56bf-1600.webp",
+    "800": "photos/korea-2025-11-28-ea56bf-800.webp"
+   },
+   "size": [
+    2400,
+    1601
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-20-f1006c",
+   "era": "national",
+   "date": "2025-07-20",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 카타르",
+   "event_en": "2025 Korea men's national team friendly vs Qatar",
+   "caption_ko": "이현중 3점슛",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d38a8f1006c",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21887)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-20-f1006c-1600.webp",
+    "800": "photos/korea-2025-07-20-f1006c-800.webp"
+   },
+   "size": [
+    1162,
+    837
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-20-f1bac7",
+   "era": "national",
+   "date": "2025-07-20",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 카타르",
+   "event_en": "2025 Korea men's national team friendly vs Qatar",
+   "caption_ko": "이현중 돌파",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d38a8f1bac7",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21887)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-20-f1bac7-1600.webp",
+    "800": "photos/korea-2025-07-20-f1bac7-800.webp"
+   },
+   "size": [
+    1171,
+    706
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-18-011a63",
+   "era": "national",
+   "date": "2025-07-18",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 카타르",
+   "event_en": "2025 Korea men's national team friendly vs Qatar",
+   "caption_ko": "이현중 드리블",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d385f011a63",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21886)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-18-011a63-1600.webp",
+    "800": "photos/korea-2025-07-18-011a63-800.webp"
+   },
+   "size": [
+    928,
+    629
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-13-409888",
+   "era": "national",
+   "date": "2025-07-13",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 일본",
+   "event_en": "2025 Korea men's national team friendly vs Japan",
+   "caption_ko": "이현중 드리블1",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d37fb409888",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21885)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-13-409888-1600.webp",
+    "800": "photos/korea-2025-07-13-409888-800.webp"
+   },
+   "size": [
+    1422,
+    960
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-11-a66296",
+   "era": "national",
+   "date": "2025-07-11",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 일본",
+   "event_en": "2025 Korea men's national team friendly vs Japan",
+   "caption_ko": "이현중 워밍업3",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d353fa66296",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21884)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-11-a66296-1600.webp",
+    "800": "photos/korea-2025-07-11-a66296-800.webp"
+   },
+   "size": [
+    518,
+    756
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-11-13ff89",
+   "era": "national",
+   "date": "2025-07-11",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 일본",
+   "event_en": "2025 Korea men's national team friendly vs Japan",
+   "caption_ko": "4. 이현중 선수",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d354213ff89",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21884)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-11-13ff89-1600.webp",
+    "800": "photos/korea-2025-07-11-13ff89-800.webp"
+   },
+   "size": [
+    1115,
+    743
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-11-20bdb9",
+   "era": "national",
+   "date": "2025-07-11",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 일본",
+   "event_en": "2025 Korea men's national team friendly vs Japan",
+   "caption_ko": "이현중 레이업",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d354220bdb9",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21884)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-11-20bdb9-1600.webp",
+    "800": "photos/korea-2025-07-11-20bdb9-800.webp"
+   },
+   "size": [
+    2227,
+    1484
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  },
+  {
+   "id": "korea-2025-07-11-cc0c9c",
+   "era": "national",
+   "date": "2025-07-11",
+   "event_ko": "2025 남자농구 국가대표 평가전 vs 일본",
+   "event_en": "2025 Korea men's national team friendly vs Japan",
+   "caption_ko": "이현중 포효",
+   "source": "대한민국농구협회 (KBA) 미디어센터 갤러리",
+   "original_url": "https://www.koreabasketball.or.kr/function/image.php?path=gallery&attach_path=&filename=68d3543cc0c9c",
+   "album": "https://www.koreabasketball.or.kr/media_center/gallery_list.php (앨범 board_idx=21884)",
+   "license": "대한민국농구협회 갤러리. 사이트 표기 'COPYRIGHT 2018 KOREA BASKETBALL ASSOCIATION. ALL RIGHTS RESERVED.' 별도 이용 허락 미확보 — 출처 표기 후 사용, 권리자 요청 시 즉시 삭제.",
+   "credit": "사진 대한민국농구협회",
+   "files": {
+    "1600": "photos/korea-2025-07-11-cc0c9c-1600.webp",
+    "800": "photos/korea-2025-07-11-cc0c9c-800.webp"
+   },
+   "size": [
+    1052,
+    744
+   ],
+   "kind": "photo",
+   "context": "national_team"
+  }
+ ],
+ "missing_eras": [
+  {
+   "era": "draft",
+   "note_ko": "2022 NBA 드래프트 도전 — 이용 조건이 확인된 사진 없음"
+  },
+  {
+   "era": "gleague1",
+   "note_ko": "2022-23 산타크루즈 워리어스 — 공식 헤드샷은 현재 소속만 제공"
+  },
+  {
+   "era": "nbl",
+   "note_ko": "2023-24 호주 NBL 일라와라 호크스 — 자유 이용 사진 없음"
+  },
+  {
+   "era": "bleague",
+   "note_ko": "2024-26 일본 B리그 나가사키 벨카 — 자유 이용 사진 없음"
+  }
+ ]
+}

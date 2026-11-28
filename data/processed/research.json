@@ -1,0 +1,441 @@
+{
+ "unit": "player-season at first at-risk landmark >=42 days into season with >=5 GP",
+ "n": 2931,
+ "events_any": 430,
+ "events_tw": 191,
+ "age": [
+  {
+   "group": "≤22",
+   "n": 245,
+   "events": 41,
+   "rate": 0.1673,
+   "lo": 0.1318,
+   "hi": 0.2102
+  },
+  {
+   "group": "23-24",
+   "n": 893,
+   "events": 153,
+   "rate": 0.1713,
+   "lo": 0.1516,
+   "hi": 0.1931
+  },
+  {
+   "group": "25-26",
+   "n": 998,
+   "events": 137,
+   "rate": 0.1373,
+   "lo": 0.1203,
+   "hi": 0.1562
+  },
+  {
+   "group": "27-28",
+   "n": 475,
+   "events": 73,
+   "rate": 0.1537,
+   "lo": 0.1284,
+   "hi": 0.1829
+  },
+  {
+   "group": "29-30",
+   "n": 182,
+   "events": 17,
+   "rate": 0.0934,
+   "lo": 0.0636,
+   "hi": 0.1351
+  },
+  {
+   "group": "31+",
+   "n": 138,
+   "events": 9,
+   "rate": 0.0652,
+   "lo": 0.0383,
+   "hi": 0.1088
+  }
+ ],
+ "position": [],
+ "pts36_quintile": [
+  {
+   "group": "하위 20%",
+   "n": 587,
+   "events": 12,
+   "rate": 0.0204,
+   "lo": 0.0128,
+   "hi": 0.0325
+  },
+  {
+   "group": "20-40%",
+   "n": 591,
+   "events": 38,
+   "rate": 0.0643,
+   "lo": 0.0496,
+   "hi": 0.083
+  },
+  {
+   "group": "40-60%",
+   "n": 582,
+   "events": 74,
+   "rate": 0.1271,
+   "lo": 0.1061,
+   "hi": 0.1516
+  },
+  {
+   "group": "60-80%",
+   "n": 585,
+   "events": 114,
+   "rate": 0.1949,
+   "lo": 0.1694,
+   "hi": 0.2232
+  },
+  {
+   "group": "상위 20%",
+   "n": 586,
+   "events": 192,
+   "rate": 0.3276,
+   "lo": 0.2966,
+   "hi": 0.3603
+  }
+ ],
+ "ts_quintile": [
+  {
+   "group": "하위 20%",
+   "n": 588,
+   "events": 13,
+   "rate": 0.0221,
+   "lo": 0.0141,
+   "hi": 0.0345
+  },
+  {
+   "group": "20-40%",
+   "n": 585,
+   "events": 56,
+   "rate": 0.0957,
+   "lo": 0.0775,
+   "hi": 0.1176
+  },
+  {
+   "group": "40-60%",
+   "n": 586,
+   "events": 111,
+   "rate": 0.1894,
+   "lo": 0.1642,
+   "hi": 0.2175
+  },
+  {
+   "group": "60-80%",
+   "n": 586,
+   "events": 124,
+   "rate": 0.2116,
+   "lo": 0.1852,
+   "hi": 0.2407
+  },
+  {
+   "group": "상위 20%",
+   "n": 586,
+   "events": 126,
+   "rate": 0.215,
+   "lo": 0.1884,
+   "hi": 0.2442
+  }
+ ],
+ "usage_efficiency": [
+  {
+   "group": "고점유·고효율",
+   "n": 778,
+   "events": 239,
+   "rate": 0.3072,
+   "lo": 0.2807,
+   "hi": 0.335
+  },
+  {
+   "group": "고점유·저효율",
+   "n": 688,
+   "events": 84,
+   "rate": 0.1221,
+   "lo": 0.103,
+   "hi": 0.1441
+  },
+  {
+   "group": "저점유·고효율",
+   "n": 688,
+   "events": 79,
+   "rate": 0.1148,
+   "lo": 0.0963,
+   "hi": 0.1363
+  },
+  {
+   "group": "저점유·저효율",
+   "n": 777,
+   "events": 28,
+   "rate": 0.036,
+   "lo": 0.0265,
+   "hi": 0.0487
+  }
+ ],
+ "three_point_profile": [
+  {
+   "group": "정확도↑·시도↑",
+   "n": 720,
+   "events": 149,
+   "rate": 0.2069,
+   "lo": 0.1832,
+   "hi": 0.2329
+  },
+  {
+   "group": "정확도↑·시도↓",
+   "n": 746,
+   "events": 83,
+   "rate": 0.1113,
+   "lo": 0.0937,
+   "hi": 0.1316
+  },
+  {
+   "group": "정확도↓·시도↑",
+   "n": 746,
+   "events": 88,
+   "rate": 0.118,
+   "lo": 0.0999,
+   "hi": 0.1388
+  },
+  {
+   "group": "정확도↓·시도↓",
+   "n": 719,
+   "events": 110,
+   "rate": 0.153,
+   "lo": 0.1322,
+   "hi": 0.1764
+  }
+ ],
+ "tall_shooter": [
+  {
+   "group": "그 외",
+   "n": 2772,
+   "events": 391,
+   "rate": 0.1411,
+   "lo": 0.1305,
+   "hi": 0.1523
+  },
+  {
+   "group": "장신 슈터(6-7 이상)",
+   "n": 159,
+   "events": 39,
+   "rate": 0.2453,
+   "lo": 0.1937,
+   "hi": 0.3054
+  }
+ ],
+ "draft": [
+  {
+   "group": "드래프트 지명",
+   "n": 416,
+   "events": 102,
+   "rate": 0.2452,
+   "lo": 0.2122,
+   "hi": 0.2815
+  },
+  {
+   "group": "미지명",
+   "n": 2515,
+   "events": 328,
+   "rate": 0.1304,
+   "lo": 0.1198,
+   "hi": 0.1419
+  }
+ ],
+ "nba_experience": [
+  {
+   "group": "NBA 출전 경험 없음",
+   "n": 2028,
+   "events": 187,
+   "rate": 0.0922,
+   "lo": 0.0822,
+   "hi": 0.1033
+  },
+  {
+   "group": "NBA 출전 경험 있음",
+   "n": 903,
+   "events": 243,
+   "rate": 0.2691,
+   "lo": 0.2455,
+   "hi": 0.294
+  }
+ ],
+ "international": [
+  {
+   "group": "NBA 경험 있음",
+   "n": 903,
+   "events": 243,
+   "rate": 0.2691,
+   "lo": 0.2455,
+   "hi": 0.294
+  },
+  {
+   "group": "미국 국적·NBA 경험 없음",
+   "n": 1767,
+   "events": 166,
+   "rate": 0.0939,
+   "lo": 0.0831,
+   "hi": 0.106
+  },
+  {
+   "group": "해외 국적·NBA 경험 없음",
+   "n": 261,
+   "events": 21,
+   "rate": 0.0805,
+   "lo": 0.0569,
+   "hi": 0.1127
+  }
+ ],
+ "top_scorers": {
+  "n": 80,
+  "events": 43,
+  "rate": 0.5375,
+  "mean_age_signed": 24.87636693567642,
+  "mean_age_unsigned": 26.992359916384554,
+  "share_with_nba_exp": 0.7875
+ },
+ "pts_vs_contract_corr": 0.304294233745158,
+ "fg3pct_vs_contract_corr": 0.08870578378893273,
+ "fg3a_vs_contract_corr": 0.07294922423790183,
+ "signings_by_month": {
+  "1": {
+   "claim": 2,
+   "sign_rest_of_season": 5,
+   "sign_standard": 0,
+   "sign_ten_day": 50,
+   "sign_two_way": 75
+  },
+  "2": {
+   "claim": 1,
+   "sign_rest_of_season": 37,
+   "sign_standard": 0,
+   "sign_ten_day": 88,
+   "sign_two_way": 72
+  },
+  "3": {
+   "claim": 7,
+   "sign_rest_of_season": 45,
+   "sign_standard": 0,
+   "sign_ten_day": 78,
+   "sign_two_way": 63
+  },
+  "4": {
+   "claim": 2,
+   "sign_rest_of_season": 57,
+   "sign_standard": 0,
+   "sign_ten_day": 22,
+   "sign_two_way": 21
+  },
+  "5": {
+   "claim": 1,
+   "sign_rest_of_season": 7,
+   "sign_standard": 0,
+   "sign_ten_day": 3,
+   "sign_two_way": 4
+  },
+  "6": {
+   "claim": 2,
+   "sign_rest_of_season": 5,
+   "sign_standard": 2,
+   "sign_ten_day": 0,
+   "sign_two_way": 0
+  },
+  "11": {
+   "claim": 0,
+   "sign_rest_of_season": 9,
+   "sign_standard": 0,
+   "sign_ten_day": 4,
+   "sign_two_way": 22
+  },
+  "12": {
+   "claim": 1,
+   "sign_rest_of_season": 16,
+   "sign_standard": 0,
+   "sign_ten_day": 91,
+   "sign_two_way": 57
+  }
+ },
+ "signings_by_season": {
+  "2017-18": {
+   "claim": 1,
+   "sign_rest_of_season": 30,
+   "sign_standard": 0,
+   "sign_ten_day": 29,
+   "sign_two_way": 24
+  },
+  "2018-19": {
+   "claim": 4,
+   "sign_rest_of_season": 30,
+   "sign_standard": 0,
+   "sign_ten_day": 30,
+   "sign_two_way": 20
+  },
+  "2019-20": {
+   "claim": 3,
+   "sign_rest_of_season": 14,
+   "sign_standard": 2,
+   "sign_ten_day": 21,
+   "sign_two_way": 16
+  },
+  "2020-21": {
+   "claim": 2,
+   "sign_rest_of_season": 18,
+   "sign_standard": 0,
+   "sign_ten_day": 22,
+   "sign_two_way": 21
+  },
+  "2021-22": {
+   "claim": 0,
+   "sign_rest_of_season": 19,
+   "sign_standard": 0,
+   "sign_ten_day": 109,
+   "sign_two_way": 43
+  },
+  "2022-23": {
+   "claim": 2,
+   "sign_rest_of_season": 19,
+   "sign_standard": 0,
+   "sign_ten_day": 21,
+   "sign_two_way": 37
+  },
+  "2023-24": {
+   "claim": 1,
+   "sign_rest_of_season": 13,
+   "sign_standard": 0,
+   "sign_ten_day": 39,
+   "sign_two_way": 48
+  },
+  "2024-25": {
+   "claim": 3,
+   "sign_rest_of_season": 18,
+   "sign_standard": 0,
+   "sign_ten_day": 33,
+   "sign_two_way": 49
+  },
+  "2025-26": {
+   "claim": 0,
+   "sign_rest_of_season": 20,
+   "sign_standard": 0,
+   "sign_ten_day": 32,
+   "sign_two_way": 56
+  }
+ },
+ "slot_era": [
+  {
+   "group": "2명 정원(~2022-23)",
+   "n": 1668,
+   "events": 94,
+   "rate": 0.0564,
+   "lo": 0.0478,
+   "hi": 0.0664
+  },
+  {
+   "group": "3명 정원(2023-24~)",
+   "n": 1060,
+   "events": 97,
+   "rate": 0.0915,
+   "lo": 0.078,
+   "hi": 0.1071
+  }
+ ]
+}

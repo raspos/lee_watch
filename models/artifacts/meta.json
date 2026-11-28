@@ -1,0 +1,59 @@
+{
+ "version": "1.0.0",
+ "fitted_at": "2026-11-28T14:32:38.182397+00:00",
+ "train_seasons": [
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "targets": {
+  "twS": {
+   "code": "M2",
+   "n_rows": 36638,
+   "events": 2066,
+   "bootstraps": 100
+  },
+  "tw30": {
+   "code": "M4",
+   "n_rows": 36638,
+   "events": 794,
+   "bootstraps": 0
+  },
+  "tw7": {
+   "code": "M3",
+   "n_rows": 36638,
+   "events": 164,
+   "bootstraps": 0
+  },
+  "anyS": {
+   "code": "M2",
+   "n_rows": 52730,
+   "events": 5085,
+   "bootstraps": 100
+  },
+  "any30": {
+   "code": "M2",
+   "n_rows": 52730,
+   "events": 1930,
+   "bootstraps": 0
+  },
+  "any7": {
+   "code": "M2",
+   "n_rows": 52730,
+   "events": 403,
+   "bootstraps": 0
+  },
+  "debutS": {
+   "code": "M2",
+   "n_rows": 38142,
+   "events": 2020,
+   "bootstraps": 100
+  }
+ }
+}

@@ -6,6 +6,7 @@ from the landmark. See docs/model-protocol.md.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,7 @@ from pipeline.features.status import (PROC, NEW_CONTRACT_KINDS, REGIME, contract
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 STEP = 7
+CURRENT = "2026-27"
 COUNT = ["MIN", "FGM", "FGA", "FG3M", "FG3A", "FTM", "FTA", "OREB", "DREB", "REB", "AST",
          "STL", "BLK", "TOV", "PF", "PTS", "PLUS_MINUS", "TEAM_MIN", "T_FGA", "T_FTA", "T_TOV",
          "T_OREB", "T_DREB", "OPP_OREB", "OPP_DREB", "T_FGM", "WIN"]
@@ -35,7 +37,29 @@ def beta_prior(made: pd.Series, att: pd.Series, min_att: int):
     return float(mu), float(max(k, 1.0))
 
 
+HIST = ROOT / "data" / "historical"
+
+
 def load_bio():
+    """Player index + season ages. Uses frozen copies in data/historical when raw files are absent
+    (GitHub Actions), and raw API files for the current season."""
+    if (HIST / "bio_index.parquet").exists() and not (RAW / "index").exists():
+        idx = pd.read_parquet(HIST / "bio_index.parquet")
+        ages = pd.read_parquet(HIST / "season_ages.parquet")
+        for f in sorted((RAW / "biostats").glob("*.json")) if (RAW / "biostats").exists() else []:
+            if f.name.endswith(".meta.json"):
+                continue
+            d = json.loads(f.read_text(encoding="utf-8")); rs = d["resultSets"][0]
+            df = pd.DataFrame(rs["rowSet"], columns=rs["headers"])
+            if len(df):
+                df["season"] = f.stem.split("_")[0]
+                ages = pd.concat([df[["PLAYER_ID", "season", "AGE", "PLAYER_HEIGHT_INCHES", "PLAYER_WEIGHT"]], ages])
+        ages = ages.drop_duplicates(["PLAYER_ID", "season"])
+        return _finish_bio(idx, ages)
+    return _load_bio_raw()
+
+
+def _load_bio_raw():
     def jl(p):
         d = json.loads(Path(p).read_text(encoding="utf-8"))
         rs = d["resultSets"][0]
@@ -44,7 +68,23 @@ def load_bio():
     nidx = jl(RAW / "index" / "nba_playerindex_hist.json")
     idx = pd.concat([idx, nidx[~nidx.PERSON_ID.isin(idx.PERSON_ID)]], ignore_index=True)
     idx = idx.rename(columns={"PERSON_ID": "PLAYER_ID"})
+    ages = []
+    for f in sorted((RAW / "biostats").glob("*.json")):
+        if f.name.endswith(".meta.json"):
+            continue
+        df = jl(f)
+        if len(df):
+            df["season"] = f.stem.split("_")[0]
+            ages.append(df[["PLAYER_ID", "season", "AGE", "PLAYER_HEIGHT_INCHES", "PLAYER_WEIGHT"]])
+    ages = pd.concat(ages).drop_duplicates(["PLAYER_ID", "season"])
+    HIST.mkdir(parents=True, exist_ok=True)
+    idx[["PLAYER_ID", "PLAYER_FIRST_NAME", "PLAYER_LAST_NAME", "HEIGHT", "WEIGHT", "POSITION", "DRAFT_NUMBER",
+         "COUNTRY", "COLLEGE", "DRAFT_YEAR"]].drop_duplicates("PLAYER_ID").to_parquet(HIST / "bio_index.parquet", index=False)
+    ages.to_parquet(HIST / "season_ages.parquet", index=False)
+    return _finish_bio(idx, ages)
 
+
+def _finish_bio(idx, ages):
     def inches(h):
         try:
             f, i = str(h).split("-"); return int(f) * 12 + int(i)
@@ -59,21 +99,18 @@ def load_bio():
     bio = idx[["PLAYER_ID", "PLAYER_FIRST_NAME", "PLAYER_LAST_NAME", "height_in", "weight_lb",
                "pos", "POSITION", "draft_pick", "drafted", "intl", "COUNTRY", "COLLEGE",
                "DRAFT_YEAR"]].drop_duplicates("PLAYER_ID")
-    # season age table from leaguedashplayerbiostats
-    ages = []
-    for f in sorted((RAW / "biostats").glob("*.json")):
-        if f.name.endswith(".meta.json"):
-            continue
-        df = jl(f)
-        if len(df):
-            df["season"] = f.stem.split("_")[0]
-            ages.append(df[["PLAYER_ID", "season", "AGE", "PLAYER_HEIGHT_INCHES", "PLAYER_WEIGHT"]])
-    ages = pd.concat(ages).drop_duplicates(["PLAYER_ID", "season"])
     births = None
-    bp = PROC / "bios.parquet"
+    bp = PROC / "bios.parquet" if (PROC / "bios.parquet").exists() else HIST / "bios.parquet"
     if bp.exists():
         b = pd.read_parquet(bp)
-        births = b.rename(columns={"PERSON_ID": "PLAYER_ID"})[["PLAYER_ID", "BIRTHDATE"]].dropna()
+        b = b.rename(columns={"PERSON_ID": "PLAYER_ID"})
+        births = b[["PLAYER_ID", "BIRTHDATE"]].dropna()
+        if "POSITION" in b:
+            pos = b.dropna(subset=["POSITION"]).drop_duplicates("PLAYER_ID").set_index("PLAYER_ID").POSITION
+            pos = pos[pos.astype(str).str.len() > 0]
+            miss = bio.POSITION.isna() | (bio.POSITION.astype(str) == "")
+            bio.loc[miss, "POSITION"] = bio.loc[miss, "PLAYER_ID"].map(pos)
+            bio["pos"] = bio["POSITION"].fillna("").str[0].replace("", np.nan)
     return bio, ages, births
 
 
@@ -129,8 +166,10 @@ def build():
         deadline = c.twoway_deadline if season != "2026-27" else pd.Timestamp(REGIME[season]["deadline"])
         last_data = g.GAME_DATE.max()
         lms = list(pd.date_range(start + pd.Timedelta(days=STEP), min(contract_end, last_data + pd.Timedelta(days=1)), freq=f"{STEP}D"))
-        if season == "2026-27":
-            lms.append(last_data + pd.Timedelta(days=1))  # "today" snapshot
+        if season == CURRENT:
+            # live season: one landmark per day so every game gets a before/after value
+            today = pd.Timestamp(os.environ.get("LEE_WATCH_TODAY") or pd.Timestamp.now(tz="America/New_York").date())
+            lms = list(pd.date_range(start + pd.Timedelta(days=1), max(today, last_data + pd.Timedelta(days=1)), freq="D"))
         # league-wide active two-way contracts by date
         tw_sp = sp[sp.kind.str.startswith("sign_two_way") & ~sp.kind.str.contains("converted")]
         csum = g.copy()

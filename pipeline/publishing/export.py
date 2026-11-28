@@ -1,0 +1,484 @@
+"""Export the lightweight JSON the website reads (web/public/data/*.json) and append
+predictions to the permanent log (data/predictions/predictions.csv).
+
+Requires: snapshots.parquet (with current-season daily landmarks) and production
+artifacts (models/artifacts). Run after `production fit`.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import pickle
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from pipeline.collectors.http import gl, rows, RAW
+from pipeline.features.status import REGIME
+from pipeline.models import train as T
+from pipeline.models.production import ART, CAL, CURRENT, predict_current
+
+ROOT = Path(__file__).resolve().parents[2]
+PROC = ROOT / "data" / "processed"
+WEB = ROOT / "web" / "public" / "data"
+PRED = Path(os.environ["LEE_WATCH_PRED_DIR"]) if os.environ.get("LEE_WATCH_PRED_DIR") else ROOT / "data" / "predictions"
+LEE = 1631253
+LAUNCH = pd.Timestamp(os.environ.get("LEE_WATCH_LAUNCH", "2026-11-28"))
+GL_HEADSHOT = "https://ak-static.cms.nba.com/wp-content/uploads/headshots/gleague/1040x760/{}.png"
+NBA_HEADSHOT = "https://cdn.nba.com/headshots/nba/latest/260x190/{}.png"
+
+GROUPS = {
+    "recent": ["l5_pts36", "l5_ts", "l5_mpg", "trend_pts36", "trend_ts", "trend_mpg"],
+    "season": ["pts36", "reb36", "oreb36", "dreb36", "ast36", "stl36", "blk36", "tov36", "pf36",
+               "fg3a36", "fta36", "plus_minus36", "ts", "efg", "usg", "orb_pct", "drb_pct",
+               "ast_pct", "ast_to", "fg3_rate", "pts_sd", "win_pct"],
+    "shooting_sample": ["fg3_eb", "ft_eb"],
+    "minutes": ["GP", "MIN", "mpg", "days_since_last_game"],
+    "market": ["open_slots"],
+    "calendar": ["days_since_start", "days_to_deadline", "days_to_end"],
+}
+GROUP_LABEL = {
+    "recent": ("최근 경기력", "Recent form"),
+    "season": ("시즌 누적 경기력", "Season-to-date performance"),
+    "shooting_sample": ("슈팅 표본 확대", "Shooting sample"),
+    "minutes": ("출전 시간·경기 수", "Minutes & games"),
+    "market": ("NBA 계약시장(투웨이 공석)", "Contract market (open two-way slots)"),
+    "calendar": ("계약 마감까지 남은 기간", "Time left before deadline"),
+    "interaction": ("복합 효과(상호작용)", "Interaction terms"),
+    "profile": ("경력·신체 조건", "Profile"),
+}
+
+
+PROB_KEYS = {"twS", "twS_lo", "twS_hi", "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30",
+             "tw_pre", "tw_post", "any_pre", "any_post", "d_tw", "d_any", "contrib", "lo", "hi", "any_lo", "any_hi",
+             "rank_tw", "rank_any", "prev_twS", "rank", "last_pub", "value"}
+GATE = {"on": True}
+
+
+def strip_probs(o):
+    """Before the model passes validation no probability leaves the pipeline (protocol §6)."""
+    if isinstance(o, dict):
+        return {k: (None if k in PROB_KEYS else strip_probs(v)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [strip_probs(x) for x in o]
+    return o
+
+
+def jdump(name, obj):
+    WEB.mkdir(parents=True, exist_ok=True)
+    if GATE["on"] and name not in ("model-report.json", "photos.json", "comparable-players.json", "nba-rosters.json"):
+        obj = strip_probs(obj)
+        if name == "lee-probability.json":
+            obj["history"] = []
+    (WEB / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), default=_d), encoding="utf-8")
+
+
+def _d(o):
+    if isinstance(o, (pd.Timestamp, datetime)):
+        return o.strftime("%Y-%m-%d")
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return None if np.isnan(o) else round(float(o), 6)
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if pd.isna(o):
+        return None
+    return str(o)
+
+
+def r(x, n=4):
+    try:
+        if x is None or pd.isna(x):
+            return None
+        return round(float(x), n)
+    except Exception:
+        return None
+
+
+# ----------------------------------------------------------------- contributions (M2)
+def m2_contrib(spec, pre: pd.DataFrame, post: pd.DataFrame):
+    """Exact additive decomposition of the logit change for the linear model."""
+    m = spec[1]
+    Xa, _ = T.design(pre, m["med"]); Xb, _ = T.design(post, m["med"])
+    w = m["m"].coef_[0] / m["sc"].scale_
+    d = (Xb.values[0] - Xa.values[0]) * w
+    cols = list(Xa.columns)
+    out = {}
+    for c, v in zip(cols, d):
+        g = "interaction" if "*" in c else next((k for k, vs in GROUPS.items() if c in vs), "profile")
+        out[g] = out.get(g, 0.0) + float(v)
+    return out
+
+
+def headline(g, prev_games, d_tw, first):
+    fg3m, fg3a, pts, reb, fga, fgm = g["FG3M"], g["FG3A"], g["PTS"], g["REB"], g["FGA"], g["FGM"]
+    ts = pts / (2 * (fga + 0.44 * g["FTA"])) if (fga + g["FTA"]) else 0
+    up = d_tw is not None and d_tw > 0.0005
+    down = d_tw is not None and d_tw < -0.0005
+    prev_down = len(prev_games) and prev_games[-1].get("d_tw") is not None and prev_games[-1]["d_tw"] < 0
+    if first:
+        return ("NBA를 향한 첫걸음", "The first step toward the NBA")
+    if d_tw is None:  # probabilities withheld: headline from the box score only
+        if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5:
+            return (f"3점슛 {fg3m}개, 외곽포가 터진 경기", f"{fg3m} threes on the night")
+        if pts >= 20:
+            return (f"{pts}득점 경기", f"A {pts}-point night")
+        if reb >= 10:
+            return (f"리바운드 {reb}개", f"{reb} rebounds")
+        if pts <= 5:
+            return ("침묵한 슛", "A quiet shooting night")
+        return (f"{pts}득점 {reb}리바운드", f"{pts} points, {reb} rebounds")
+    if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5 and up:
+        return ("3점슛이 열어준 가능성", "Threes open the door")
+    if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5:
+        return ("터진 외곽포, 그러나 확률은 제자리", "Hot from deep, odds hold")
+    if reb >= 10 and up:
+        return ("리바운드로 증명한 또 다른 가치", "Proving value on the glass")
+    if ts >= 0.65 and pts < 15 and up:
+        return ("득점보다 빛난 효율", "Efficiency over volume")
+    if pts >= 20 and up:
+        return (f"{pts}득점, 확률을 끌어올린 경기", f"{pts} points, odds rising")
+    if up and prev_down:
+        return ("다시 상승하는 NBA 입성 가능성", "Odds climbing again")
+    if (pts <= 5 or (fga >= 5 and fgm / fga < 0.3)) and down:
+        return ("흔들린 슛감, 내려간 확률", "Cold shooting, falling odds")
+    if down:
+        return ("한 걸음 물러선 경기", "A step back")
+    if up:
+        return ("조금 더 가까워진 NBA", "A little closer")
+    return ("변화 없는 하루", "Little change")
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    S = pd.read_parquet(PROC / "snapshots.parquet")
+    cur = S[S.season == CURRENT].copy()
+    meta = json.loads((ART / "meta.json").read_text())
+    sel = json.loads((CAL / "selection.json").read_text())
+    final = json.loads((CAL / "final_test.json").read_text()) if (CAL / "final_test.json").exists() else None
+    validated = bool(final and final["targets"].get("twS", {}).get("passes"))
+    GATE["on"] = not validated
+    preds, viol = predict_current()
+    preds["landmark"] = pd.to_datetime(preds.landmark)
+    today = preds.landmark.max()
+
+    # -------------------------------------------------------------- prediction log (append-only)
+    PRED.mkdir(parents=True, exist_ok=True)
+    logp = PRED / "predictions.csv"
+    cols = ["generated_at", "data_date", "player_id", "model_version", "pred_type", "twS", "twS_lo", "twS_hi",
+            "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30", "rank_tw", "n_pool",
+            "features_hash"]
+    existing = pd.read_csv(logp) if logp.exists() else pd.DataFrame(columns=cols)
+    have = set(zip(existing.data_date.astype(str), existing.player_id.astype(int), existing.pred_type)) if len(existing) else set()
+    preds["rank_tw"] = preds.groupby("landmark").twS.rank(ascending=False, method="min")
+    preds["n_pool"] = preds.groupby("landmark").twS.transform(lambda s: s.notna().sum())
+    new_rows = []
+    for rr in preds.itertuples():
+        dd = rr.landmark.strftime("%Y-%m-%d")
+        ptype = "live" if rr.landmark >= LAUNCH else "reconstructed"
+        if (dd, int(rr.PLAYER_ID), ptype) in have:
+            continue
+        new_rows.append(dict(generated_at=now.isoformat(), data_date=dd, player_id=int(rr.PLAYER_ID),
+                             model_version=rr.model_version, pred_type=ptype,
+                             **{k: r(getattr(rr, k, None), 6) for k in ["twS", "twS_lo", "twS_hi", "anyS", "anyS_lo", "anyS_hi", "debutS", "tw7", "tw30", "any7", "any30"]},
+                             rank_tw=r(rr.rank_tw, 0), n_pool=int(rr.n_pool), features_hash=""))
+    if new_rows:
+        with open(logp, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            if not len(existing):
+                w.writeheader()
+            w.writerows(new_rows)
+    log = pd.read_csv(logp)
+    # the public series: first published value per (date, player, type); live never overwritten
+    log = log.sort_values("generated_at").drop_duplicates(["data_date", "player_id", "pred_type"], keep="first")
+
+    # -------------------------------------------------------------- Lee
+    lee_p = preds[preds.PLAYER_ID == LEE].sort_values("landmark")
+    lee_log = log[log.player_id == LEE].sort_values("data_date")
+    gl_games = pd.read_parquet(PROC / "gl_games.parquet")
+    lg = gl_games[(gl_games.PLAYER_ID == LEE)].sort_values("GAME_DATE")
+    lg_cur = lg[lg.season == CURRENT]
+    art = pickle.load(open(ART / "twS.pkl", "rb"))
+    cur_lee = cur[cur.PLAYER_ID == LEE].sort_values("landmark").copy()
+    for p in "GFC":
+        cur_lee["pos_" + p] = cur_lee.POSITION.fillna("").str.contains(p).astype(int)
+
+    def p_at(date):
+        x = lee_p[lee_p.landmark == date]
+        return x.iloc[0] if len(x) else None
+
+    tg = gl_games[gl_games.season == CURRENT]
+    team_names = dict(zip(tg.TEAM_ABBREVIATION, tg.TEAM_NAME))
+    games = []
+    for i, g in enumerate(lg_cur.to_dict("records")):
+        d = pd.Timestamp(g["GAME_DATE"])
+        pre, post = p_at(d), p_at(d + pd.Timedelta(days=1))
+        d_tw = (post.twS - pre.twS) if (pre is not None and post is not None and pd.notna(pre.twS) and pd.notna(post.twS)) else None
+        contrib = None
+        if art["code"] == "M2" and pre is not None and post is not None:
+            a = cur_lee[cur_lee.landmark == d]; b = cur_lee[cur_lee.landmark == d + pd.Timedelta(days=1)]
+            if len(a) and len(b):
+                c = m2_contrib(art["spec"], a, b)
+                tot = sum(c.values())
+                contrib = [dict(key=k, ko=GROUP_LABEL[k][0], en=GROUP_LABEL[k][1], logit=round(v, 4),
+                                pp=round(100 * d_tw * v / tot, 2) if tot and d_tw is not None else None)
+                           for k, v in sorted(c.items(), key=lambda kv: -abs(kv[1])) if abs(v) > 1e-4]
+        h = headline(g, games, d_tw if validated else None, i == 0)
+        fga, fta = g["FGA"], g["FTA"]
+        games.append(dict(n=i + 1, date=d, game_id=g["GAME_ID"], opp=g["OPP_TEAM_ABBREVIATION"],
+                          opp_name=team_names.get(g["OPP_TEAM_ABBREVIATION"], g["OPP_TEAM_ABBREVIATION"]),
+                          home=bool(g["home"]), wl=g["WL"], team_pts=g["T_PTS"], opp_pts=g["OPP_PTS"],
+                          game_type=g["game_type"], min=g["MIN"], pts=g["PTS"], reb=g["REB"], oreb=g["OREB"],
+                          dreb=g["DREB"], ast=g["AST"], stl=g["STL"], blk=g["BLK"], tov=g["TOV"], pf=g["PF"],
+                          fgm=g["FGM"], fga=fga, fg3m=g["FG3M"], fg3a=g["FG3A"], ftm=g["FTM"], fta=fta,
+                          pm=g["PLUS_MINUS"], ts=r(g["PTS"] / (2 * (fga + 0.44 * fta)) if (fga + fta) else None),
+                          tw_pre=r(pre.twS) if pre is not None else None, tw_post=r(post.twS) if post is not None else None,
+                          any_pre=r(pre.anyS) if pre is not None else None, any_post=r(post.anyS) if post is not None else None,
+                          d_tw=r(d_tw), headline_ko=h[0], headline_en=h[1], contrib=contrib,
+                          pred_type="live" if d + pd.Timedelta(days=1) >= LAUNCH else "reconstructed"))
+    for g in games:
+        g.pop("d_tw_internal", None)
+
+    # shot chart (official coordinates only)
+    shots = []
+    for st in ("Showcase", "Regular Season"):
+        try:
+            sd = gl("shotchartdetail", {"LeagueID": "20", "PlayerID": LEE, "Season": CURRENT, "SeasonType": st,
+                                        "TeamID": 0, "GameID": "", "ContextMeasure": "FGA", "LastNGames": 0,
+                                        "Month": 0, "OpponentTeamID": 0, "Period": 0, "DateFrom": "", "DateTo": "",
+                                        "Outcome": "", "Location": "", "SeasonSegment": "", "VsConference": "",
+                                        "VsDivision": "", "PlayerPosition": "", "RookieYear": "", "GameSegment": ""},
+                    "shots", f"lee_{CURRENT}_{st.replace(' ', '')}", refresh=True)
+            for s in rows(sd):
+                shots.append(dict(g=s["GAME_ID"], x=s["LOC_X"], y=s["LOC_Y"], m=s["SHOT_MADE_FLAG"],
+                                  t=s["SHOT_TYPE"][:1], z=s["SHOT_ZONE_BASIC"], d=s["SHOT_DISTANCE"]))
+        except Exception as e:
+            print("shots", st, e)
+    for g in games:
+        g["shots"] = [s for s in shots if s["g"] == g["game_id"]]
+    jdump("lee-games.json", dict(season=CURRENT, games=games))
+
+    # probability history
+    hist = []
+    for rr in lee_log.itertuples():
+        hist.append(dict(date=rr.data_date, type=rr.pred_type, version=rr.model_version, twS=r(rr.twS),
+                         lo=r(rr.twS_lo), hi=r(rr.twS_hi), anyS=r(rr.anyS), any_lo=r(rr.anyS_lo), any_hi=r(rr.anyS_hi),
+                         rank=r(rr.rank_tw, 0), pool=int(rr.n_pool)))
+    cal = pd.read_parquet(PROC / "calendar.parquet").set_index("season")
+    events = [dict(date=lg_cur.GAME_DATE.min(), ko="시즌 첫 경기", en="Season opener")] if len(lg_cur) else []
+    if len(lg_cur):
+        best = lg_cur.sort_values(["PTS", "GAME_DATE"], ascending=[False, True]).iloc[0]
+        events.append(dict(date=best.GAME_DATE, ko=f"시즌 최고 {int(best.PTS)}득점", en=f"Season-high {int(best.PTS)} pts"))
+        b3 = lg_cur.sort_values(["FG3M", "GAME_DATE"], ascending=[False, True]).iloc[0]
+        events.append(dict(date=b3.GAME_DATE, ko=f"시즌 최다 3점 {int(b3.FG3M)}개", en=f"Season-high {int(b3.FG3M)} threes"))
+    mv = pd.read_parquet(PROC / "movement.parquet")
+    por = mv[(mv.TEAM_SLUG == "blazers") & (mv.date >= pd.Timestamp("2026-07-01"))]
+    for e in por[por.event.isin(["sign_two_way", "convert", "waive"])].itertuples():
+        if e.date >= pd.Timestamp(f"{CURRENT[:4]}-11-01"):
+            events.append(dict(date=e.date, ko="포틀랜드 계약 변동", en="Portland roster move", detail=e.TRANSACTION_DESCRIPTION))
+    key_dates = [dict(date=pd.Timestamp(REGIME[CURRENT]["deadline"]), ko="투웨이 계약 마감(3월 4일)", en="Two-way signing deadline (Mar 4)")]
+    jdump("lee-probability.json", dict(history=hist, events=events, key_dates=key_dates,
+                                       launch=LAUNCH, note_types={"reconstructed": "출시 전 과거 데이터 기반 재현값",
+                                                                  "live": "공개 당시 예측값"}))
+
+    # -------------------------------------------------------------- league pool & board
+    latest = preds[preds.landmark == today].copy()
+    prev7 = preds[preds.landmark == today - pd.Timedelta(days=7)][["PLAYER_ID", "twS", "anyS"]].rename(columns={"twS": "tw_prev", "anyS": "any_prev"})
+    latest = latest.merge(prev7, on="PLAYER_ID", how="left")
+    snap_t = cur[cur.landmark == today].set_index("PLAYER_ID")
+    board = []
+    for rr in latest.sort_values("anyS", ascending=False).itertuples():
+        s = snap_t.loc[rr.PLAYER_ID] if rr.PLAYER_ID in snap_t.index else None
+        board.append(dict(id=int(rr.PLAYER_ID), name=rr.name, team=rr.team,
+                          age=r(s.age, 1) if s is not None else None, pos=(s.POSITION if s is not None else None),
+                          ht=r(s.height_in, 0) if s is not None else None, gp=int(rr.GP),
+                          pts36=r(s.pts36, 1) if s is not None else None, ts=r(s.ts, 3) if s is not None else None,
+                          fg3=r(s.fg3_raw, 3) if s is not None else None, fg3a36=r(s.fg3a36, 1) if s is not None else None,
+                          drafted=int(s.drafted) if s is not None and pd.notna(s.drafted) else None,
+                          nba_g=int(rr.nba_games_prior), tw_eligible=int(rr.twoway_eligible_approx),
+                          twS=r(rr.twS), twS_lo=r(getattr(rr, "twS_lo", None)), twS_hi=r(getattr(rr, "twS_hi", None)),
+                          anyS=r(rr.anyS), debutS=r(rr.debutS), tw30=r(rr.tw30), any30=r(rr.any30),
+                          d_tw=r(rr.twS - rr.tw_prev) if pd.notna(rr.tw_prev) and pd.notna(rr.twS) else None,
+                          d_any=r(rr.anyS - rr.any_prev) if pd.notna(rr.any_prev) else None))
+    tw_rank = latest.twS.rank(ascending=False, method="min")
+    any_rank = latest.anyS.rank(ascending=False, method="min")
+    latest["tw_rank"] = tw_rank; latest["any_rank"] = any_rank
+    # signed this season (G League players who got a new NBA contract)
+    sig = pd.read_parquet(PROC / "signing_events.parquet")
+    glc = set(gl_games[gl_games.season == CURRENT].PLAYER_ID)
+    sg = sig[sig.new & (sig.season == CURRENT) & sig.PLAYER_ID.isin(glc) & (sig.date >= cal.loc[CURRENT, "gl_first"])]
+    names = gl_games.drop_duplicates("PLAYER_ID").set_index("PLAYER_ID").PLAYER_NAME
+    signed = [dict(id=int(e.PLAYER_ID), name=names.get(e.PLAYER_ID, e.PLAYER_SLUG), date=e.date, type=e.event,
+                   desc=e.TRANSACTION_DESCRIPTION,
+                   last_pub=r(log[(log.player_id == e.PLAYER_ID) & (log.data_date < e.date.strftime("%Y-%m-%d"))].sort_values("data_date").twS.iloc[-1])
+                   if len(log[(log.player_id == e.PLAYER_ID) & (log.data_date < e.date.strftime("%Y-%m-%d"))]) else None)
+              for e in sg.sort_values("date", ascending=False).itertuples()]
+    jdump("callup-board.json", dict(date=today, players=board, signed=signed,
+                                    n_pool=int(latest.anyS.notna().sum()), n_tw_pool=int(latest.twS.notna().sum())))
+
+    # -------------------------------------------------------------- Lee competitiveness (percentiles)
+    allp = cur[(cur.landmark == today)].copy()
+    lee_s = allp[allp.PLAYER_ID == LEE].iloc[0]
+    metrics_def = [("pts36", "36분당 득점", "Points per 36", False, "MIN", 60), ("fg3_raw", "3점슛 성공률", "3P%", False, "FG3A", 15),
+                   ("fg3a36", "36분당 3점 시도", "3PA per 36", False, "MIN", 60), ("ts", "TS%", "TS%", False, "MIN", 60),
+                   ("usg", "USG%", "USG%", False, "MIN", 60), ("reb36", "36분당 리바운드", "Rebounds per 36", False, "MIN", 60),
+                   ("ast36", "36분당 어시스트", "Assists per 36", False, "MIN", 60), ("tov36", "36분당 턴오버(낮을수록 좋음)", "Turnovers per 36 (lower is better)", True, "MIN", 60),
+                   ("stl36", "36분당 스틸", "Steals per 36", False, "MIN", 60), ("blk36", "36분당 블록", "Blocks per 36", False, "MIN", 60),
+                   ("plus_minus36", "36분당 득실 마진", "Plus-minus per 36", False, "MIN", 60)]
+    pos_key = str(lee_s.POSITION or "").split("-")[0]
+    comp = []
+    for k, ko, en, inv, basis, thr in metrics_def:
+        pool = allp[(allp[basis] >= thr) & allp[k].notna()]
+        posp = pool[pool.POSITION.fillna("").str.contains(pos_key)] if pos_key else pool
+        def pct(p):
+            if not len(p) or pd.isna(lee_s[k]):
+                return None
+            v = (p[k] < lee_s[k]).mean() + 0.5 * (p[k] == lee_s[k]).mean()
+            return round(100 * ((1 - v) if inv else v), 1)
+        comp.append(dict(key=k, ko=ko, en=en, value=r(lee_s[k], 3), pct_all=pct(pool), n_all=int(len(pool)),
+                         pct_pos=pct(posp), n_pos=int(len(posp)), min_basis=basis, min_value=thr,
+                         qualified=bool(lee_s[basis] >= thr)))
+    lee_now = latest[latest.PLAYER_ID == LEE]
+    # -------------------------------------------------------------- comparables
+    hist_rows = S[(S.at_risk == 1) & (S.observed == 1) & (S.GP >= 3)].copy()
+    dss = int(lee_s.days_since_start)
+    hist_rows["dd"] = (hist_rows.days_since_start - dss).abs()
+    hist_rows = hist_rows.sort_values("dd").groupby(["PLAYER_ID", "season"]).head(1)
+    hist_rows = hist_rows[hist_rows.dd <= 10]
+    feats = ["age", "height_in", "mpg", "pts36", "fg3_eb", "fg3a36", "ts", "usg", "reb36", "ast36", "stl36", "blk36",
+             "nba_games_prior", "gl_seasons_prior"]
+    Z = hist_rows[feats].astype(float)
+    mu, sd = Z.mean(), Z.std().replace(0, 1)
+    zl = ((lee_s[feats].astype(float) - mu) / sd).fillna(0)
+    zz = ((Z - mu) / sd).fillna(0)
+    hist_rows["dist"] = np.sqrt(((zz - zl) ** 2).sum(1))
+    top = hist_rows.sort_values("dist").head(50)
+    nba = pd.read_parquet(PROC / "nba_games.parquet")
+    nba = nba[nba.game_type == "regular"]
+    comps = []
+    for c in top.itertuples():
+        after = nba[(nba.PLAYER_ID == c.PLAYER_ID) & (nba.GAME_DATE >= c.landmark)]
+        comps.append(dict(id=int(c.PLAYER_ID), name=c.name, season=c.season, team=c.team, age=r(c.age, 1),
+                          ht=r(c.height_in, 0), pos=c.POSITION, gp=int(c.GP), pts36=r(c.pts36, 1), fg3=r(c.fg3_raw, 3),
+                          fg3a36=r(c.fg3a36, 1), ts=r(c.ts, 3), usg=r(c.usg, 3), dist=r(c.dist, 3),
+                          twS=int(c.twS), anyS=int(c.anyS),
+                          days_to_contract=int((c.any_date - c.landmark).days) if pd.notna(c.any_date) else None,
+                          nba_games_after=int(len(after)), nba_seasons_after=int(after.season.nunique()),
+                          settled=bool(len(after) >= 82)))
+    jdump("comparable-players.json", dict(as_of_days=dss, method="표준화 유클리드 거리(14개 변수), 같은 시즌 경과일 ±10일",
+                                          features=feats, players=comps,
+                                          pool=int(len(hist_rows))))
+    # -------------------------------------------------------------- NBA two-way market
+    tw = pd.read_csv(PROC / "twoway_tracker.csv")
+    from pipeline.cleaners.build_db import norm_name
+    mvn = mv[mv.event.isin(["sign_two_way"])].sort_values("date").copy()
+    mvn["nk"] = mvn.PLAYER_SLUG.fillna("").str.replace("-", " ").map(norm_name)
+    lastsign = mvn.groupby("nk").tail(1).set_index("nk")
+    teams = {}
+    for t in tw.itertuples():
+        nk = norm_name(t.name)
+        ls = lastsign.loc[nk] if nk in lastsign.index else None
+        teams.setdefault(t.nba_team, dict(team=t.nba_team, gl_team=t.gl_team, players=[]))
+        teams[t.nba_team]["players"].append(dict(name=t.name, id=int(ls.PLAYER_ID) if ls is not None else None,
+                                                 signed=ls.date if ls is not None else None))
+    recent = mv[(mv.date >= today - pd.Timedelta(days=30)) & mv.event.isin(["sign_two_way", "convert", "waive", "sign_ten_day", "sign_standard", "sign_rest_of_season"])]
+    slug2team = {}
+    for e in mv.dropna(subset=["TEAM_SLUG"]).itertuples():
+        pass
+    out_teams = []
+    for tname, tv in sorted(teams.items()):
+        slug = tname.split()[-1].lower()
+        rec = recent[recent.TEAM_SLUG.fillna("").str.contains(slug[:5])]
+        cnt = len(tv["players"])
+        for p in tv["players"]:
+            p["status"] = "new" if p["signed"] is not None and pd.Timestamp(p["signed"]) >= today - pd.Timedelta(days=30) else "active"
+        out_teams.append(dict(team=tname, gl_team=tv["gl_team"], players=tv["players"],
+                              open=max(0, REGIME[CURRENT]["slots"] - cnt), slots=REGIME[CURRENT]["slots"],
+                              recent=[dict(date=e.date, desc=e.TRANSACTION_DESCRIPTION, event=e.event) for e in rec.sort_values("date", ascending=False).itertuples()][:6],
+                              highlight="Portland" in tname))
+    jdump("nba-rosters.json", dict(date=today, slots_per_team=REGIME[CURRENT]["slots"], total_slots=30 * REGIME[CURRENT]["slots"],
+                                   filled=int(len(tw)), teams=out_teams,
+                                   source="https://gleague.nba.com/twowayplayers"))
+    # -------------------------------------------------------------- latest / profile / model report / status
+    sched = []
+    try:
+        sd = gl("scheduleleaguev2", {"LeagueID": "20", "Season": CURRENT}, "schedule", f"gl_{CURRENT}", refresh=True)
+        for x in sd["leagueSchedule"]["gameDates"]:
+            for g in x["games"]:
+                if "RCR" in (g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"]) and g["gameStatus"] == 1:
+                    sched.append(dict(date=g["gameDateTimeEst"], home=g["homeTeam"]["teamTricode"], away=g["awayTeam"]["teamTricode"],
+                                      home_name=f'{g["homeTeam"]["teamCity"]} {g["homeTeam"]["teamName"]}',
+                                      away_name=f'{g["awayTeam"]["teamCity"]} {g["awayTeam"]["teamName"]}'))
+    except Exception as e:
+        print("schedule", e)
+    lp = lee_now.iloc[0] if len(lee_now) else None
+    prev_pub = lee_log[lee_log.data_date < today.strftime("%Y-%m-%d")]
+    latest_json = dict(updated_at=now.isoformat(), data_date=today, last_game=games[-1]["date"] if games else None,
+                       model=dict(version=meta["version"], status="validated" if validated else "validating",
+                                  fitted_at=meta["fitted_at"], train_seasons=meta["train_seasons"], selection=sel),
+                       lee=None if lp is None else dict(
+                           twS=r(lp.twS), twS_lo=r(lp.get("twS_lo")), twS_hi=r(lp.get("twS_hi")), anyS=r(lp.anyS),
+                           anyS_lo=r(lp.get("anyS_lo")), anyS_hi=r(lp.get("anyS_hi")), debutS=r(lp.debutS),
+                           tw7=r(lp.tw7), tw30=r(lp.tw30), any7=r(lp.any7), any30=r(lp.any30),
+                           rank_tw=int(lp.tw_rank) if pd.notna(lp.tw_rank) else None, n_tw=int(latest.twS.notna().sum()),
+                           rank_any=int(lp.any_rank), n_any=int(latest.anyS.notna().sum()),
+                           prev_twS=r(prev_pub.twS.iloc[-1]) if len(prev_pub) else None,
+                           prev_date=prev_pub.data_date.iloc[-1] if len(prev_pub) else None,
+                           days_to_deadline=int((pd.Timestamp(REGIME[CURRENT]["deadline"]) - today).days)),
+                       next_games=sched[:3], consistency_violations=viol, phase="THE CHASE")
+    jdump("latest.json", latest_json)
+    season_tbl = []
+    for (season, team), g in lg.groupby(["season", "TEAM_ABBREVIATION"]):
+        season_tbl.append(dict(season=season, team=team, team_name=g.TEAM_NAME.iloc[0], gp=int(len(g)), min=r(g.MIN.mean(), 1),
+                               pts=r(g.PTS.mean(), 1), reb=r(g.REB.mean(), 1), ast=r(g.AST.mean(), 1),
+                               fg=r(g.FGM.sum() / g.FGA.sum(), 3), fg3=r(g.FG3M.sum() / max(g.FG3A.sum(), 1), 3),
+                               fg3a=r(g.FG3A.mean(), 1), ft=r(g.FTM.sum() / max(g.FTA.sum(), 1), 3),
+                               ts=r(g.PTS.sum() / (2 * (g.FGA.sum() + 0.44 * g.FTA.sum())), 3)))
+    timeline = json.loads((ROOT / "data" / "reference" / "lee_timeline.json").read_text(encoding="utf-8"))
+    jdump("lee-profile.json", dict(id=LEE, name_ko="이현중", name_en="Hyunjung Lee", birthdate="2000-10-23",
+                                   height="6-7 (201cm)", weight="210 lb (95kg)", position="G/F", college="Davidson",
+                                   country="South Korea", draft="2022 미지명", team="Rip City Remix",
+                                   status=dict(ko="NBA 계약 없음 — G리그 계약 선수는 30개 NBA 구단 누구와도 계약 가능",
+                                               en="No NBA contract — any of the 30 NBA teams can sign a G League player",
+                                               source="cbaguide.com: G League Contracts ... contain no exclusivity and any NBA Team can sign"),
+                                   seasons=season_tbl, competitiveness=comp, pos_group=pos_key, timeline=timeline))
+    rep = dict(dev=pd.read_csv(CAL / "dev_summary.csv").to_dict("records"), selection=sel, final=final,
+               research=json.loads((PROC / "research.json").read_text(encoding="utf-8")),
+               population=json.loads((PROC / "population.json").read_text(encoding="utf-8")) if (PROC / "population.json").exists() else None,
+               coefficients=coef_table(art) if art["code"] == "M2" else None, version=meta["version"])
+    jdump("model-report.json", rep)
+    status = dict(updated_at=now.isoformat(), data_date=today,
+                  sources=[dict(name="NBA G League Stats (stats.gleague.nba.com)", use="경기 기록·팀 기록·선수 신상·슈팅 좌표·일정"),
+                           dict(name="NBA 공식 선수 이동 기록 (NBA_Player_Movement.json)", use="계약·방출·전환 사건"),
+                           dict(name="NBA G League 시즌별 콜업 목록 (gleague.nba.com)", use="계약 사건 대조"),
+                           dict(name="NBA G League Two-Way Tracker", use="현재 투웨이 계약 현황"),
+                           dict(name="대한민국농구협회 갤러리 · Wikimedia Commons · NBA G League 헤드샷", use="사진")])
+    jdump("data-status.json", status)
+    # DataBrew card — same shape as databrew/now/activity.json project items (+ live fields)
+    jdump("databrew-card.json", dict(
+        id="lee-watch", name="이현중 WATCH", description="이현중은 NBA에 얼마나 가까워졌을까?", series="watch",
+        category="SPORTS", project_url="https://raspos.github.io/lee-watch/", url="https://raspos.github.io/lee-watch/",
+        thumbnail="https://raspos.github.io/lee-watch/og.png", paused=False,
+        story=("이현중의 NBA 도전을 매 경기 기록합니다. 2017-18시즌 이후 G리그에서 NBA 계약이 없던 선수 전원의 "
+               "계약 성공·실패 기록으로 학습한 모형이 투웨이 계약 확률을 매일 계산합니다."),
+        headline_ko=games[-1]["headline_ko"] if games else None,
+        value=None if lp is None or not validated else r(lp.twS, 3), value_label="투웨이 계약 확률",
+        status="validated" if validated else "validating", updated=today,
+        stories_meta=dict(tags=["NBA", "G리그", "이현중", "스포츠 데이터"], lang=["ko", "en"])))
+    print("exported", today.date(), "lee twS", None if lp is None else r(lp.twS), "viol", viol)
+
+
+def coef_table(art):
+    m = art["spec"][1]
+    w = m["m"].coef_[0]
+    cols = m["cols"]
+    t = sorted(zip(cols, w), key=lambda kv: -abs(kv[1]))
+    return [dict(feature=c, coef_std=round(float(v), 4)) for c, v in t]
+
+
+if __name__ == "__main__":
+    main()

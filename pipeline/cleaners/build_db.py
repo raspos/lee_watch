@@ -35,8 +35,19 @@ def season_of(d: pd.Series) -> pd.Series:
     return y.astype(str) + "-" + ((y + 1) % 100).astype(str).str.zfill(2)
 
 
+HIST = ROOT / "data" / "historical"
+CURRENT = "2026-27"
+
+
 def load_logs(folder: str, pot: str) -> pd.DataFrame:
+    """Frozen historical seasons (data/historical) + raw API files for any other season."""
     frames = []
+    hist_file = HIST / f"{folder}_{pot}.parquet"
+    hist_seasons = set()
+    if hist_file.exists():
+        h = pd.read_parquet(hist_file)
+        hist_seasons = set(h["season"].unique())
+        frames.append(h)
     for f in sorted(glob.glob(str(RAW / folder / f"{pot}_*.json"))):
         if f.endswith(".meta.json"):
             continue
@@ -44,12 +55,16 @@ def load_logs(folder: str, pot: str) -> pd.DataFrame:
         rs = d["resultSets"][0]
         if not rs["rowSet"]:
             continue
+        season = Path(f).stem.split("_")[1]
+        if season in hist_seasons:
+            continue
         df = pd.DataFrame(rs["rowSet"], columns=rs["headers"])
-        df["season"] = Path(f).stem.split("_")[1]
+        df["season"] = season
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
     df["game_type"] = df["SEASON_ID"].astype(str).str[0].map(TYPE_BY_PREFIX)
     df["GAME_DATE"] = pd.to_datetime(df["GAME_DATE"])
+    df = df.drop(columns=[c for c in df.columns if c in ("VIDEO_AVAILABLE",)])
     key = ["GAME_ID", "PLAYER_ID"] if pot == "P" else ["GAME_ID", "TEAM_ID"]
     before = len(df)
     df = df.drop_duplicates(key)
@@ -141,20 +156,16 @@ def build():
     m.to_parquet(PROC / "movement.parquet", index=False)
     audit["movement_rows"] = len(m)
 
-    # bios
-    bfile = RAW / "bios_all.json"
-    if bfile.exists():
-        b = pd.DataFrame(json.loads(bfile.read_text(encoding="utf-8"))["rows"])
-    else:
-        rows = []
-        for f in glob.glob(str(RAW / "bios" / "*.json")):
-            if f.endswith(".meta.json"):
-                continue
-            d = json.loads(Path(f).read_text(encoding="utf-8"))
-            rs = d["resultSets"][0]
-            if rs["rowSet"]:
-                rows.append(dict(zip(rs["headers"], rs["rowSet"][0])))
-        b = pd.DataFrame(rows)
+    # bios: frozen historical bios + any raw commonplayerinfo files (new players)
+    rows_ = []
+    for f in glob.glob(str(RAW / "bios" / "*.json")):
+        if f.endswith(".meta.json"):
+            continue
+        d = json.loads(Path(f).read_text(encoding="utf-8"))
+        rs = d["resultSets"][0]
+        if rs["rowSet"]:
+            rows_.append(dict(zip(rs["headers"], rs["rowSet"][0])))
+    b = pd.DataFrame(rows_)
     if len(b):
         b["BIRTHDATE"] = pd.to_datetime(b["BIRTHDATE"].str[:10], errors="coerce")
 
@@ -165,6 +176,11 @@ def build():
                 return np.nan
         b["height_in"] = b["HEIGHT"].map(inches)
         b["weight_lb"] = pd.to_numeric(b["WEIGHT"], errors="coerce")
+    if (HIST / "bios.parquet").exists():
+        h = pd.read_parquet(HIST / "bios.parquet")
+        b = pd.concat([b, h], ignore_index=True) if len(b) else h
+    if len(b):
+        b = b.drop_duplicates("PERSON_ID")
         b.to_parquet(PROC / "bios.parquet", index=False)
     audit["bios"] = len(b)
 
