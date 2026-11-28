@@ -436,7 +436,7 @@ def main():
         for x in sd["leagueSchedule"]["gameDates"]:
             for g in x["games"]:
                 if "RCR" in (g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"]) and g["gameStatus"] == 1:
-                    sched.append(dict(date=g["gameDateTimeEst"], home=g["homeTeam"]["teamTricode"], away=g["awayTeam"]["teamTricode"],
+                    sched.append(dict(date=g["gameDateTimeUTC"], home=g["homeTeam"]["teamTricode"], away=g["awayTeam"]["teamTricode"],
                                       home_name=f'{g["homeTeam"]["teamCity"]} {g["homeTeam"]["teamName"]}',
                                       away_name=f'{g["awayTeam"]["teamCity"]} {g["awayTeam"]["teamName"]}'))
     except Exception as e:
