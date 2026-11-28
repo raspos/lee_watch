@@ -53,7 +53,7 @@ def main():
     local = RAW / "davidson.jpg"
     if not local.exists():
         url = "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Hyun-jung_(cropped).jpg?width=1600"
-        r = requests.get(url, headers={"User-Agent": "lee-watch/1.0 (https://raspos.github.io/lee-watch/)"}, timeout=120)
+        r = requests.get(url, headers={"User-Agent": "lee-watch/1.0 (https://raspos.github.io/lee_watch/)"}, timeout=120)
         r.raise_for_status(); local.write_bytes(r.content)
     files, size = save_variants(Image.open(local), "davidson-2019")
     items.append(dict(id="davidson-2019", era="college", date="2019-11-07",

@@ -495,8 +495,8 @@ def main():
     # DataBrew card — same shape as databrew/now/activity.json project items (+ live fields)
     jdump("databrew-card.json", dict(
         id="lee-watch", name="이현중 WATCH", description="이현중은 NBA에 얼마나 가까워졌을까?", series="watch",
-        category="SPORTS", project_url="https://raspos.github.io/lee-watch/", url="https://raspos.github.io/lee-watch/",
-        thumbnail="https://raspos.github.io/lee-watch/og.png", paused=False,
+        category="SPORTS", project_url="https://raspos.github.io/lee_watch/", url="https://raspos.github.io/lee_watch/",
+        thumbnail="https://raspos.github.io/lee_watch/og.png", paused=False,
         story=("이현중의 NBA 도전을 매 경기 기록합니다. 2017-18시즌 이후 G리그에서 NBA 계약이 없던 선수 전원의 "
                "계약 성공·실패 기록으로 학습한 모형이 투웨이 계약 확률을 매일 계산합니다."),
         headline_ko=games[-1]["headline_ko"] if games else None,

@@ -2,7 +2,7 @@
 
 **NBA까지, 한 경기씩.** 이현중의 NBA 도전을 매 경기 기록하고, 2017-18시즌 이후 G리그에서 NBA 계약이 없던 선수 전원의 계약 성공·실패 기록으로 학습한 **NBA CALL-UP MODEL**로 NBA 입성 확률을 추정하는 DataBrew SPORTS 프로젝트.
 
-- 공개 주소: https://raspos.github.io/lee-watch/
+- 공개 주소: https://raspos.github.io/lee_watch/
 - 검증 프로토콜(모형 학습 전 커밋): [docs/model-protocol.md](docs/model-protocol.md)
 - 연구보고서: [docs/model-report.md](docs/model-report.md)
 - 데이터 사전 / 감사 / 한계: [docs/data-dictionary.md](docs/data-dictionary.md), [docs/data-audit.md](docs/data-audit.md), [docs/limitations.md](docs/limitations.md)
