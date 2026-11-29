@@ -128,7 +128,7 @@ function Hero({ latest, head, shot }: { latest: Latest | null; head?: Photo; sho
         <div className="hero-photo"><img src={head?.files["1600"] || GL_HEAD(1631253)} alt={tr(lang, "이현중", "Hyunjung Lee")} fetchPriority="high" /></div>
       )}
       <div className="hero-copy">
-        <p className="kicker">DataBrew SPORTS · {latest?.phase || "THE CHASE"}</p>
+        <p className="kicker">databrew SPORTS · {latest?.phase || "THE CHASE"}</p>
         <h1><span className="h1-ko">이현중 WATCH</span><span className="h1-en">ROAD TO THE NBA</span></h1>
         <p className="tagline">{tr(lang, "NBA까지, 한 경기씩.", "One game at a time, to the NBA.")}</p>
         <div className="scoreboard">
@@ -717,7 +717,7 @@ function Footer({ latest }: { latest: Latest | null }) {
       <div className="wrap">
         <p className="foot-line">{tr(lang, "꿈은 응원하되, 확률은 데이터에 맡긴다.", "Cheer the dream. Leave the odds to the data.")}</p>
         <p>{tr(lang, "이 사이트는 NBA, NBA G리그, 구단, 선수와 관계없는 독립 데이터 기록입니다.", "An independent data project, not affiliated with the NBA, the G League, any team or the player.")}</p>
-        <p>© <a href="https://raspos.github.io/databrew/">DataBrew</a> · {tr(lang, "업데이트", "Updated")} {latest ? new Date(latest.updated_at).toLocaleString(lang === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul" }) : "—"}</p>
+        <p>© <a href="https://raspos.github.io/databrew/">databrew</a> · {tr(lang, "업데이트", "Updated")} {latest ? new Date(latest.updated_at).toLocaleString(lang === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul" }) : "—"}</p>
       </div>
     </footer>
   );

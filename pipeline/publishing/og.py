@@ -39,7 +39,7 @@ def main():
     d.rectangle([0, 0, W - tw - 60, H], fill=(18, 18, 18))
     d.polygon([(W - tw - 60, 0), (W - tw - 40, 0), (W - tw - 80, H), (W - tw - 60, H)], fill=(18, 18, 18))
     x = 56
-    d.text((x, 52), "DataBrew SPORTS · WATCH", font=font("Oswald.ttf", 22), fill=(164, 159, 148))
+    d.text((x, 52), "databrew SPORTS · WATCH", font=font("Oswald.ttf", 22), fill=(164, 159, 148))
     d.text((x, 86), "이현중 WATCH", font=font("Pretendard-Black.otf", 68), fill=(255, 255, 255))
     d.text((x, 166), "ROAD TO THE NBA", font=font("Oswald.ttf", 40), fill=(247, 103, 7))
     lee = latest.get("lee") or {}
