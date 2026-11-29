@@ -126,42 +126,40 @@ def m2_contrib(spec, pre: pd.DataFrame, post: pd.DataFrame):
 
 
 def headline(g, prev_games, d_tw, first):
-    fg3m, fg3a, pts, reb, fga, fgm = g["FG3M"], g["FG3A"], g["PTS"], g["REB"], g["FGA"], g["FGM"]
-    ts = pts / (2 * (fga + 0.44 * g["FTA"])) if (fga + g["FTA"]) else 0
-    up = d_tw is not None and d_tw > 0.0005
-    down = d_tw is not None and d_tw < -0.0005
-    prev_down = len(prev_games) and prev_games[-1].get("d_tw") is not None and prev_games[-1]["d_tw"] < 0
+    """Factual headline from the box score only (the probability change is shown as a number,
+    never attributed to the game in the headline: it also moves with time and the contract market)."""
+    pts, reb, ast = int(g["PTS"]), int(g["REB"]), int(g["AST"])
+    m3, a3 = int(g["FG3M"]), int(g["FG3A"])
+    prev_pts = [x["pts"] for x in prev_games]
+    dd = sum(v >= 10 for v in (pts, reb, ast)) >= 2
+    prev_dd = any(sum(v >= 10 for v in (x["pts"], x["reb"], x["ast"])) >= 2 for x in prev_games)
+    streak = 1
+    for x in reversed(prev_games):
+        if x["pts"] >= 10 and pts >= 10:
+            streak += 1
+        else:
+            break
     if first:
-        return ("NBA를 향한 첫걸음", "The first step toward the NBA")
-    if d_tw is None:  # probabilities withheld: headline from the box score only
-        if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5:
-            return (f"3점슛 {fg3m}개, 외곽포가 터진 경기", f"{fg3m} threes on the night")
-        if pts >= 20:
-            return (f"{pts}득점 경기", f"A {pts}-point night")
-        if reb >= 10:
-            return (f"리바운드 {reb}개", f"{reb} rebounds")
-        if pts <= 5:
-            return ("침묵한 슛", "A quiet shooting night")
-        return (f"{pts}득점 {reb}리바운드", f"{pts} points, {reb} rebounds")
-    if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5 and up:
-        return ("3점슛이 열어준 가능성", "Threes open the door")
-    if fg3m >= 4 and fg3a and fg3m / fg3a >= 0.5:
-        return ("터진 외곽포, 그러나 확률은 제자리", "Hot from deep, odds hold")
-    if reb >= 10 and up:
-        return ("리바운드로 증명한 또 다른 가치", "Proving value on the glass")
-    if ts >= 0.65 and pts < 15 and up:
-        return ("득점보다 빛난 효율", "Efficiency over volume")
-    if pts >= 20 and up:
-        return (f"{pts}득점, 확률을 끌어올린 경기", f"{pts} points, odds rising")
-    if up and prev_down:
-        return ("다시 상승하는 NBA 입성 가능성", "Odds climbing again")
-    if (pts <= 5 or (fga >= 5 and fgm / fga < 0.3)) and down:
-        return ("흔들린 슛감, 내려간 확률", "Cold shooting, falling odds")
-    if down:
-        return ("한 걸음 물러선 경기", "A step back")
-    if up:
-        return ("조금 더 가까워진 NBA", "A little closer")
-    return ("변화 없는 하루", "Little change")
+        return (f"시즌 첫 경기 {pts}득점·3점슛 {m3}/{a3}", f"Season opener: {pts} pts, {m3}/{a3} from three")
+    if prev_pts and pts > max(prev_pts) and pts >= 15:
+        if m3 >= 4:
+            return (f"{pts}득점·3점슛 {m3}개…시즌 최고", f"Season-high {pts} pts with {m3} threes")
+        return (f"{pts}득점, 시즌 최고 기록", f"Season-high {pts} points")
+    if dd:
+        k = f"{pts}득점 {reb}리바운드" if reb >= 10 else f"{pts}득점 {ast}어시스트"
+        ke = f"{pts} pts, {reb} reb" if reb >= 10 else f"{pts} pts, {ast} ast"
+        return ((f"첫 더블더블, {k}" if not prev_dd else f"더블더블, {k}"), (f"First double-double: {ke}" if not prev_dd else f"Double-double: {ke}"))
+    if m3 >= 5:
+        return (f"3점슛 {m3}/{a3}, {pts}득점", f"{m3}-of-{a3} from three, {pts} pts")
+    if streak >= 3:
+        return (f"{streak}경기 연속 두 자릿수 득점({pts}득점)", f"{streak} straight double-digit games ({pts} pts)")
+    if pts <= 5:
+        return (f"{pts}득점에 그친 날", f"Held to {pts} points")
+    if a3 >= 4 and m3 <= 1:
+        return (f"3점슛 {m3}/{a3}, 막힌 외곽", f"{m3}-of-{a3} from three")
+    if reb >= 10:
+        return (f"리바운드 {reb}개, {pts}득점", f"{reb} rebounds, {pts} pts")
+    return (f"{pts}득점 {reb}리바운드 {ast}어시스트", f"{pts} pts, {reb} reb, {ast} ast")
 
 
 def main():
@@ -376,6 +374,24 @@ def main():
         comp.append(dict(key=k, ko=ko, en=en, value=r(lee_s[k], 3), pct_all=pct(pool), n_all=int(len(pool)),
                          pct_pos=pct(posp), n_pos=int(len(posp)), min_basis=basis, min_value=thr,
                          qualified=bool(lee_s[basis] >= thr)))
+    # THE EDGE: real distributions (qualified players only) and the 3PT scatter
+    is_g = lambda pos: bool(pos) and ("G" in str(pos))
+    edge_def = [("fg3_raw", "3점슛 성공률", "3P%", False, "FG3A", 15, "pct"), ("fg3a36", "3점슛 시도(36분당)", "3PA per 36", False, "MIN", 60, "n1"),
+                ("ts", "슈팅 효율 TS%", "True shooting", False, "MIN", 60, "pct"), ("pts36", "득점(36분당)", "Points per 36", False, "MIN", 60, "n1"),
+                ("reb36", "리바운드(36분당)", "Rebounds per 36", False, "MIN", 60, "n1"), ("ast36", "어시스트(36분당)", "Assists per 36", False, "MIN", 60, "n1"),
+                ("tov36", "턴오버(36분당, 적을수록 좋음)", "Turnovers per 36 (fewer is better)", True, "MIN", 60, "n1"),
+                ("mpg", "출전 시간(경기당 분)", "Minutes per game", False, "MIN", 60, "n1")]
+    edge = []
+    for k, ko, en, inv, basis, thr, fmt in edge_def:
+        pool = allp[(allp[basis] >= thr) & allp[k].notna()]
+        edge.append(dict(key=k, ko=ko, en=en, lower_better=inv, fmt=fmt, min_basis=basis, min_value=thr,
+                         lee=r(lee_s[k], 4), qualified=bool(lee_s[basis] >= thr),
+                         values=[r(v, 4) for v in pool[k]], guard=[int(is_g(x)) for x in pool.POSITION]))
+    sc = allp[(allp.FG3A >= 15) & (allp.MIN >= 60)]
+    scatter = [dict(id=int(x.PLAYER_ID), name=x.name, team=x.team, x=r(x.fg3a36, 2), y=r(x.fg3_raw, 3), m=int(x.FG3M), a=int(x.FG3A),
+                    gp=int(x.GP), pts36=r(x.pts36, 1), g=int(is_g(x.POSITION))) for x in sc.itertuples()]
+    edge_meta = dict(date=today, lee_position=str(lee_s.POSITION), guard_rule="position in the official G League player index contains G (G, Guard, G-F, F-G)",
+                     scatter_min="FG3A >= 15 and MIN >= 60", n_scatter=len(scatter))
     lee_now = latest[latest.PLAYER_ID == LEE]
     # -------------------------------------------------------------- comparables
     hist_rows = S[(S.at_risk == 1) & (S.observed == 1) & (S.GP >= 3)].copy()
@@ -516,7 +532,8 @@ def main():
                                    status=dict(ko="NBA 계약 없음 — G리그 계약 선수는 30개 NBA 구단 누구와도 계약 가능",
                                                en="No NBA contract — any of the 30 NBA teams can sign a G League player",
                                                source="cbaguide.com: G League Contracts ... contain no exclusivity and any NBA Team can sign"),
-                                   seasons=season_tbl, competitiveness=comp, pos_group=pos_key, timeline=timeline))
+                                   seasons=season_tbl, competitiveness=comp, pos_group=pos_key, timeline=timeline,
+                                   edge=edge, scatter=scatter, edge_meta=edge_meta))
     rep = dict(dev=pd.read_csv(CAL / "dev_summary.csv").to_dict("records"), selection=sel, final=final,
                research=json.loads((PROC / "research.json").read_text(encoding="utf-8")),
                population=json.loads((PROC / "population.json").read_text(encoding="utf-8")) if (PROC / "population.json").exists() else None,

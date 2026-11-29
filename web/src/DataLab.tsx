@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { tr, useData, useLang, pct, num, fmtDate, Lang } from "./lib";
 import type { Latest } from "./types";
 import Chart, { C } from "./components/Chart";
@@ -38,6 +38,7 @@ export const LAB_TABS: { key: string; ko: string; en: string }[] = [
   { key: "simulator", ko: "시뮬레이터", en: "Simulator" },
   { key: "download", ko: "내려받기", en: "Download" },
   { key: "changelog", ko: "정정 기록", en: "Changelog" },
+  { key: "method", ko: "방법론", en: "Method" },
 ];
 
 const pp1 = (v: number | null | undefined, d = 1) => (v == null || Number.isNaN(v) ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v * 100).toFixed(d)}%p`);
@@ -76,21 +77,21 @@ export function WhyCard({ latest }: { latest: Latest | null }) {
       <h2 className="sec-title"><span>WHY THIS NUMBER</span>{ok ? tr(lang, `왜 ${pct(w!.published_twS, 1)}인가?`, `Why ${pct(w!.published_twS, 1)}?`) : tr(lang, "이 숫자는 어떻게 나왔나", "Where this number comes from")}</h2>
       {ok ? <>
         <ol className="why-steps">
-          <li><b>{pct(w!.lay.historical.rate, 1)}</b><span>{tr(lang, `과거 같은 시점(시즌 ${w!.lay.historical.window_days[0]}~${w!.lay.historical.window_days[1]}일째)에 계약이 없던 G리그 선수 ${w!.lay.historical.player_seasons.toLocaleString()}명 중 그 시즌 투웨이 계약을 맺은 비율`, `Share of ${w!.lay.historical.player_seasons.toLocaleString()} unsigned G League player-seasons at the same point (day ${w!.lay.historical.window_days[0]}–${w!.lay.historical.window_days[1]}) who signed a two-way that season`)}</span></li>
+          <li><b>{pct(w!.lay.historical.rate, 1)}</b><span>{tr(lang, `과거 같은 시점 미계약 선수 ${w!.lay.historical.player_seasons.toLocaleString()}명의 실제 투웨이 계약률`, `Actual two-way rate of ${w!.lay.historical.player_seasons.toLocaleString()} unsigned players at this point in past seasons`)}</span></li>
           <li><b>{tr(lang, "과거 선수와 비교", "Versus past players")}</b><span>{[...w!.lay.comparison].sort((a, b) => Math.abs(b.percentile - 50) - Math.abs(a.percentile - 50)).slice(0, 5).map((c) => c.percentile >= 50 ? `${lang === "ko" ? c.ko : c.en} ${tr(lang, "상위", "top")} ${Math.max(1, Math.round(100 - c.percentile))}%` : `${lang === "ko" ? c.ko : c.en} ${tr(lang, "하위", "bottom")} ${Math.max(1, Math.round(c.percentile))}%`).join(" · ")}</span></li>
-          <li><b>{pct(w!.published_twS, 1)}</b><span>{tr(lang, `이런 차이를 학습한 통계 모형의 추정 (90% 구간 ${pct(w!.interval.lo)}–${pct(w!.interval.hi)})`, `Model estimate that learned these differences (90% range ${pct(w!.interval.lo)}–${pct(w!.interval.hi)})`)}</span></li>
+          <li><b>{pct(w!.published_twS, 1)}</b><span>{tr(lang, `통계 모형 추정 · 90% 구간 ${pct(w!.interval.lo)}–${pct(w!.interval.hi)}`, `Model estimate · 90% range ${pct(w!.interval.lo)}–${pct(w!.interval.hi)}`)}</span></li>
         </ol>
         <h3 className="mini">{tr(lang, "확률을 움직이는 요인", "What moves the probability")}</h3>
         <FactorChart factors={w!.factors} unit="prob" lang={lang} top={8} />
-        <p className="note">{tr(lang, "막대는 모형 기준점에서 현재 확률까지의 변화를 요인별로 나눈 값(정확한 Shapley 분해, %p)입니다. 주황은 확률을 올린 요인, 파랑은 내린 요인.", "Bars split the change from the model reference to the current probability by factor (exact Shapley decomposition, percentage points). Orange raises, blue lowers.")}</p>
-        <p><a className="btn" href="#lab/why">{tr(lang, "계산 과정 전부 보기 · DATA LAB", "See the full calculation · DATA LAB")}</a></p>
+        <p className="note">{tr(lang, "주황: 확률을 올린 요인 · 파랑: 내린 요인 (%p)", "Orange raises, blue lowers (pp)")}</p>
+        <p><a className="btn" href="#lab/why">{tr(lang, "계산 과정 · DATA LAB", "Full calculation · DATA LAB")}</a></p>
       </> : <p className="note">{tr(lang, "최신 예측과 같은 날짜·모형의 계산 근거가 아직 없습니다.", "No explanation matching the latest prediction yet.")}</p>}
     </div></section>
   );
 }
 
 /* ------------------------------------------------------------------ lab page */
-export function LabPage({ tab, latest }: { tab: string; latest: Latest | null }) {
+export function LabPage({ tab, latest, method }: { tab: string; latest: Latest | null; method?: React.ReactNode }) {
   const lang = useLang();
   const active = LAB_TABS.find((t) => t.key === tab)?.key || "audit";
   return (
@@ -108,6 +109,7 @@ export function LabPage({ tab, latest }: { tab: string; latest: Latest | null })
       {active === "simulator" && <SimulatorTab latest={latest} />}
       {active === "download" && <DownloadTab />}
       {active === "changelog" && <ChangelogTab />}
+      {active === "method" && <div className="lab-method">{method}</div>}
     </div></section>
   );
 }

@@ -4,6 +4,7 @@ import type { Latest, Game, ProbFile, Board, Comps, Rosters, Profile, Report, Ra
 import Chart, { C } from "./components/Chart";
 import Court from "./components/Court";
 import { WhyCard, LabPage } from "./DataLab";
+import { Edge } from "./Edge";
 
 type Photos = { items: Photo[]; missing_eras: { era: string; note_ko: string }[] };
 
@@ -23,7 +24,7 @@ export default function App() {
   const nat = photos?.items.filter((p) => p.era === "national") || [];
   const [hash, setHash] = useState(() => location.hash);
   useEffect(() => { const f = () => { setHash(location.hash); if (location.hash.startsWith("#lab") || location.hash.startsWith("#more")) window.scrollTo({ top: 0 }); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
-  const lab = hash.startsWith("#lab") ? (hash.split("/")[1] || "audit") : null;
+  const lab = hash.startsWith("#lab") ? (hash.split("/")[1] || "audit") : hash === "#more/method" || hash === "#method" ? "method" : null;
   const more = hash.startsWith("#more") ? (hash.split("/")[1] || "road") : null;
   if (more) return (
     <LangCtx.Provider value={{ lang, setLang }}>
@@ -32,7 +33,6 @@ export default function App() {
         <MoreNav active={more} page />
         {more === "road" && <LongRoad profile={profile} photos={photos} />}
         {more === "formula" && <Formula report={report} photo={nat[3]} />}
-        {more === "method" && <Method report={report} latest={latest} photos={photos} />}
       </main>
       <Footer latest={latest} />
     </LangCtx.Provider>
@@ -40,20 +40,20 @@ export default function App() {
   if (lab) return (
     <LangCtx.Provider value={{ lang, setLang }}>
       <TopBar />
-      <main><LabPage tab={lab} latest={latest} /></main>
+      <main><LabPage tab={lab} latest={latest} method={<Method report={report} latest={latest} photos={photos} />} /></main>
       <Footer latest={latest} />
     </LangCtx.Provider>
   );
   return (
     <LangCtx.Provider value={{ lang, setLang }}>
       <TopBar />
-      <Hero latest={latest} head={ph("gleague-headshot")} />
+      <Hero latest={latest} head={ph("gleague-headshot")} shot={ph("korea-2025-11-28-e51e34")} />
       <main>
         <Trend latest={latest} prob={prob} games={games?.games || []} />
         <WhyCard latest={latest} />
         <LastNext latest={latest} games={games?.games || []} />
         <Journey games={games?.games || []} banner={nat[0]} />
-        <Compete profile={profile} latest={latest} photo={nat[5]} />
+        <Edge data={profile as any} />
         <WhoMadeIt comps={comps} photo={nat[9]} />
         <CallupBoard board={board} />
         <OpenDoors rosters={rosters} />
@@ -68,8 +68,7 @@ export default function App() {
 const MORE = [
   { key: "road", href: "#more/road", k: "THE LONG ROAD", ko: "이현중의 농구 인생", en: "The long road", d_ko: "용인에서 데이비슨, 호주·일본을 거쳐 G리그까지", d_en: "From Yongin to Davidson, Australia, Japan and the G League" },
   { key: "formula", href: "#more/formula", k: "THE FORMULA", ko: "NBA의 선택 공식", en: "Who the NBA picks", d_ko: "어떤 G리그 선수가 실제로 계약했나", d_en: "Which G League players actually signed" },
-  { key: "lab", href: "#lab/audit", k: "DATA LAB", ko: "데이터 검증센터", en: "Data lab", d_ko: "데이터 검증·확률 계산 과정·시뮬레이터", d_en: "Data audit, how the number is computed, simulator" },
-  { key: "method", href: "#more/method", k: "METHOD", ko: "방법론과 데이터", en: "Method & data", d_ko: "모형·출처·한계", d_en: "Model, sources, limitations" },
+  { key: "lab", href: "#lab/audit", k: "DATA LAB", ko: "검증센터·방법론", en: "Data lab & method", d_ko: "데이터 검증·확률 계산·시뮬레이터·방법론", d_en: "Data audit, the calculation, simulator, method" },
 ];
 
 function MoreNav({ active, page }: { active?: string; page?: boolean }) {
@@ -112,23 +111,24 @@ function TopBar() {
 }
 
 /* ------------------------------------------------------------------ hero */
-function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
+function Hero({ latest, head, shot }: { latest: Latest | null; head?: Photo; shot?: Photo }) {
   const lang = useLang();
   const l = latest?.lee;
   const validated = latest?.model.status === "validated";
   const delta = l && l.prev_twS !== null && l.twS !== null ? l.twS - l.prev_twS : null;
   return (
     <section className="hero" id="top">
-      <div className="hero-photo">
-        <img src={head?.files["1600"] || GL_HEAD(1631253)} alt={tr(lang, "이현중 립시티 리믹스 공식 프로필 사진", "Hyunjung Lee official Rip City Remix headshot")} fetchPriority="high" />
-      </div>
+      {shot ? (
+        <figure className="hero-photo cover">
+          <img src={shot.files["1600"]} srcSet={`${shot.files["800"]} 800w, ${shot.files["1600"]} 1600w`} sizes="100vw"
+               alt={tr(lang, "점프슛을 던지는 이현중 (국가대표, 2025년 11월 FIBA 월드컵 예선 중국전)", "Lee rising for a jump shot (Korea vs China, FIBA World Cup qualifier, Nov 2025)")} fetchPriority="high" />
+          <figcaption>{tr(lang, "국가대표 · 2025.11.28 FIBA 월드컵 예선 중국전 · 사진 대한민국농구협회", "Korea national team · Nov 28, 2025 vs China · Photo: Korea Basketball Association")}</figcaption>
+        </figure>
+      ) : (
+        <div className="hero-photo"><img src={head?.files["1600"] || GL_HEAD(1631253)} alt={tr(lang, "이현중", "Hyunjung Lee")} fetchPriority="high" /></div>
+      )}
       <div className="hero-copy">
-        <p className="kicker">DataBrew SPORTS · WATCH</p>
-        <ol className="phases" aria-label={tr(lang, "도전 단계", "Phases")}>
-          {["THE CHASE", "THE CALL", "THE DEBUT", "THE NEXT STEP"].map((ph, i) => (
-            <li key={ph} className={latest?.phase === ph ? "on" : ""}><span>{i + 1}</span>{ph}</li>
-          ))}
-        </ol>
+        <p className="kicker">DataBrew SPORTS · {latest?.phase || "THE CHASE"}</p>
         <h1><span className="h1-ko">이현중 WATCH</span><span className="h1-en">ROAD TO THE NBA</span></h1>
         <p className="tagline">{tr(lang, "NBA까지, 한 경기씩.", "One game at a time, to the NBA.")}</p>
         <div className="scoreboard">
@@ -139,7 +139,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
               <div className="sb-meta">
                 <span className={delta == null ? "" : delta >= 0 ? "up" : "down"}>
                   {delta == null ? "—" : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta * 100).toFixed(1)}%p`}
-                  <small> {tr(lang, "직전 대비", "vs previous")}</small>
+                  
                 </span>
                 <span>{tr(lang, "90% 구간", "90% range")} {pct(l.twS_lo)}–{pct(l.twS_hi)}</span>
                 <span>{tr(lang, `계약 후보 ${l.n_tw}명 중 ${l.rank_tw}위`, `#${l.rank_tw} of ${l.n_tw} candidates`)}</span>
@@ -153,9 +153,8 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
             <div><b>{validated ? pct(l?.debutS) : "—"}</b><span>{tr(lang, "NBA 데뷔 출전(참고치)", "NBA debut (indicative)")}</span></div>
             <div><b>{validated ? pct(l?.tw30, 1) : "—"}</b><span>{tr(lang, "30일 내 투웨이", "Two-way in 30 days")}</span></div>
           </div>
-          <p className="note inv">{tr(lang, "통계 모형 추정치", "Model estimate")} · <a href="#lab/why">{tr(lang, "왜 이 숫자인가", "Why this number")}</a> · <a href="#lab/audit">{tr(lang, "데이터 검증", "Data audit")}</a></p>
           <div className="sb-foot">
-            {tr(lang, "최신 경기", "Latest game")} {fmtDate(latest?.last_game, lang)} · {tr(lang, "기준일", "As of")} {fmtDate(latest?.data_date, lang)} · MODEL {latest?.model.version}
+            <a href="#lab/why" className="info">ⓘ {tr(lang, "통계 모형 추정치", "Model estimate")}</a> · {tr(lang, "기준일", "As of")} {fmtDate(latest?.data_date, lang)} · v{latest?.model.version}
           </div>
         </div>
       </div>
@@ -214,9 +213,8 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
             <Chart option={option} height={300} label={tr(lang, "이현중 계약 확률 추이", "Lee contract probability trend")} />
             <p className="note">
               {prob?.launch
-                ? tr(lang, `${fmtDate(prob.launch, lang, true)} 이전 값은 출시 전 과거 데이터로 재현한 값이고, 이후 값은 공개 당시 예측값입니다.`,
-                    `Values before ${fmtDate(prob.launch, lang, true)} are reconstructed from past data; later values are as published.`)
-                : tr(lang, "출시 전 값은 과거 데이터로 재현한 값입니다.", "Pre-launch values are reconstructed from past data.")}
+                ? tr(lang, `${fmtDate(prob.launch, lang)} 이전은 재현값, 이후는 공개 당시 값`, `Before ${fmtDate(prob.launch, lang)}: reconstructed · after: as published`)
+                : tr(lang, "출시 전 재현값", "Reconstructed before launch")}
             </p>
           </>
         ) : <Pending />}
@@ -227,7 +225,7 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
 
 function Pending() {
   const lang = useLang();
-  return <div className="pending-box">{tr(lang, "모형 검증 중 — 검증을 통과하기 전에는 확률을 공개하지 않습니다.", "Model under validation — probabilities are withheld until it passes.")}</div>;
+  return <div className="pending-box">{tr(lang, "모형 검증 중", "Model under validation")}</div>;
 }
 
 /* ------------------------------------------------------------------ last & next */
@@ -267,13 +265,13 @@ const Stat = ({ v, k }: { v: string | number; k: string }) => <div className="st
 function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
   const lang = useLang();
   const [open, setOpen] = useState<number | null>(null);
+  const [all, setAll] = useState(false);
   return (
     <section className="sec dark" id="journey">
       <div className="wrap">
         <h2 className="sec-title inv"><span>JOURNEY</span>{tr(lang, "이현중의 도전일기", "The Journey")}</h2>
-        <p className="lead inv">{tr(lang, "2026-27시즌 모든 경기. 오르면 오른 대로, 내리면 내린 대로.", "Every game of 2026-27 — up or down, as it happened.")}</p>
         <div className="games">
-          {[...games].reverse().map((g) => (
+          {[...games].reverse().slice(0, all ? undefined : 3).map((g) => (
             <article className="game" key={g.game_id}>
               <header>
                 <div className="g-no">GAME {String(g.n).padStart(2, "0")}</div>
@@ -325,6 +323,8 @@ function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
             </article>
           ))}
         </div>
+        {games.length > 3 && <button className="more-all" onClick={() => setAll(!all)} aria-expanded={all}>
+          {all ? tr(lang, "최근 3경기만", "Latest 3 only") : tr(lang, `전체 ${games.length}경기 보기`, `All ${games.length} games`)}</button>}
         {banner && (
           <figure className="banner">
             <PhotoImg p={banner} sizes="(max-width: 900px) 100vw, 900px" />
@@ -357,50 +357,6 @@ function why(g: Game, lang: Lang) {
   return `${a} ${parts.join(" · ")}`;
 }
 
-/* ------------------------------------------------------------------ competitiveness */
-function Compete({ profile, latest, photo }: { profile: Profile | null; latest: Latest | null; photo?: Photo }) {
-  const lang = useLang();
-  if (!profile) return null;
-  const rows = profile.competitiveness;
-  const posLabel = profile.pos_group === "Guard" ? tr(lang, "가드", "guards") : profile.pos_group === "Forward" ? tr(lang, "포워드", "forwards") : profile.pos_group;
-  return (
-    <section className="sec light" id="compete">
-      <div className="wrap split">
-        <div>
-          <h2 className="sec-title"><span>THE EDGE</span>{tr(lang, "G리그 안에서의 경쟁력", "Where he stands")}</h2>
-          <p className="lead">{tr(lang, `이번 시즌 G리그 전체 선수와 같은 포지션(${posLabel}) 선수 사이 백분위.`, `Percentile among all G League players this season and among ${posLabel}.`)}</p>
-          <div className="pctl">
-            <div className="pctl-head"><span /><span>{tr(lang, "전체", "All")}</span><span>{posLabel}</span></div>
-            {rows.map((r) => (
-              <div className="pctl-row" key={r.key}>
-                <span className="pctl-k">{lang === "ko" ? r.ko : r.en}<small>{r.key.includes("fg3") || r.key === "ts" || r.key === "usg" ? rate3(r.value) : num(r.value, 1)}</small></span>
-                <Bar v={r.pct_all} n={r.n_all} q={r.qualified} />
-                <Bar v={r.pct_pos} n={r.n_pos} q={r.qualified} />
-              </div>
-            ))}
-          </div>
-          {latest?.lee && latest.model.status === "validated" && (
-            <p className="note">{tr(lang, `NBA 계약 확률 순위: 계약 후보 ${latest.lee.n_any}명 중 ${latest.lee.rank_any}위`, `NBA contract odds rank: #${latest.lee.rank_any} of ${latest.lee.n_any}`)}</p>
-          )}
-          <details className="fold"><summary>{tr(lang, "비교 기준", "Comparison basis")}</summary>
-            <p>{tr(lang, "출전 60분 이상 선수(3점슛 성공률은 시도 15개 이상). 턴오버는 적을수록 높은 백분위. 종합 능력치는 만들지 않습니다.", "Players with 60+ minutes (15+ 3PA for 3P%). Fewer turnovers = higher percentile. No composite rating is made.")}</p>
-            <p>{rows.map((r) => `${lang === "ko" ? r.ko : r.en}: n=${r.n_all}/${r.n_pos}`).join(" · ")}</p>
-          </details>
-        </div>
-        {photo && <figure className="side-photo"><PhotoImg p={photo} sizes="(max-width: 900px) 100vw, 420px" /><PhotoCredit p={photo} lang={lang} /></figure>}
-      </div>
-    </section>
-  );
-}
-function Bar({ v, n, q }: { v: number | null; n: number; q: boolean }) {
-  return (
-    <span className="pbar" title={`n=${n}`}>
-      <span className="pbar-track"><i style={{ width: `${v ?? 0}%`, opacity: q ? 1 : 0.4 }} /></span>
-      <b>{v == null ? "—" : Math.round(v)}</b>
-    </span>
-  );
-}
-
 /* ------------------------------------------------------------------ comparables */
 function WhoMadeIt({ comps, photo }: { comps: Comps | null; photo?: Photo }) {
   const lang = useLang();
@@ -415,8 +371,7 @@ function WhoMadeIt({ comps, photo }: { comps: Comps | null; photo?: Photo }) {
     <section className="sec ivory" id="who">
       <div className="wrap">
         <h2 className="sec-title"><span>WHO MADE IT?</span>{tr(lang, "먼저 그 길을 걸었던 선수들", "Those who walked this road")}</h2>
-        <p className="lead">{tr(lang, `2017-18시즌 이후 같은 시점(시즌 ${comps.as_of_days}일째 무렵)에 NBA 계약이 없던 G리그 선수 ${comps.pool}명 중 통계적으로 가장 가까운 선수들.`,
-          `Statistically closest G League players without an NBA contract at the same point of the season (around day ${comps.as_of_days}), from ${comps.pool} since 2017-18.`)}</p>
+        <p className="meta-line">{tr(lang, `2017-18 이후 같은 시점(시즌 ${comps.as_of_days}일째)의 미계약 선수 ${comps.pool}명 중 기록이 가장 비슷한 선수`, `Closest records among ${comps.pool} unsigned players at day ${comps.as_of_days}, since 2017-18`)}</p>
         <div className="seg" role="tablist">
           {[10, 20, 50].map((n) => <button key={n} aria-pressed={k === n} onClick={() => setK(n)}>{tr(lang, `상위 ${n}명`, `Top ${n}`)}</button>)}
         </div>
@@ -478,7 +433,7 @@ function CallupBoard({ board }: { board: Board | null }) {
     <section className="sec light" id="board">
       <div className="wrap">
         <h2 className="sec-title"><span>THE CALL-UP BOARD</span>{tr(lang, "G리그 NBA 입성 후보 순위", "G League call-up board")}</h2>
-        <p className="lead">{tr(lang, `NBA 계약이 없는 G리그 선수 ${board.n_pool}명에게 같은 모형을 적용했습니다. 순서는 NBA 계약 확률.`, `The same model applied to all ${board.n_pool} G League players without an NBA contract, ranked by NBA-contract odds.`)}</p>
+        <p className="meta-line">{tr(lang, `미계약 G리그 선수 ${board.n_pool}명 · NBA 계약 확률 순`, `${board.n_pool} unsigned G League players · by NBA-contract odds`)}</p>
         {list.length === 0 && flt === "all" && !team ? <Pending /> : null}
         <div className="filters">
           <div className="chips">{FILTERS.map((x) => <button key={x.key} aria-pressed={flt === x.key} onClick={() => setFlt(x.key)}>{lang === "ko" ? x.ko : x.en}</button>)}</div>
@@ -549,9 +504,7 @@ function OpenDoors({ rosters }: { rosters: Rosters | null }) {
     <section className="sec dark" id="doors">
       <div className="wrap">
         <h2 className="sec-title inv"><span>OPEN DOORS</span>{tr(lang, `NBA로 향하는 ${rosters.total_slots}개의 문`, `${rosters.total_slots} doors to the NBA`)}</h2>
-        <p className="lead inv">{tr(lang, `30개 구단 × 투웨이 ${rosters.slots_per_team}자리. 현재 ${rosters.filled}자리 계약 중, ${open}자리 공석.`,
-          `30 teams × ${rosters.slots_per_team} two-way slots. ${rosters.filled} filled, ${open} open.`)}</p>
-        <p className="note inv">{tr(lang, "이현중은 NBA 계약이 없는 G리그 선수라 포틀랜드뿐 아니라 30개 구단 모두와 계약할 수 있습니다.", "As a G League player without an NBA contract, Lee can sign with any of the 30 teams — not only Portland.")}</p>
+        <div className="door-big"><b>{open}</b><span>{tr(lang, `공석 / ${rosters.total_slots}자리`, `open of ${rosters.total_slots}`)}</span><small>{tr(lang, "이현중은 30개 구단 모두와 계약 가능", "Lee is free to sign with any of the 30 teams")}</small></div>
         <div className="doors">
           {teams.map((t) => (
             <div className={`door ${t.highlight ? "hl" : ""}`} key={t.team}>
