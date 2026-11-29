@@ -383,5 +383,182 @@
   "audit_version": "1.0",
   "audit_basis": "historical_initial_report",
   "source": "https://github.com/raspos/lee_watch/blob/main/docs/data-audit-results.json",
-  "independent": false
+  "independent": false,
+  "external_lee_check": {
+    "checked_on": "2026-11-29",
+    "through": "2026-11-21",
+    "source": "https://basketball.realgm.com/player/Lee-Hyun-jung/GameLogs/108027",
+    "official_source": "https://stats.gleague.nba.com/player/1631253/boxscores",
+    "fields": [
+      "pts",
+      "reb",
+      "ast",
+      "fgm",
+      "fga",
+      "fg3m",
+      "fg3a"
+    ],
+    "rows": [
+      {
+        "date": "2026-11-10",
+        "game_id": "2052600025",
+        "official_pipeline": {
+          "pts": 3,
+          "reb": 6,
+          "ast": 1,
+          "fgm": 1,
+          "fga": 5,
+          "fg3m": 1,
+          "fg3a": 4
+        },
+        "realgm": {
+          "pts": 3,
+          "reb": 6,
+          "ast": 2,
+          "fgm": 1,
+          "fga": 5,
+          "fg3m": 1,
+          "fg3a": 4
+        },
+        "differences": [
+          {
+            "field": "ast",
+            "official": 1,
+            "external": 2
+          }
+        ]
+      },
+      {
+        "date": "2026-11-11",
+        "game_id": "2052600033",
+        "official_pipeline": {
+          "pts": 12,
+          "reb": 7,
+          "ast": 2,
+          "fgm": 4,
+          "fga": 13,
+          "fg3m": 4,
+          "fg3a": 10
+        },
+        "realgm": {
+          "pts": 12,
+          "reb": 7,
+          "ast": 3,
+          "fgm": 4,
+          "fga": 13,
+          "fg3m": 4,
+          "fg3a": 10
+        },
+        "differences": [
+          {
+            "field": "ast",
+            "official": 2,
+            "external": 3
+          }
+        ]
+      },
+      {
+        "date": "2026-11-13",
+        "game_id": "2052600047",
+        "official_pipeline": {
+          "pts": 21,
+          "reb": 6,
+          "ast": 3,
+          "fgm": 7,
+          "fga": 10,
+          "fg3m": 4,
+          "fg3a": 7
+        },
+        "realgm": {
+          "pts": 21,
+          "reb": 7,
+          "ast": 3,
+          "fgm": 7,
+          "fga": 10,
+          "fg3m": 4,
+          "fg3a": 7
+        },
+        "differences": [
+          {
+            "field": "reb",
+            "official": 6,
+            "external": 7
+          }
+        ]
+      },
+      {
+        "date": "2026-11-15",
+        "game_id": "2052600059",
+        "official_pipeline": {
+          "pts": 25,
+          "reb": 7,
+          "ast": 4,
+          "fgm": 8,
+          "fga": 14,
+          "fg3m": 6,
+          "fg3a": 10
+        },
+        "realgm": {
+          "pts": 25,
+          "reb": 7,
+          "ast": 4,
+          "fgm": 8,
+          "fga": 14,
+          "fg3m": 6,
+          "fg3a": 10
+        },
+        "differences": []
+      },
+      {
+        "date": "2026-11-20",
+        "game_id": "2052600084",
+        "official_pipeline": {
+          "pts": 20,
+          "reb": 11,
+          "ast": 2,
+          "fgm": 6,
+          "fga": 9,
+          "fg3m": 4,
+          "fg3a": 6
+        },
+        "realgm": {
+          "pts": 20,
+          "reb": 11,
+          "ast": 2,
+          "fgm": 6,
+          "fga": 9,
+          "fg3m": 4,
+          "fg3a": 6
+        },
+        "differences": []
+      },
+      {
+        "date": "2026-11-21",
+        "game_id": "2052600088",
+        "official_pipeline": {
+          "pts": 4,
+          "reb": 5,
+          "ast": 2,
+          "fgm": 1,
+          "fga": 6,
+          "fg3m": 1,
+          "fg3a": 4
+        },
+        "realgm": {
+          "pts": 4,
+          "reb": 5,
+          "ast": 2,
+          "fgm": 1,
+          "fga": 6,
+          "fg3m": 1,
+          "fg3a": 4
+        },
+        "differences": []
+      }
+    ],
+    "matched_fields": 39,
+    "total_fields": 42,
+    "decision": "retain official G League records; discrepancies recorded, not silently reconciled",
+    "scope": "Manual cross-check against external publisher; upstream data independence not established."
+  }
 }
