@@ -111,16 +111,17 @@ function TopBar() {
 }
 
 /* ------------------------------------------------------------------ hero */
-function Hero({ latest, head, shot }: { latest: Latest | null; head?: Photo; shot?: Photo }) {
+const HERO_SHOT = "korea-2025-11-28-e51e34"; // KBA gallery, national team, FIBA WC qualifier at China (credit shown)
+function Hero({ latest, head }: { latest: Latest | null; head?: Photo; shot?: Photo }) {
   const lang = useLang();
   const l = latest?.lee;
   const validated = latest?.model.status === "validated";
   const delta = l && l.prev_twS !== null && l.twS !== null ? l.twS - l.prev_twS : null;
   return (
     <section className="hero" id="top">
-      {shot ? (
+      {HERO_SHOT ? (
         <figure className="hero-photo cover">
-          <img src={shot.files["1600"]} srcSet={`${shot.files["800"]} 800w, ${shot.files["1600"]} 1600w`} sizes="100vw"
+          <img src={`./photos/${HERO_SHOT}-1600.webp`} srcSet={`./photos/${HERO_SHOT}-800.webp 800w, ./photos/${HERO_SHOT}-1600.webp 1600w`} sizes="100vw"
                alt={tr(lang, "점프슛을 던지는 이현중 (국가대표, 2025년 11월 FIBA 월드컵 예선 중국전)", "Lee rising for a jump shot (Korea vs China, FIBA World Cup qualifier, Nov 2025)")} fetchPriority="high" />
           <figcaption>{tr(lang, "국가대표 · 2025.11.28 FIBA 월드컵 예선 중국전 · 사진 대한민국농구협회", "Korea national team · Nov 28, 2025 vs China · Photo: Korea Basketball Association")}</figcaption>
         </figure>

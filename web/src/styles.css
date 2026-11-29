@@ -424,3 +424,12 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
 .door-big b { font-family: var(--cond); font-size: 64px; line-height: 1; color: var(--orange2); }
 .door-big span { font-size: 16px; font-weight: 700; } .door-big small { flex-basis: 100%; font-size: 13px; color: #9d978b; }
 .lab-method > .sec { padding-top: 0; background: transparent; } .lab-method .wrap { padding: 0; }
+/* hero v2: full-bleed photo, copy sits over the defender (left) */
+@media (min-width: 761px) {
+  .hero-photo.cover img { left: 0; width: 100%; object-position: 50% 14%; }
+  .hero-photo.cover::after { background: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.7) 26%, rgba(10,10,10,.25) 42%, rgba(10,10,10,0) 52%),
+                                         linear-gradient(0deg, rgba(10,10,10,.75) 0%, rgba(10,10,10,0) 28%); }
+  .hero:has(.hero-photo.cover) .hero-copy { max-width: 600px; padding-left: max(28px, calc((100vw - 1200px) / 2 + 28px)); }
+  .hero:has(.hero-photo.cover) .scoreboard { background: transparent; backdrop-filter: none; border: 0; box-shadow: none; padding: 0; }
+  .hero:has(.hero-photo.cover) .sb-sub { border-top-color: rgba(255,255,255,.18); }
+}
