@@ -1,0 +1,387 @@
+{
+  "population": {
+    "seasons": [
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "gl_players": 2318,
+    "gl_player_seasons": 4455,
+    "gl_player_games": 114302,
+    "at_risk_player_seasons": 3454,
+    "at_risk_rows": 52730,
+    "twoway_rows": 49444,
+    "twoway_events": 258,
+    "any_events": 536,
+    "no_contract_player_seasons": 2938,
+    "left_gl_without_contract": 1529,
+    "by_season": [
+      {
+        "season": "2017-18",
+        "players": 368,
+        "rows": 6006
+      },
+      {
+        "season": "2018-19",
+        "players": 381,
+        "rows": 6126
+      },
+      {
+        "season": "2019-20",
+        "players": 360,
+        "rows": 5078
+      },
+      {
+        "season": "2020-21",
+        "players": 184,
+        "rows": 520
+      },
+      {
+        "season": "2021-22",
+        "players": 462,
+        "rows": 7036
+      },
+      {
+        "season": "2022-23",
+        "players": 411,
+        "rows": 6974
+      },
+      {
+        "season": "2023-24",
+        "players": 424,
+        "rows": 6966
+      },
+      {
+        "season": "2024-25",
+        "players": 423,
+        "rows": 6954
+      },
+      {
+        "season": "2025-26",
+        "players": 441,
+        "rows": 7070
+      }
+    ],
+    "events_by_season": {
+      "2017-18": 54,
+      "2018-19": 50,
+      "2019-20": 34,
+      "2020-21": 25,
+      "2021-22": 111,
+      "2022-23": 50,
+      "2023-24": 65,
+      "2024-25": 70,
+      "2025-26": 77
+    },
+    "twoway_events_by_season": {
+      "2017-18": 22,
+      "2018-19": 16,
+      "2019-20": 14,
+      "2020-21": 11,
+      "2021-22": 38,
+      "2022-23": 32,
+      "2023-24": 39,
+      "2024-25": 38,
+      "2025-26": 48
+    }
+  },
+  "checks": {
+    "duplicate_player_games": 0,
+    "player_ids_with_multiple_names": 0,
+    "names_with_multiple_ids": [
+      "Deonte Burton",
+      "Devin Carter",
+      "Jalen Johnson",
+      "Jaylin Williams",
+      "Justin Jackson",
+      "Marcus Thornton",
+      "Mike Davis",
+      "Themus Fulks",
+      "Xavier Johnson"
+    ],
+    "missing_age_rows_share": 0,
+    "age_from_birthdate_share": 1,
+    "position_missing_share": 0.00183323695510415,
+    "official_callups": 673,
+    "callups_at_risk_day_before_share": 0.8421926910299004,
+    "callups_at_risk_by_type": {
+      "standard": 0.6447368421052632,
+      "ten_day": 0.9603174603174603,
+      "two_way": 0.7777777777777778,
+      "unknown": 0.85
+    },
+    "callups_found_in_movement_feed": 0.9955423476968797,
+    "orphan_waive_share": 0.4843568945538818,
+    "twoway_tracker_rows": 90,
+    "leak_last_game_on_or_after_landmark": 0,
+    "lee_vs_official": [
+      {
+        "season": "2022-23",
+        "type": "Regular Season",
+        "official": {
+          "gp": 12,
+          "pts": 66,
+          "reb": 50,
+          "ast": 20,
+          "fg3m": 14,
+          "fg3a": 48,
+          "fgm": 23,
+          "fga": 72
+        },
+        "rebuilt": {
+          "gp": 12,
+          "pts": 66,
+          "reb": 50,
+          "ast": 20,
+          "fg3m": 14,
+          "fg3a": 48,
+          "fgm": 23,
+          "fga": 72
+        },
+        "match": true
+      },
+      {
+        "season": "2026-27",
+        "type": "Showcase",
+        "official": {
+          "gp": 6,
+          "pts": 85,
+          "reb": 42,
+          "ast": 14,
+          "fg3m": 20,
+          "fg3a": 41,
+          "fgm": 27,
+          "fga": 57
+        },
+        "rebuilt": {
+          "gp": 6,
+          "pts": 85,
+          "reb": 42,
+          "ast": 14,
+          "fg3m": 20,
+          "fg3a": 41,
+          "fgm": 27,
+          "fga": 57
+        },
+        "match": true
+      }
+    ],
+    "random_sample_vs_official": [
+      {
+        "player_id": 1629209,
+        "season": "2019-20",
+        "rebuilt": [
+          38,
+          231,
+          40,
+          55
+        ],
+        "official": [
+          38,
+          228,
+          40,
+          54
+        ],
+        "match": false
+      },
+      {
+        "player_id": 1628966,
+        "season": "2018-19",
+        "rebuilt": [
+          16,
+          283,
+          141,
+          28
+        ],
+        "official": [
+          16,
+          283,
+          141,
+          28
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1630604,
+        "season": "2025-26",
+        "rebuilt": [
+          23,
+          405,
+          191,
+          36
+        ],
+        "official": [
+          23,
+          405,
+          191,
+          36
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1630940,
+        "season": "2021-22",
+        "rebuilt": [
+          2,
+          5,
+          2,
+          1
+        ],
+        "official": [
+          2,
+          5,
+          2,
+          1
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1630294,
+        "season": "2020-21",
+        "rebuilt": [
+          13,
+          55,
+          54,
+          3
+        ],
+        "official": [
+          13,
+          55,
+          54,
+          3
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1629787,
+        "season": "2022-23",
+        "rebuilt": [
+          16,
+          103,
+          38,
+          11
+        ],
+        "official": [
+          16,
+          103,
+          38,
+          11
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1627740,
+        "season": "2024-25",
+        "rebuilt": [
+          34,
+          734,
+          326,
+          59
+        ],
+        "official": [
+          34,
+          734,
+          325,
+          59
+        ],
+        "match": false
+      },
+      {
+        "player_id": 1642382,
+        "season": "2024-25",
+        "rebuilt": [
+          7,
+          130,
+          65,
+          16
+        ],
+        "official": [
+          7,
+          130,
+          63,
+          16
+        ],
+        "match": false
+      },
+      {
+        "player_id": 1630261,
+        "season": "2021-22",
+        "rebuilt": [
+          15,
+          81,
+          69,
+          5
+        ],
+        "official": [
+          15,
+          81,
+          69,
+          5
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1628371,
+        "season": "2017-18",
+        "rebuilt": [
+          2,
+          14,
+          6,
+          0
+        ],
+        "official": [
+          2,
+          14,
+          6,
+          0
+        ],
+        "match": true
+      },
+      {
+        "player_id": 1628778,
+        "season": "2024-25",
+        "rebuilt": [
+          32,
+          318,
+          111,
+          65
+        ],
+        "official": [
+          32,
+          318,
+          112,
+          65
+        ],
+        "match": false
+      },
+      {
+        "player_id": 203898,
+        "season": "2019-20",
+        "rebuilt": [
+          42,
+          721,
+          227,
+          54
+        ],
+        "official": [
+          42,
+          721,
+          227,
+          54
+        ],
+        "match": true
+      }
+    ],
+    "random_sample_match_rate": 0.6666666666666666
+  },
+  "audit_version": "1.0",
+  "audit_basis": "historical_initial_report",
+  "source": "https://github.com/raspos/lee_watch/blob/main/docs/data-audit-results.json",
+  "independent": false
+}
