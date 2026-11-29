@@ -201,7 +201,7 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
   return (
     <section className="sec light" id="trend">
       <div className="wrap">
-        <h2 className="sec-title"><span>THE ODDS</span>{tr(lang, "확률의 역사", "Probability history")}</h2>
+        <h2 className="sec-title"><span>THE ODDS</span>{tr(lang, "확률의 흐름", "How the odds moved")}</h2>
         {validated && option ? (
           <>
             <div className="legend-row">
@@ -497,16 +497,17 @@ function CallupBoard({ board }: { board: Board | null }) {
 /* ------------------------------------------------------------------ open doors */
 function OpenDoors({ rosters }: { rosters: Rosters | null }) {
   const lang = useLang();
+  const [allDoors, setAllDoors] = useState(false);
   if (!rosters) return null;
   const open = rosters.teams.reduce((a, t) => a + t.open, 0);
-  const teams = [...rosters.teams].sort((a, b) => Number(b.highlight) - Number(a.highlight));
+  const teams = [...rosters.teams].sort((a, b) => Number(b.highlight) - Number(a.highlight) || b.open - a.open);
   return (
     <section className="sec dark" id="doors">
       <div className="wrap">
         <h2 className="sec-title inv"><span>OPEN DOORS</span>{tr(lang, `NBA로 향하는 ${rosters.total_slots}개의 문`, `${rosters.total_slots} doors to the NBA`)}</h2>
         <div className="door-big"><b>{open}</b><span>{tr(lang, `공석 / ${rosters.total_slots}자리`, `open of ${rosters.total_slots}`)}</span><small>{tr(lang, "이현중은 30개 구단 모두와 계약 가능", "Lee is free to sign with any of the 30 teams")}</small></div>
         <div className="doors">
-          {teams.map((t) => (
+          {teams.slice(0, allDoors ? undefined : 6).map((t) => (
             <div className={`door ${t.highlight ? "hl" : ""}`} key={t.team}>
               <div className="door-team">{t.team}<small>{t.gl_team}</small></div>
               <div className="slots">
@@ -523,6 +524,7 @@ function OpenDoors({ rosters }: { rosters: Rosters | null }) {
             </div>
           ))}
         </div>
+        {!allDoors && <button className="more-all" onClick={() => setAllDoors(true)}>{tr(lang, "30개 구단 모두 보기", "All 30 teams")}</button>}
         <div className="legend-row inv">
           <span><i className="slotk on" />{tr(lang, "계약 중", "Signed")}</span>
           <span><i className="slotk new" />{tr(lang, "최근 30일 신규", "New (30 days)")}</span>
