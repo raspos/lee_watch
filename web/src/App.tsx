@@ -26,6 +26,7 @@ export default function App() {
       <Hero latest={latest} head={ph("gleague-headshot")} />
       <main>
         <Trend latest={latest} prob={prob} games={games?.games || []} />
+        <DataLab latest={latest} report={report} />
         <LastNext latest={latest} games={games?.games || []} />
         <Journey games={games?.games || []} banner={nat[0]} />
         <Compete profile={profile} latest={latest} photo={nat[5]} />
@@ -53,6 +54,7 @@ function TopBar() {
         <a href="#journey">{tr(lang, "도전일기", "Journey")}</a>
         <a href="#board">{tr(lang, "후보 순위", "Board")}</a>
         <a href="#doors">{tr(lang, "계약시장", "Market")}</a>
+        <a href="#data-lab">{tr(lang, "검증센터", "Data lab")}</a>
         <a href="#method">{tr(lang, "방법론", "Method")}</a>
       </nav>
       <div className="lang">
@@ -87,7 +89,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
           <div className="sb-label">{tr(lang, "이번 시즌 투웨이 계약 확률", "Two-way contract probability this season")}</div>
           {validated && l?.twS != null ? (
             <>
-              <div className="sb-number">{(l.twS * 100).toFixed(0)}<span>%</span></div>
+              <div className="sb-number">{(l.twS * 100).toFixed(1)}<span>%</span></div>
               <div className="sb-meta">
                 <span className={delta == null ? "" : delta >= 0 ? "up" : "down"}>
                   {delta == null ? "—" : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta * 100).toFixed(1)}%p`}
@@ -105,6 +107,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo }) {
             <div><b>{validated ? pct(l?.debutS) : "—"}</b><span>{tr(lang, "NBA 데뷔 출전(참고치)", "NBA debut (indicative)")}</span></div>
             <div><b>{validated ? pct(l?.tw30, 1) : "—"}</b><span>{tr(lang, "30일 내 투웨이", "Two-way in 30 days")}</span></div>
           </div>
+          <p className="note inv">{tr(lang, "통계 모형 추정치 · 데이터 독립 검증 미완료", "Model estimate · independent data audit pending")} · <a href="#data-lab">{tr(lang, "계산 근거와 검증 결과", "How we calculate and validate")}</a></p>
           <div className="sb-foot">
             {tr(lang, "최신 경기", "Latest game")} {fmtDate(latest?.last_game, lang)} · {tr(lang, "기준일", "As of")} {fmtDate(latest?.data_date, lang)} · MODEL {latest?.model.version}
           </div>
@@ -174,6 +177,95 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
       </div>
     </section>
   );
+}
+
+type AuditReport = {
+  audit_version: string; independent: boolean; source: string;
+  checks: {
+    duplicate_player_games: number; official_callups: number; callups_found_in_movement_feed: number;
+    callups_at_risk_day_before_share: number; callups_at_risk_by_type: Record<string, number>;
+    random_sample_match_rate: number; leak_last_game_on_or_after_landmark: number;
+    lee_vs_official: { season: string; type: string; match?: boolean; official?: Record<string, number>; rebuilt?: Record<string, number> }[];
+    random_sample_vs_official: { player_id: number; season: string; rebuilt: number[]; official: number[] | null; match: boolean }[];
+  };
+};
+type Explanation = {
+  data_date: string; model_version: string; status: string; intercept: number; reference_probability: number;
+  logit: number; raw_probability: number; published_probability: number; consistency_adjustment: number;
+  groups: { key: string; ko: string; en: string; logit: number }[];
+  features: { feature: string; raw: number | null; prepared: number; training_mean: number; training_scale: number; standardized: number; coefficient: number; logit_contribution: number }[];
+};
+
+function DataLab({ latest, report }: { latest: Latest | null; report: Report | null }) {
+  const lang = useLang();
+  const audit = useData<AuditReport>("audit-report.json");
+  const exp = useData<Explanation>("why-probability.json");
+  const p = latest?.lee?.twS;
+  const x = exp?.status === "available" && exp.data_date === latest?.data_date &&
+    exp.model_version === latest?.model.version && p != null &&
+    Math.abs(exp.published_probability - p) < 0.0001 ? exp : null;
+  const fin = report?.final?.targets.twS;
+  const bins = fin?.calibration || [];
+  const c = audit?.checks;
+  const match = c?.random_sample_vs_official.filter(a => a.match).length;
+  const option = bins.length ? {
+    animation: false,
+    grid: { left: 54, right: 20, top: 16, bottom: 40 },
+    xAxis: { type: "value", min: 0, max: 100, axisLabel: { formatter: "{value}%" }, name: tr(lang, "평균 예측 확률", "Predicted"), nameLocation: "middle", nameGap: 28 },
+    yAxis: { type: "value", min: 0, max: 100, axisLabel: { formatter: "{value}%" }, name: tr(lang, "실제 계약률", "Observed") },
+    tooltip: { trigger: "item", formatter: (v: any) => v.seriesIndex === 1 ? `${v.value[0].toFixed(1)}% → ${v.value[1].toFixed(1)}% · n=${v.value[2]}` : "" },
+    series: [
+      { type: "line", data: [[0,0],[100,100]], symbol: "none", silent: true, lineStyle: { color: C.muted, type: "dashed" } },
+      { type: "scatter", data: bins.map(b => [100*b.pred,100*b.obs,b.n]), symbolSize: 10, itemStyle: { color: C.tw } },
+    ],
+  } : null;
+  return <section className="sec ivory" id="data-lab"><div className="wrap">
+    <h2 className="sec-title"><span>DATA LAB</span>{tr(lang, "이 숫자를 믿을 수 있을까?", "Can we trust this number?")}</h2>
+    <p className="lead">{tr(lang, "현재 수치는 v1.0 운영 모형의 추정치입니다. 과거 성능 검증과 원자료의 독립 검증은 별개입니다.", "The current estimate comes from the v1.0 production model. Historical model testing and independent source verification are separate.")}</p>
+    <div className="two">
+      <div>
+        <h3>{tr(lang, "왜 지금 이 확률인가", "Why this probability?")}</h3>
+        <p>{tr(lang, "과거 미계약 G리그 선수들의 경기력·경력·계약시장 자료를 학습한 L2 로지스틱 회귀 모형입니다. 슈팅 성공률은 시도량을 반영해 보정합니다.", "L2 logistic regression learned from the performance, experience and contract market of previously unsigned G League players. Shooting rates are adjusted for attempts.")}</p>
+        <p><b>z = β₀ + Σ βᵢxᵢ</b> · <b>p = 1 / (1 + exp(−z))</b></p>
+        <p className="note">{tr(lang, "x는 결측값 대체·범위 제한·상호작용 생성 후 표준화한 입력값입니다. 계수는 학습에서 추정되며 임의 가중치가 아닙니다.", "Inputs are imputed, clipped, expanded with interactions and standardized. Coefficients are learned, not hand-assigned.")}</p>
+        {x ? <>
+          <p><b>{pct(x.published_probability, 1)}</b> · {tr(lang, "절편 기준", "Intercept reference")} {pct(x.reference_probability, 1)} · z = {num(x.logit, 4)}</p>
+          <div className="tscroll"><table className="perf"><thead><tr><th>{tr(lang, "요인", "Factor")}</th><th>{tr(lang, "로그오즈 기여", "Log-odds contribution")}</th></tr></thead><tbody>{x.groups.map(g => <tr key={g.key}><td>{lang === "ko" ? g.ko : g.en}</td><td>{g.logit > 0 ? "+" : ""}{num(g.logit, 4)}</td></tr>)}</tbody></table></div>
+          <p className="note">{tr(lang, "절편은 표준화 입력이 모두 0일 때의 모형 기준점이며 실제 역사적 계약률이 아닙니다. 기여도는 확률 %p가 아닌 로그오즈 단위입니다.", "The intercept reference sets all standardized inputs to zero; it is not a historical signing rate. Contributions are in log-odds, not percentage points.")}</p>
+          <p className="note">{tr(lang, "모형 원확률", "Raw model probability")} {pct(x.raw_probability, 4)} · {tr(lang, "일관성 보정", "Consistency adjustment")} {pp(x.consistency_adjustment, 4)}</p>
+          <details className="fold"><summary>{tr(lang, "전체 입력값·계수·계산 근거", "All inputs, coefficients and calculation")}</summary>
+            <div className="tscroll"><table className="perf"><thead><tr>{["Feature","Raw","Prepared","Mean","Scale","Standardized","β","βx"].map(t => <th key={t}>{t}</th>)}</tr></thead><tbody>{x.features.map(f => <tr key={f.feature}><td>{f.feature}</td>{[f.raw,f.prepared,f.training_mean,f.training_scale,f.standardized,f.coefficient,f.logit_contribution].map((v,i) => <td key={i}>{num(v, 5)}</td>)}</tr>)}</tbody></table></div>
+            <p><a href="./data/why-probability.json" download>{tr(lang, "계산 근거 JSON 다운로드", "Download calculation JSON")}</a></p>
+          </details>
+        </> : <p className="note">{tr(lang, "최신 예측과 동일한 입력값·모형 버전의 계산 근거 파일이 아직 제공되지 않았습니다.", "The calculation file matching this prediction and model version is not yet available.")}</p>}
+      </div>
+      <div>
+        <h3>{tr(lang, "과거 예측은 얼마나 정확했나", "How accurate were past predictions?")}</h3>
+        {fin?.model && <p><b>AUC {num(fin.model.auc,3)}</b> · Brier {num(fin.model.brier,4)} · BSS {pct(fin.model.bss,1)}</p>}
+        {option && <Chart option={option} height={270} label={tr(lang, "예측 확률과 실제 계약률", "Predicted versus observed rates")} />}
+        <p className="note">{tr(lang, "점선은 예측과 실제가 같은 경우입니다. 최종 테스트의 관측 단위는 선수×관측일이며 동일 선수가 반복 포함됩니다. 일관성 사후 보정 전 성능입니다.", "The diagonal is perfect agreement. The final test uses repeated player-date observations. Metrics are before consistency post-processing.")}</p>
+        {bins.length > 0 && <details className="fold"><summary>{tr(lang, "확률 구간별 검증표", "Calibration by probability band")}</summary><div className="tscroll"><table className="perf"><thead><tr><th>{tr(lang,"구간","Band")}</th><th>{tr(lang,"평균 예측","Predicted")}</th><th>{tr(lang,"실제 계약률","Observed")}</th><th>n</th></tr></thead><tbody>{bins.map(b => <tr key={b.b}><td>{b.b}</td><td>{pct(b.pred,1)}</td><td>{pct(b.obs,1)}</td><td>{b.n}</td></tr>)}</tbody></table></div></details>}
+      </div>
+    </div>
+    <h3>{tr(lang, "원자료 검증 현황", "Source data audit")}</h3>
+    {c ? <>
+      <p className="note">{tr(lang, "v1.0 초기 자체 점검 결과입니다. 현재 경기 데이터의 실시간 독립 검증 결과가 아닙니다.", "Initial v1.0 internal checks, not a live independent audit of current games.")}</p>
+      <div className="method-tiles">
+        <Tile v={pct(c.callups_found_in_movement_feed,1)} k={tr(lang,"공식 콜업 사건 발견율","Official call-up match rate")} />
+        <Tile v={pct(c.callups_at_risk_day_before_share,1)} k={tr(lang,"콜업 전날 미계약 상태 재현율","Pre-call-up unsigned status")} />
+        <Tile v={`${match}/${c.random_sample_vs_official.length}`} k={tr(lang,"표본 시즌 합계 완전 일치","Exact season-total matches")} />
+        <Tile v={String(c.duplicate_player_games)} k={tr(lang,"중복 선수-경기 행","Duplicate player-game rows")} />
+      </div>
+      <p className="note">{tr(lang,"콜업 사건이 기록에 존재한다는 것과 계약 가능 선수 모집단이 정확하다는 것은 다릅니다. 독립 출처 대조·공식 서비스 연수·미래정보 차단 검증은 미완료입니다.","Finding a call-up in the feed is not the same as reconstructing an accurate eligible population. Independent cross-checks, service years and full look-ahead tests are pending.")}</p>
+      <details className="fold"><summary>{tr(lang,"이현중 기록 대조 및 불일치 표본","Lee totals and mismatching samples")}</summary>
+        <div className="tscroll"><table className="perf"><thead><tr><th>{tr(lang,"시즌","Season")}</th><th>{tr(lang,"공식 GP / PTS / REB / 3PM / 3PA","Official GP / PTS / REB / 3PM / 3PA")}</th><th>{tr(lang,"재계산","Rebuilt")}</th></tr></thead><tbody>{c.lee_vs_official.map(o => <tr key={o.season+o.type}><td>{o.season} · {o.type}</td><td>{["gp","pts","reb","fg3m","fg3a"].map(k=>o.official?.[k] ?? "—").join(" / ")}</td><td>{["gp","pts","reb","fg3m","fg3a"].map(k=>o.rebuilt?.[k] ?? "—").join(" / ")}</td></tr>)}</tbody></table></div>
+        <p className="note">{tr(lang,"불일치 표본의 단위: 경기 / 득점 / 리바운드 / 3점 성공","Mismatch columns: games / points / rebounds / threes made")}</p>
+        <div className="tscroll"><table className="perf"><thead><tr><th>ID</th><th>{tr(lang,"시즌","Season")}</th><th>{tr(lang,"공식","Official")}</th><th>{tr(lang,"재계산","Rebuilt")}</th></tr></thead><tbody>{c.random_sample_vs_official.filter(o=>!o.match).map(o => <tr key={o.player_id+o.season}><td>{o.player_id}</td><td>{o.season}</td><td>{o.official?.join(" / ") ?? "—"}</td><td>{o.rebuilt.join(" / ")}</td></tr>)}</tbody></table></div>
+      </details>
+      <p><a href="./data/audit-report.json" download>{tr(lang,"자체 감사 결과 JSON 다운로드","Download internal audit JSON")}</a> · <a href={audit.source} target="_blank" rel="noreferrer">{tr(lang,"원본 감사 결과","Original audit evidence")}</a></p>
+    </> : <p className="note">{tr(lang,"감사 자료를 불러오지 못했습니다.","Audit data unavailable.")}</p>}
+    <p className="note"><a href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" target="_blank" rel="noreferrer">{tr(lang,"사전 검증 프로토콜","Validation protocol")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/model-report.md" target="_blank" rel="noreferrer">{tr(lang,"연구보고서","Research report")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/limitations.md" target="_blank" rel="noreferrer">{tr(lang,"알려진 한계","Known limitations")}</a></p>
+  </div></section>;
 }
 
 function Pending() {
