@@ -465,6 +465,43 @@ def main():
                            days_to_deadline=int((pd.Timestamp(REGIME[CURRENT]["deadline"]) - today).days)),
                        next_games=sched[:3], consistency_violations=viol, phase="THE CHASE")
     jdump("latest.json", latest_json)
+    # Explain the exact frozen M2 prediction, not a heuristic score or a historical base rate.
+    # The reference is the fitted intercept (all standardized design columns = 0).
+    # Any monotonic post-processing is displayed separately.
+    explanation = dict(data_date=today, model_version=meta["version"], status="unavailable")
+    row = cur_lee[cur_lee.landmark == today]
+    if validated and art["code"] == "M2" and len(row) == 1 and lp is not None and pd.notna(lp.twS):
+        m = art["spec"][1]
+        X, _ = T.design(row, m["med"])
+        Z = m["sc"].transform(X)[0]
+        weights = m["m"].coef_[0]
+        intercept = float(m["m"].intercept_[0])
+        columns = list(X.columns)
+        if columns != m["cols"]:
+            raise ValueError("Explanation feature order differs from frozen model")
+        terms = Z * weights
+        logit = intercept + float(terms.sum())
+        raw_p = float(m["m"].predict_proba(Z.reshape(1, -1))[0, 1])
+        reconstructed_p = float(1 / (1 + np.exp(-np.clip(logit, -700, 700))))
+        if not np.isclose(raw_p, reconstructed_p, rtol=0, atol=1e-10):
+            raise ValueError("Explanation does not reproduce the frozen model")
+        grouped = {k: 0.0 for k in GROUP_LABEL}
+        details = []
+        for i, col in enumerate(columns):
+            group = "interaction" if "*" in col else next((k for k, names in GROUPS.items() if col in names), "profile")
+            grouped[group] += float(terms[i])
+            raw = row.iloc[0].get(col)
+            details.append(dict(feature=col, group=group, raw=r(raw, 10), prepared=r(X.iloc[0, i], 10),
+                                training_mean=float(m["sc"].mean_[i]), training_scale=float(m["sc"].scale_[i]),
+                                standardized=float(Z[i]), coefficient=float(weights[i]), logit_contribution=float(terms[i])))
+        explanation.update(status="available", model="L2 logistic regression", player_id=LEE,
+                           intercept=intercept, reference_probability=float(1 / (1 + np.exp(-intercept))),
+                           logit=logit, raw_probability=raw_p, published_probability=float(lp.twS),
+                           consistency_adjustment=float(lp.twS)-raw_p, features_hash=str(lp.features_hash),
+                           groups=[dict(key=k, ko=GROUP_LABEL[k][0], en=GROUP_LABEL[k][1], logit=float(v))
+                                   for k, v in sorted(grouped.items(), key=lambda kv: -abs(kv[1]))],
+                           features=details)
+    jdump("why-probability.json", explanation)
     season_tbl = []
     for (season, team), g in lg.groupby(["season", "TEAM_ABBREVIATION"]):
         season_tbl.append(dict(season=season, team=team, team_name=g.TEAM_NAME.iloc[0], gp=int(len(g)), min=r(g.MIN.mean(), 1),
