@@ -262,7 +262,7 @@ function DataLab({ latest, report }: { latest: Latest | null; report: Report | n
         <p className="note">{tr(lang,"불일치 표본의 단위: 경기 / 득점 / 리바운드 / 3점 성공","Mismatch columns: games / points / rebounds / threes made")}</p>
         <div className="tscroll"><table className="perf"><thead><tr><th>ID</th><th>{tr(lang,"시즌","Season")}</th><th>{tr(lang,"공식","Official")}</th><th>{tr(lang,"재계산","Rebuilt")}</th></tr></thead><tbody>{c.random_sample_vs_official.filter(o=>!o.match).map(o => <tr key={o.player_id+o.season}><td>{o.player_id}</td><td>{o.season}</td><td>{o.official?.join(" / ") ?? "—"}</td><td>{o.rebuilt.join(" / ")}</td></tr>)}</tbody></table></div>
       </details>
-      <p><a href="./data/audit-report.json" download>{tr(lang,"자체 감사 결과 JSON 다운로드","Download internal audit JSON")}</a> · <a href={audit.source} target="_blank" rel="noreferrer">{tr(lang,"원본 감사 결과","Original audit evidence")}</a></p>
+      <p><a href="./data/audit-report.json" download>{tr(lang,"자체 감사 결과 JSON 다운로드","Download internal audit JSON")}</a> · <a href={audit?.source} target="_blank" rel="noreferrer">{tr(lang,"원본 감사 결과","Original audit evidence")}</a></p>
     </> : <p className="note">{tr(lang,"감사 자료를 불러오지 못했습니다.","Audit data unavailable.")}</p>}
     <p className="note"><a href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" target="_blank" rel="noreferrer">{tr(lang,"사전 검증 프로토콜","Validation protocol")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/model-report.md" target="_blank" rel="noreferrer">{tr(lang,"연구보고서","Research report")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/limitations.md" target="_blank" rel="noreferrer">{tr(lang,"알려진 한계","Known limitations")}</a></p>
   </div></section>;
