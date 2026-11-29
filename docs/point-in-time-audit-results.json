@@ -1,0 +1,1375 @@
+{
+  "generated_at": "2026-11-29T03:08:08.725825+00:00",
+  "status": "diagnostic_only",
+  "scope": "historical contract-state and vacancy prefix test; not a full feature audit",
+  "n_landmarks": 18,
+  "n_player_landmarks": 7344,
+  "eligibility_pool_flips": 180,
+  "eligibility_pool_flip_rate": 0.024509803921568627,
+  "open_slot_mismatch_landmarks": 14,
+  "rows": [
+    {
+      "season": "2017-18",
+      "landmark": "2017-11-10",
+      "n_players": 299,
+      "status_differences": 6,
+      "eligibility_pool_flips": 4,
+      "full_open_slots": 8,
+      "prefix_open_slots": 5,
+      "differing_players": [
+        {
+          "player_id": 203485,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 203998,
+          "full_status": "implicit_nba_games",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627745,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627762,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1627773,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627778,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2017-18",
+      "landmark": "2018-03-23",
+      "n_players": 478,
+      "status_differences": 9,
+      "eligibility_pool_flips": 7,
+      "full_open_slots": 8,
+      "prefix_open_slots": 6,
+      "differing_players": [
+        {
+          "player_id": 202730,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 203485,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 203998,
+          "full_status": "implicit_nba_games",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626174,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627215,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627778,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627982,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628513,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628518,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        }
+      ]
+    },
+    {
+      "season": "2018-19",
+      "landmark": "2018-11-09",
+      "n_players": 305,
+      "status_differences": 11,
+      "eligibility_pool_flips": 7,
+      "full_open_slots": 10,
+      "prefix_open_slots": 15,
+      "differing_players": [
+        {
+          "player_id": 201281,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627936,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628396,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628405,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628408,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1628414,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628421,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628510,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629033,
+          "full_status": "convert+converted",
+          "prefix_status": "convert"
+        },
+        {
+          "player_id": 1629117,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629139,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        }
+      ]
+    },
+    {
+      "season": "2018-19",
+      "landmark": "2019-03-22",
+      "n_players": 484,
+      "status_differences": 16,
+      "eligibility_pool_flips": 12,
+      "full_open_slots": 10,
+      "prefix_open_slots": 12,
+      "differing_players": [
+        {
+          "player_id": 203138,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 203816,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 204098,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626296,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627208,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627780,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628249,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628408,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628510,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628769,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629033,
+          "full_status": "convert+converted",
+          "prefix_status": "convert"
+        },
+        {
+          "player_id": 1629117,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629139,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629150,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629185,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2019-20",
+      "landmark": "2019-11-15",
+      "n_players": 317,
+      "status_differences": 13,
+      "eligibility_pool_flips": 10,
+      "full_open_slots": 10,
+      "prefix_open_slots": 14,
+      "differing_players": [
+        {
+          "player_id": 1627780,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628367,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628392,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628408,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628476,
+          "full_status": "unseen_signing",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628510,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628966,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629015,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629076,
+          "full_status": "claim+converted",
+          "prefix_status": "claim"
+        },
+        {
+          "player_id": 1629109,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629139,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629622,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        }
+      ]
+    },
+    {
+      "season": "2019-20",
+      "landmark": "2020-03-06",
+      "n_players": 481,
+      "status_differences": 16,
+      "eligibility_pool_flips": 13,
+      "full_open_slots": 9,
+      "prefix_open_slots": 11,
+      "differing_players": [
+        {
+          "player_id": 203816,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626147,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626154,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626170,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627782,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628476,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628510,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628605,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628981,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1629005,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629076,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629139,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629622,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629668,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629716,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2020-21",
+      "landmark": "2021-02-17",
+      "n_players": 218,
+      "status_differences": 7,
+      "eligibility_pool_flips": 7,
+      "full_open_slots": 3,
+      "prefix_open_slots": 3,
+      "differing_players": [
+        {
+          "player_id": 1627780,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627812,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628395,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628605,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629150,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629645,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2020-21",
+      "landmark": "2021-03-03",
+      "n_players": 241,
+      "status_differences": 8,
+      "eligibility_pool_flips": 8,
+      "full_open_slots": 1,
+      "prefix_open_slots": 1,
+      "differing_players": [
+        {
+          "player_id": 1627780,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627812,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628395,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628605,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629150,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629346,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629645,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2021-22",
+      "landmark": "2021-11-12",
+      "n_players": 339,
+      "status_differences": 13,
+      "eligibility_pool_flips": 6,
+      "full_open_slots": 15,
+      "prefix_open_slots": 13,
+      "differing_players": [
+        {
+          "player_id": 202328,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 202362,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627767,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629005,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629109,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629599,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629663,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629719,
+          "full_status": "claim+converted+converted",
+          "prefix_status": "claim+converted"
+        },
+        {
+          "player_id": 1630219,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630568,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1630580,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630593,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630612,
+          "full_status": "convert+converted",
+          "prefix_status": "convert"
+        }
+      ]
+    },
+    {
+      "season": "2021-22",
+      "landmark": "2022-04-01",
+      "n_players": 568,
+      "status_differences": 44,
+      "eligibility_pool_flips": 38,
+      "full_open_slots": 8,
+      "prefix_open_slots": 5,
+      "differing_players": [
+        {
+          "player_id": 203658,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 203816,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 204038,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627756,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627767,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627885,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628238,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628382,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628391,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628395,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628411,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628591,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628981,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1629103,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629126,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629460,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629597,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629600,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629610,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629650,
+          "full_status": "sign_two_way+converted+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1629686,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629730,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629735,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629751,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629788,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630164,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630207,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630219,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630237,
+          "full_status": "sign_two_way+converted+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630286,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630306,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630568,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1630593,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630602,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630610,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630637,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630640,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630644,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630692,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630693,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630695,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630707,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630758,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630787,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2022-23",
+      "landmark": "2022-11-11",
+      "n_players": 346,
+      "status_differences": 6,
+      "eligibility_pool_flips": 6,
+      "full_open_slots": 10,
+      "prefix_open_slots": 13,
+      "differing_players": [
+        {
+          "player_id": 1627739,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628961,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630222,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630568,
+          "full_status": "sign_standard+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630624,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2022-23",
+      "landmark": "2023-03-24",
+      "n_players": 517,
+      "status_differences": 11,
+      "eligibility_pool_flips": 9,
+      "full_open_slots": 6,
+      "prefix_open_slots": 8,
+      "differing_players": [
+        {
+          "player_id": 203901,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1626161,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628424,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629126,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629735,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630222,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630286,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630561,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630649,
+          "full_status": "sign_ten_day+converted",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631123,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631216,
+          "full_status": "sign_standard+converted+converted",
+          "prefix_status": "sign_standard"
+        }
+      ]
+    },
+    {
+      "season": "2023-24",
+      "landmark": "2023-11-17",
+      "n_players": 381,
+      "status_differences": 12,
+      "eligibility_pool_flips": 8,
+      "full_open_slots": 20,
+      "prefix_open_slots": 20,
+      "differing_players": [
+        {
+          "player_id": 1629308,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629600,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630568,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630586,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630610,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630639,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630695,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630787,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631111,
+          "full_status": "sign_rookie_scale",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631171,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631230,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631311,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        }
+      ]
+    },
+    {
+      "season": "2023-24",
+      "landmark": "2024-03-29",
+      "n_players": 559,
+      "status_differences": 18,
+      "eligibility_pool_flips": 13,
+      "full_open_slots": 13,
+      "prefix_open_slots": 9,
+      "differing_players": [
+        {
+          "player_id": 1626159,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629015,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629056,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629600,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629669,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630186,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630311,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630536,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630539,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630568,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630586,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630622,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630787,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631157,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631167,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631386,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1641763,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1641795,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2024-25",
+      "landmark": "2024-11-15",
+      "n_players": 357,
+      "status_differences": 5,
+      "eligibility_pool_flips": 4,
+      "full_open_slots": 15,
+      "prefix_open_slots": 16,
+      "differing_players": [
+        {
+          "player_id": 1629600,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630554,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631159,
+          "full_status": "sign_standard",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631216,
+          "full_status": "sign_standard+converted+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1641740,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2024-25",
+      "landmark": "2025-03-28",
+      "n_players": 548,
+      "status_differences": 15,
+      "eligibility_pool_flips": 12,
+      "full_open_slots": 9,
+      "prefix_open_slots": 9,
+      "differing_players": [
+        {
+          "player_id": 1627746,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628964,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629600,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629643,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629650,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1629667,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630165,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630227,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630284,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630296,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630585,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630658,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631216,
+          "full_status": "sign_standard+converted+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1641763,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1641879,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2025-26",
+      "landmark": "2025-11-14",
+      "n_players": 349,
+      "status_differences": 7,
+      "eligibility_pool_flips": 4,
+      "full_open_slots": 13,
+      "prefix_open_slots": 11,
+      "differing_players": [
+        {
+          "player_id": 1630639,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631127,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631131,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631232,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1641801,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1642050,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1642885,
+          "full_status": "implicit_nba_games",
+          "prefix_status": null
+        }
+      ]
+    },
+    {
+      "season": "2025-26",
+      "landmark": "2026-03-27",
+      "n_players": 557,
+      "status_differences": 16,
+      "eligibility_pool_flips": 12,
+      "full_open_slots": 9,
+      "prefix_open_slots": 7,
+      "differing_players": [
+        {
+          "player_id": 203901,
+          "full_status": "sign_rest_of_season",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1627746,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1628964,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630625,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1630639,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1630678,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631127,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631131,
+          "full_status": "sign_two_way+converted",
+          "prefix_status": "sign_two_way"
+        },
+        {
+          "player_id": 1631214,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1631232,
+          "full_status": "sign_two_way",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1641761,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1641763,
+          "full_status": "sign_standard+converted",
+          "prefix_status": "sign_standard"
+        },
+        {
+          "player_id": 1642440,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1642885,
+          "full_status": "implicit_nba_games",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1642955,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        },
+        {
+          "player_id": 1643133,
+          "full_status": "sign_ten_day",
+          "prefix_status": null
+        }
+      ]
+    }
+  ]
+}

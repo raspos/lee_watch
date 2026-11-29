@@ -106,6 +106,26 @@ def classify_movement(desc: str, ttype: str) -> str:
     return "other"
 
 
+def merge_split_ids(g: pd.DataFrame):
+    """One person recorded under two PLAYER_IDs (found by the DATA LAB audit, 2026-11-29: Themus Fulks
+    1643787 / 196700275). Rule: same normalized name, same team and season, never in the same game, and
+    one ID is a G League-only placeholder (>= 1e8). Rows move to the regular ID; the change is logged."""
+    merged = []
+    k = g.assign(nk=g.PLAYER_NAME.map(norm_name))
+    for (nk, season, team), x in k.groupby(["nk", "season", "TEAM_ID"]):
+        ids = sorted(x.PLAYER_ID.unique())
+        if len(ids) != 2 or not (ids[0] < 1e8 <= ids[1]):
+            continue
+        a, b = (set(x[x.PLAYER_ID == i].GAME_ID) for i in ids)
+        if a & b:
+            continue
+        g.loc[g.PLAYER_ID == ids[1], "PLAYER_ID"] = ids[0]
+        merged.append(dict(name=x.PLAYER_NAME.iloc[0], season=season, kept=int(ids[0]), merged=int(ids[1]), games=len(b)))
+    if merged:
+        print("merged split player IDs:", merged)
+    return g, merged
+
+
 def build():
     PROC.mkdir(parents=True, exist_ok=True)
     audit = {}
@@ -138,6 +158,8 @@ def build():
         "FGA": "T_FGA", "FTA": "T_FTA", "TOV": "T_TOV", "OREB": "T_OREB", "DREB": "T_DREB",
         "FGM": "T_FGM", "PTS": "T_PTS"}), on=["GAME_ID", "TEAM_ID"], how="left")
     audit["gl_games_without_team_row"] = int(g["T_FGA"].isna().sum())
+    g, merged = merge_split_ids(g)
+    audit["split_ids_merged"] = merged
     g["home"] = g["MATCHUP"].str.contains(" vs. ")
     g.to_parquet(PROC / "gl_games.parquet", index=False)
     t.to_parquet(PROC / "gl_team_games.parquet", index=False)

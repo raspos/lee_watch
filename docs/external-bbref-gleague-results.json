@@ -1,0 +1,1970 @@
+{
+ "generated_at": "2026-11-29T02:34:11.165722+00:00",
+ "plan_revision": "r2 2026-11-29: r1 mis-read the contract-event column (pandas .any method), leaving the other_contract_event stratum empty. Fixed before any external page was opened.",
+ "source": "https://www.basketball-reference.com/gleague/players/",
+ "substitution": "RealGM blocked by Cloudflare bot challenge; not bypassed",
+ "sampled": 54,
+ "found": 52,
+ "not_found": 2,
+ "player_seasons_all_fields_match": 9,
+ "fields_compared": 520,
+ "fields_differ": 136,
+ "field_match_rate": 0.7384615384615385,
+ "by_stratum": {
+  "no_event_eligible": {
+   "differs": 11,
+   "match": 5,
+   "not_found": 2
+  },
+  "no_event_not_eligible": {
+   "differs": 8,
+   "match": 1,
+   "not_found": 0
+  },
+  "other_contract_event": {
+   "differs": 8,
+   "match": 1,
+   "not_found": 0
+  },
+  "two_way_event": {
+   "differs": 16,
+   "match": 2,
+   "not_found": 0
+  }
+ },
+ "rows": [
+  {
+   "player_id": 1626242,
+   "name": "Luis Montero",
+   "season": "2017-18",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 33,
+    "FGM": 116,
+    "FGA": 292,
+    "FG3M": 32,
+    "FG3A": 107,
+    "FTM": 83,
+    "FTA": 105,
+    "REB": 229,
+    "AST": 78,
+    "PTS": 347
+   },
+   "bbref_id": "montelu01d",
+   "bbref": {
+    "GP": 33,
+    "FGM": 116,
+    "FGA": 292,
+    "FG3M": 32,
+    "FG3A": 106,
+    "FTM": 83,
+    "FTA": 105,
+    "REB": 228,
+    "AST": 78,
+    "PTS": 347
+   },
+   "diff": {
+    "FG3A": -1,
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1628778,
+   "name": "Paul Watson",
+   "season": "2017-18",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 45,
+    "FGM": 103,
+    "FGA": 241,
+    "FG3M": 48,
+    "FG3A": 130,
+    "FTM": 26,
+    "FTA": 49,
+    "REB": 154,
+    "AST": 44,
+    "PTS": 280
+   },
+   "bbref_id": "watsopa01d",
+   "bbref": {
+    "GP": 45,
+    "FGM": 103,
+    "FGA": 241,
+    "FG3M": 48,
+    "FG3A": 129,
+    "FTM": 26,
+    "FTA": 49,
+    "REB": 154,
+    "AST": 40,
+    "PTS": 280
+   },
+   "diff": {
+    "FG3A": -1,
+    "AST": -4
+   }
+  },
+  {
+   "player_id": 200761,
+   "name": "Shawne Williams",
+   "season": "2017-18",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 38,
+    "FGM": 114,
+    "FGA": 266,
+    "FG3M": 54,
+    "FG3A": 147,
+    "FTM": 42,
+    "FTA": 55,
+    "REB": 149,
+    "AST": 28,
+    "PTS": 324
+   },
+   "bbref_id": "willish01d",
+   "bbref": {
+    "GP": 38,
+    "FGM": 114,
+    "FGA": 265,
+    "FG3M": 54,
+    "FG3A": 146,
+    "FTM": 42,
+    "FTA": 55,
+    "REB": 148,
+    "AST": 28,
+    "PTS": 324
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": -1,
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 204067,
+   "name": "Jarell Eddie",
+   "season": "2017-18",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 28,
+    "FGM": 155,
+    "FGA": 350,
+    "FG3M": 99,
+    "FG3A": 226,
+    "FTM": 79,
+    "FTA": 86,
+    "REB": 152,
+    "AST": 52,
+    "PTS": 488
+   },
+   "bbref_id": "eddieja01d",
+   "bbref": {
+    "GP": 28,
+    "FGM": 156,
+    "FGA": 352,
+    "FG3M": 99,
+    "FG3A": 225,
+    "FTM": 79,
+    "FTA": 86,
+    "REB": 154,
+    "AST": 52,
+    "PTS": 490
+   },
+   "diff": {
+    "FGM": 1,
+    "FGA": 2,
+    "FG3A": -1,
+    "REB": 2,
+    "PTS": 2
+   }
+  },
+  {
+   "player_id": 1627770,
+   "name": "Kay Felder",
+   "season": "2017-18",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 20,
+    "FGM": 122,
+    "FGA": 298,
+    "FG3M": 28,
+    "FG3A": 88,
+    "FTM": 63,
+    "FTA": 71,
+    "REB": 78,
+    "AST": 116,
+    "PTS": 335
+   },
+   "bbref_id": "feldeka01d",
+   "bbref": {
+    "GP": 20,
+    "FGM": 122,
+    "FGA": 297,
+    "FG3M": 28,
+    "FG3A": 88,
+    "FTM": 63,
+    "FTA": 71,
+    "REB": 76,
+    "AST": 115,
+    "PTS": 335
+   },
+   "diff": {
+    "FGA": -1,
+    "REB": -2,
+    "AST": -1
+   }
+  },
+  {
+   "player_id": 1628571,
+   "name": "Erik McCree",
+   "season": "2017-18",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 35,
+    "FGM": 221,
+    "FGA": 520,
+    "FG3M": 71,
+    "FG3A": 185,
+    "FTM": 113,
+    "FTA": 154,
+    "REB": 178,
+    "AST": 63,
+    "PTS": 626
+   },
+   "bbref_id": "mccreer01d",
+   "bbref": {
+    "GP": 35,
+    "FGM": 221,
+    "FGA": 516,
+    "FG3M": 71,
+    "FG3A": 185,
+    "FTM": 113,
+    "FTA": 154,
+    "REB": 181,
+    "AST": 66,
+    "PTS": 626
+   },
+   "diff": {
+    "FGA": -4,
+    "REB": 3,
+    "AST": 3
+   }
+  },
+  {
+   "player_id": 1628023,
+   "name": "Julien Lewis",
+   "season": "2018-19",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 5,
+    "FGM": 1,
+    "FGA": 6,
+    "FG3M": 1,
+    "FG3A": 4,
+    "FTM": 0,
+    "FTA": 0,
+    "REB": 11,
+    "AST": 3,
+    "PTS": 3
+   },
+   "bbref_id": "lewisju01d",
+   "bbref": {
+    "GP": 5,
+    "FGM": 1,
+    "FGA": 8,
+    "FG3M": 1,
+    "FG3A": 4,
+    "FTM": 0,
+    "FTA": 0,
+    "REB": 10,
+    "AST": 3,
+    "PTS": 3
+   },
+   "diff": {
+    "FGA": 2,
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1629193,
+   "name": "Phillip Carr",
+   "season": "2018-19",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 23,
+    "FGM": 21,
+    "FGA": 59,
+    "FG3M": 4,
+    "FG3A": 18,
+    "FTM": 12,
+    "FTA": 20,
+    "REB": 47,
+    "AST": 4,
+    "PTS": 58
+   },
+   "bbref_id": "carrph01d",
+   "bbref": {
+    "GP": 23,
+    "FGM": 21,
+    "FGA": 59,
+    "FG3M": 4,
+    "FG3A": 21,
+    "FTM": 12,
+    "FTA": 20,
+    "REB": 48,
+    "AST": 5,
+    "PTS": 58
+   },
+   "diff": {
+    "FG3A": 3,
+    "REB": 1,
+    "AST": 1
+   }
+  },
+  {
+   "player_id": 202732,
+   "name": "DeAndre Liggins",
+   "season": "2018-19",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 25,
+    "FGM": 92,
+    "FGA": 219,
+    "FG3M": 54,
+    "FG3A": 141,
+    "FTM": 32,
+    "FTA": 49,
+    "REB": 121,
+    "AST": 143,
+    "PTS": 270
+   },
+   "bbref_id": "liggide01d",
+   "bbref": {
+    "GP": 25,
+    "FGM": 92,
+    "FGA": 219,
+    "FG3M": 54,
+    "FG3A": 141,
+    "FTM": 32,
+    "FTA": 49,
+    "REB": 118,
+    "AST": 135,
+    "PTS": 270
+   },
+   "diff": {
+    "REB": -3,
+    "AST": -8
+   }
+  },
+  {
+   "player_id": 1629150,
+   "name": "Emanuel Terry",
+   "season": "2018-19",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 39,
+    "FGM": 179,
+    "FGA": 315,
+    "FG3M": 0,
+    "FG3A": 2,
+    "FTM": 69,
+    "FTA": 132,
+    "REB": 309,
+    "AST": 43,
+    "PTS": 427
+   },
+   "bbref_id": "terryem01d",
+   "bbref": {
+    "GP": 39,
+    "FGM": 179,
+    "FGA": 308,
+    "FG3M": 0,
+    "FG3A": 4,
+    "FTM": 69,
+    "FTA": 132,
+    "REB": 310,
+    "AST": 43,
+    "PTS": 427
+   },
+   "diff": {
+    "FGA": -7,
+    "FG3A": 2,
+    "REB": 1
+   }
+  },
+  {
+   "player_id": 1628393,
+   "name": "Jawun Evans",
+   "season": "2018-19",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 32,
+    "FGM": 183,
+    "FGA": 417,
+    "FG3M": 25,
+    "FG3A": 77,
+    "FTM": 91,
+    "FTA": 116,
+    "REB": 122,
+    "AST": 187,
+    "PTS": 482
+   },
+   "bbref_id": "evansja01d",
+   "bbref": {
+    "GP": 32,
+    "FGM": 183,
+    "FGA": 413,
+    "FG3M": 25,
+    "FG3A": 74,
+    "FTM": 90,
+    "FTA": 116,
+    "REB": 119,
+    "AST": 177,
+    "PTS": 481
+   },
+   "diff": {
+    "FGA": -4,
+    "FG3A": -3,
+    "FTM": -1,
+    "REB": -3,
+    "AST": -10,
+    "PTS": -1
+   }
+  },
+  {
+   "player_id": 1628443,
+   "name": "Kadeem Allen",
+   "season": "2018-19",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 39,
+    "FGM": 224,
+    "FGA": 501,
+    "FG3M": 37,
+    "FG3A": 90,
+    "FTM": 111,
+    "FTA": 145,
+    "REB": 214,
+    "AST": 261,
+    "PTS": 596
+   },
+   "bbref_id": "allenka01d",
+   "bbref": {
+    "GP": 39,
+    "FGM": 224,
+    "FGA": 497,
+    "FG3M": 37,
+    "FG3A": 87,
+    "FTM": 111,
+    "FTA": 145,
+    "REB": 211,
+    "AST": 247,
+    "PTS": 596
+   },
+   "diff": {
+    "FGA": -4,
+    "FG3A": -3,
+    "REB": -3,
+    "AST": -14
+   }
+  },
+  {
+   "player_id": 1629794,
+   "name": "Jahmal McMurray",
+   "season": "2019-20",
+   "stratum": "no_event_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 21,
+    "FGM": 61,
+    "FGA": 158,
+    "FG3M": 22,
+    "FG3A": 67,
+    "FTM": 7,
+    "FTA": 10,
+    "REB": 28,
+    "AST": 38,
+    "PTS": 157
+   },
+   "bbref_id": "mcmurja01d",
+   "bbref": {
+    "GP": 21,
+    "FGM": 61,
+    "FGA": 158,
+    "FG3M": 22,
+    "FG3A": 67,
+    "FTM": 7,
+    "FTA": 10,
+    "REB": 28,
+    "AST": 38,
+    "PTS": 157
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1629911,
+   "name": "D.J. Johnson",
+   "season": "2019-20",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 23,
+    "FGM": 52,
+    "FGA": 91,
+    "FG3M": 0,
+    "FG3A": 0,
+    "FTM": 15,
+    "FTA": 24,
+    "REB": 108,
+    "AST": 5,
+    "PTS": 131
+   },
+   "bbref_id": "johnsdj01d",
+   "bbref": {
+    "GP": 24,
+    "FGM": 52,
+    "FGA": 91,
+    "FG3M": 0,
+    "FG3A": 0,
+    "FTM": 15,
+    "FTA": 24,
+    "REB": 108,
+    "AST": 5,
+    "PTS": 131
+   },
+   "diff": {
+    "GP": 1
+   }
+  },
+  {
+   "player_id": 101127,
+   "name": "Jarrett Jack",
+   "season": "2019-20",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 25,
+    "FGM": 150,
+    "FGA": 291,
+    "FG3M": 16,
+    "FG3A": 53,
+    "FTM": 45,
+    "FTA": 48,
+    "REB": 79,
+    "AST": 127,
+    "PTS": 389
+   },
+   "bbref_id": "jackja01d",
+   "bbref": {
+    "GP": 25,
+    "FGM": 150,
+    "FGA": 291,
+    "FG3M": 16,
+    "FG3A": 53,
+    "FTM": 45,
+    "FTA": 48,
+    "REB": 78,
+    "AST": 127,
+    "PTS": 389
+   },
+   "diff": {
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1629743,
+   "name": "Donta Hall",
+   "season": "2019-20",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 38,
+    "FGM": 229,
+    "FGA": 346,
+    "FG3M": 7,
+    "FG3A": 26,
+    "FTM": 70,
+    "FTA": 94,
+    "REB": 398,
+    "AST": 38,
+    "PTS": 585
+   },
+   "bbref_id": "halldo01d",
+   "bbref": {
+    "GP": 38,
+    "FGM": 228,
+    "FGA": 346,
+    "FG3M": 7,
+    "FG3A": 26,
+    "FTM": 70,
+    "FTA": 94,
+    "REB": 394,
+    "AST": 38,
+    "PTS": 583
+   },
+   "diff": {
+    "FGM": -1,
+    "REB": -4,
+    "PTS": -2
+   }
+  },
+  {
+   "player_id": 1628778,
+   "name": "Paul Watson",
+   "season": "2019-20",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 30,
+    "FGM": 211,
+    "FGA": 423,
+    "FG3M": 91,
+    "FG3A": 214,
+    "FTM": 35,
+    "FTA": 54,
+    "REB": 191,
+    "AST": 55,
+    "PTS": 570
+   },
+   "bbref_id": "watsopa01d",
+   "bbref": {
+    "GP": 30,
+    "FGM": 211,
+    "FGA": 422,
+    "FG3M": 91,
+    "FG3A": 213,
+    "FTM": 35,
+    "FTA": 54,
+    "REB": 189,
+    "AST": 53,
+    "PTS": 570
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": -1,
+    "REB": -2,
+    "AST": -2
+   }
+  },
+  {
+   "player_id": 1629719,
+   "name": "Devontae Cacok",
+   "season": "2019-20",
+   "stratum": "two_way_event",
+   "status": "match",
+   "v1": {
+    "GP": 33,
+    "FGM": 269,
+    "FGA": 408,
+    "FG3M": 0,
+    "FG3A": 1,
+    "FTM": 62,
+    "FTA": 107,
+    "REB": 393,
+    "AST": 25,
+    "PTS": 640
+   },
+   "bbref_id": "cacokde01d",
+   "bbref": {
+    "GP": 33,
+    "FGM": 269,
+    "FGA": 408,
+    "FG3M": 0,
+    "FG3A": 1,
+    "FTM": 62,
+    "FTA": 107,
+    "REB": 393,
+    "AST": 25,
+    "PTS": 640
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1627395,
+   "name": "Julian Washburn",
+   "season": "2020-21",
+   "stratum": "no_event_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 14,
+    "FGM": 42,
+    "FGA": 100,
+    "FG3M": 24,
+    "FG3A": 67,
+    "FTM": 2,
+    "FTA": 3,
+    "REB": 36,
+    "AST": 20,
+    "PTS": 111
+   },
+   "bbref_id": "washbju01d",
+   "bbref": {
+    "GP": 14,
+    "FGM": 42,
+    "FGA": 100,
+    "FG3M": 24,
+    "FG3A": 67,
+    "FTM": 2,
+    "FTA": 3,
+    "REB": 36,
+    "AST": 20,
+    "PTS": 111
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1628397,
+   "name": "Ivan Rabb",
+   "season": "2020-21",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 15,
+    "FGM": 30,
+    "FGA": 54,
+    "FG3M": 2,
+    "FG3A": 6,
+    "FTM": 10,
+    "FTA": 13,
+    "REB": 86,
+    "AST": 20,
+    "PTS": 80
+   },
+   "bbref_id": "rabbiv01d",
+   "bbref": {
+    "GP": 15,
+    "FGM": 30,
+    "FGA": 54,
+    "FG3M": 2,
+    "FG3A": 6,
+    "FTM": 10,
+    "FTA": 13,
+    "REB": 87,
+    "AST": 19,
+    "PTS": 80
+   },
+   "diff": {
+    "REB": 1,
+    "AST": -1
+   }
+  },
+  {
+   "player_id": 1627746,
+   "name": "Skal Labissiere",
+   "season": "2020-21",
+   "stratum": "no_event_not_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 9,
+    "FGM": 18,
+    "FGA": 40,
+    "FG3M": 1,
+    "FG3A": 5,
+    "FTM": 8,
+    "FTA": 8,
+    "REB": 25,
+    "AST": 2,
+    "PTS": 51
+   },
+   "bbref_id": "labissk01d",
+   "bbref": {
+    "GP": 9,
+    "FGM": 18,
+    "FGA": 40,
+    "FG3M": 1,
+    "FG3A": 5,
+    "FTM": 8,
+    "FTA": 8,
+    "REB": 25,
+    "AST": 2,
+    "PTS": 51
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1629606,
+   "name": "Robert Franks",
+   "season": "2020-21",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 14,
+    "FGM": 60,
+    "FGA": 118,
+    "FG3M": 21,
+    "FG3A": 59,
+    "FTM": 18,
+    "FTA": 23,
+    "REB": 94,
+    "AST": 21,
+    "PTS": 169
+   },
+   "bbref_id": "frankro01d",
+   "bbref": {
+    "GP": 14,
+    "FGM": 60,
+    "FGA": 119,
+    "FG3M": 21,
+    "FG3A": 59,
+    "FTM": 18,
+    "FTA": 23,
+    "REB": 93,
+    "AST": 21,
+    "PTS": 169
+   },
+   "diff": {
+    "FGA": 1,
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1628383,
+   "name": "Justin Patton",
+   "season": "2020-21",
+   "stratum": "two_way_event",
+   "status": "match",
+   "v1": {
+    "GP": 4,
+    "FGM": 15,
+    "FGA": 30,
+    "FG3M": 1,
+    "FG3A": 3,
+    "FTM": 6,
+    "FTA": 8,
+    "REB": 27,
+    "AST": 10,
+    "PTS": 40
+   },
+   "bbref_id": "pattoju01d",
+   "bbref": {
+    "GP": 4,
+    "FGM": 15,
+    "FGA": 30,
+    "FG3M": 1,
+    "FG3A": 3,
+    "FTM": 6,
+    "FTA": 8,
+    "REB": 27,
+    "AST": 10,
+    "PTS": 40
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1629663,
+   "name": "Louis King",
+   "season": "2020-21",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 15,
+    "FGM": 75,
+    "FGA": 144,
+    "FG3M": 26,
+    "FG3A": 57,
+    "FTM": 17,
+    "FTA": 21,
+    "REB": 73,
+    "AST": 45,
+    "PTS": 205
+   },
+   "bbref_id": "kinglo01d",
+   "bbref": {
+    "GP": 15,
+    "FGM": 75,
+    "FGA": 145,
+    "FG3M": 26,
+    "FG3A": 57,
+    "FTM": 17,
+    "FTA": 21,
+    "REB": 73,
+    "AST": 44,
+    "PTS": 205
+   },
+   "diff": {
+    "FGA": 1,
+    "AST": -1
+   }
+  },
+  {
+   "player_id": 1627215,
+   "name": "Walt Lemon Jr.",
+   "season": "2021-22",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 32,
+    "FGM": 161,
+    "FGA": 407,
+    "FG3M": 9,
+    "FG3A": 52,
+    "FTM": 37,
+    "FTA": 60,
+    "REB": 133,
+    "AST": 205,
+    "PTS": 394
+   },
+   "bbref_id": "lemonwa01d",
+   "bbref": {
+    "GP": 32,
+    "FGM": 161,
+    "FGA": 402,
+    "FG3M": 9,
+    "FG3A": 53,
+    "FTM": 37,
+    "FTA": 60,
+    "REB": 133,
+    "AST": 199,
+    "PTS": 394
+   },
+   "diff": {
+    "FGA": -5,
+    "FG3A": 1,
+    "AST": -6
+   }
+  },
+  {
+   "player_id": 1629872,
+   "name": "Wayne Blackshear",
+   "season": "2021-22",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 8,
+    "FGM": 21,
+    "FGA": 53,
+    "FG3M": 8,
+    "FG3A": 30,
+    "FTM": 5,
+    "FTA": 8,
+    "REB": 28,
+    "AST": 8,
+    "PTS": 60
+   },
+   "bbref_id": "blackwa01d",
+   "bbref": {
+    "GP": 8,
+    "FGM": 21,
+    "FGA": 53,
+    "FG3M": 8,
+    "FG3A": 30,
+    "FTM": 5,
+    "FTA": 8,
+    "REB": 28,
+    "AST": 9,
+    "PTS": 60
+   },
+   "diff": {
+    "AST": 1
+   }
+  },
+  {
+   "player_id": 201975,
+   "name": "Jodie Meeks",
+   "season": "2021-22",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 18,
+    "FGM": 58,
+    "FGA": 123,
+    "FG3M": 32,
+    "FG3A": 66,
+    "FTM": 24,
+    "FTA": 28,
+    "REB": 51,
+    "AST": 25,
+    "PTS": 188
+   },
+   "bbref_id": "meeksjo01d",
+   "bbref": {
+    "GP": 18,
+    "FGM": 58,
+    "FGA": 123,
+    "FG3M": 32,
+    "FG3A": 66,
+    "FTM": 24,
+    "FTA": 28,
+    "REB": 52,
+    "AST": 25,
+    "PTS": 188
+   },
+   "diff": {
+    "REB": 1
+   }
+  },
+  {
+   "player_id": 1626169,
+   "name": "Stanley Johnson",
+   "season": "2021-22",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 6,
+    "FGM": 30,
+    "FGA": 74,
+    "FG3M": 10,
+    "FG3A": 35,
+    "FTM": 12,
+    "FTA": 16,
+    "REB": 40,
+    "AST": 12,
+    "PTS": 92
+   },
+   "bbref_id": "johnsst01d",
+   "bbref": {
+    "GP": 6,
+    "FGM": 30,
+    "FGA": 74,
+    "FG3M": 10,
+    "FG3A": 35,
+    "FTM": 12,
+    "FTA": 16,
+    "REB": 40,
+    "AST": 13,
+    "PTS": 92
+   },
+   "diff": {
+    "AST": 1
+   }
+  },
+  {
+   "player_id": 1630207,
+   "name": "Nate Hinton",
+   "season": "2021-22",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 47,
+    "FGM": 258,
+    "FGA": 578,
+    "FG3M": 80,
+    "FG3A": 231,
+    "FTM": 74,
+    "FTA": 92,
+    "REB": 369,
+    "AST": 103,
+    "PTS": 718
+   },
+   "bbref_id": "hintona01d",
+   "bbref": {
+    "GP": 47,
+    "FGM": 259,
+    "FGA": 577,
+    "FG3M": 80,
+    "FG3A": 231,
+    "FTM": 74,
+    "FTA": 92,
+    "REB": 375,
+    "AST": 101,
+    "PTS": 720
+   },
+   "diff": {
+    "FGM": 1,
+    "FGA": -1,
+    "REB": 6,
+    "AST": -2,
+    "PTS": 2
+   }
+  },
+  {
+   "player_id": 1630346,
+   "name": "Matt Ryan",
+   "season": "2021-22",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 42,
+    "FGM": 251,
+    "FGA": 548,
+    "FG3M": 144,
+    "FG3A": 353,
+    "FTM": 50,
+    "FTA": 57,
+    "REB": 126,
+    "AST": 69,
+    "PTS": 727
+   },
+   "bbref_id": "ryanma01d",
+   "bbref": {
+    "GP": 42,
+    "FGM": 251,
+    "FGA": 545,
+    "FG3M": 144,
+    "FG3A": 354,
+    "FTM": 50,
+    "FTA": 57,
+    "REB": 126,
+    "AST": 73,
+    "PTS": 727
+   },
+   "diff": {
+    "FGA": -3,
+    "FG3A": 1,
+    "AST": 4
+   }
+  },
+  {
+   "player_id": 1630607,
+   "name": "Chris Smith",
+   "season": "2022-23",
+   "stratum": "no_event_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 1,
+    "FGM": 0,
+    "FGA": 1,
+    "FG3M": 0,
+    "FG3A": 0,
+    "FTM": 0,
+    "FTA": 1,
+    "REB": 4,
+    "AST": 1,
+    "PTS": 0
+   },
+   "bbref_id": "smithch02d",
+   "bbref": {
+    "GP": 1,
+    "FGM": 0,
+    "FGA": 1,
+    "FG3M": 0,
+    "FG3A": 0,
+    "FTM": 0,
+    "FTA": 1,
+    "REB": 4,
+    "AST": 1,
+    "PTS": 0
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1631242,
+   "name": "Kellan Grady",
+   "season": "2022-23",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 42,
+    "FGM": 203,
+    "FGA": 477,
+    "FG3M": 97,
+    "FG3A": 287,
+    "FTM": 6,
+    "FTA": 13,
+    "REB": 133,
+    "AST": 105,
+    "PTS": 513
+   },
+   "bbref_id": "gradyke01d",
+   "bbref": {
+    "GP": 43,
+    "FGM": 203,
+    "FGA": 475,
+    "FG3M": 97,
+    "FG3A": 284,
+    "FTM": 6,
+    "FTA": 13,
+    "REB": 133,
+    "AST": 104,
+    "PTS": 513
+   },
+   "diff": {
+    "GP": 1,
+    "FGA": -2,
+    "FG3A": -3,
+    "AST": -1
+   }
+  },
+  {
+   "player_id": 203460,
+   "name": "Andre Roberson",
+   "season": "2022-23",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 14,
+    "FGM": 34,
+    "FGA": 65,
+    "FG3M": 2,
+    "FG3A": 13,
+    "FTM": 4,
+    "FTA": 9,
+    "REB": 78,
+    "AST": 18,
+    "PTS": 75
+   },
+   "bbref_id": "roberan02d",
+   "bbref": {
+    "GP": 14,
+    "FGM": 34,
+    "FGA": 65,
+    "FG3M": 2,
+    "FG3A": 13,
+    "FTM": 4,
+    "FTA": 9,
+    "REB": 77,
+    "AST": 18,
+    "PTS": 75
+   },
+   "diff": {
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1631123,
+   "name": "Jamaree Bouyea",
+   "season": "2022-23",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 38,
+    "FGM": 259,
+    "FGA": 491,
+    "FG3M": 43,
+    "FG3A": 134,
+    "FTM": 56,
+    "FTA": 79,
+    "REB": 229,
+    "AST": 238,
+    "PTS": 652
+   },
+   "bbref_id": "bouyeja01d",
+   "bbref": {
+    "GP": 39,
+    "FGM": 259,
+    "FGA": 492,
+    "FG3M": 43,
+    "FG3A": 135,
+    "FTM": 56,
+    "FTA": 79,
+    "REB": 229,
+    "AST": 235,
+    "PTS": 652
+   },
+   "diff": {
+    "GP": 1,
+    "FGA": 1,
+    "FG3A": 1,
+    "AST": -3
+   }
+  },
+  {
+   "player_id": 1629653,
+   "name": "Devon Dotson",
+   "season": "2022-23",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 41,
+    "FGM": 222,
+    "FGA": 438,
+    "FG3M": 38,
+    "FG3A": 105,
+    "FTM": 67,
+    "FTA": 80,
+    "REB": 182,
+    "AST": 263,
+    "PTS": 588
+   },
+   "bbref_id": "dotsode01d",
+   "bbref": {
+    "GP": 41,
+    "FGM": 222,
+    "FGA": 435,
+    "FG3M": 38,
+    "FG3A": 105,
+    "FTM": 68,
+    "FTA": 81,
+    "REB": 180,
+    "AST": 252,
+    "PTS": 590
+   },
+   "diff": {
+    "FGA": -3,
+    "FTM": 1,
+    "FTA": 1,
+    "REB": -2,
+    "AST": -11,
+    "PTS": 2
+   }
+  },
+  {
+   "player_id": 1630696,
+   "name": "Dru Smith",
+   "season": "2022-23",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 29,
+    "FGM": 169,
+    "FGA": 345,
+    "FG3M": 61,
+    "FG3A": 156,
+    "FTM": 40,
+    "FTA": 56,
+    "REB": 158,
+    "AST": 143,
+    "PTS": 464
+   },
+   "bbref_id": "smithdr01d",
+   "bbref": {
+    "GP": 29,
+    "FGM": 169,
+    "FGA": 344,
+    "FG3M": 61,
+    "FG3A": 155,
+    "FTM": 41,
+    "FTA": 57,
+    "REB": 159,
+    "AST": 137,
+    "PTS": 465
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": -1,
+    "FTM": 1,
+    "FTA": 1,
+    "REB": 1,
+    "AST": -6,
+    "PTS": 1
+   }
+  },
+  {
+   "player_id": 1629873,
+   "name": "Jaysean Paige",
+   "season": "2023-24",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 28,
+    "FGM": 115,
+    "FGA": 287,
+    "FG3M": 55,
+    "FG3A": 162,
+    "FTM": 16,
+    "FTA": 19,
+    "REB": 72,
+    "AST": 57,
+    "PTS": 311
+   },
+   "bbref_id": "paigeja01d",
+   "bbref": {
+    "GP": 28,
+    "FGM": 115,
+    "FGA": 286,
+    "FG3M": 55,
+    "FG3A": 163,
+    "FTM": 16,
+    "FTA": 19,
+    "REB": 73,
+    "AST": 62,
+    "PTS": 311
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": 1,
+    "REB": 1,
+    "AST": 5
+   }
+  },
+  {
+   "player_id": 1630575,
+   "name": "Scottie Lewis",
+   "season": "2023-24",
+   "stratum": "no_event_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 20,
+    "FGM": 20,
+    "FGA": 59,
+    "FG3M": 7,
+    "FG3A": 23,
+    "FTM": 11,
+    "FTA": 15,
+    "REB": 44,
+    "AST": 26,
+    "PTS": 65
+   },
+   "bbref_id": "lewissc01d",
+   "bbref": {
+    "GP": 20,
+    "FGM": 20,
+    "FGA": 59,
+    "FG3M": 7,
+    "FG3A": 23,
+    "FTM": 11,
+    "FTA": 15,
+    "REB": 48,
+    "AST": 26,
+    "PTS": 65
+   },
+   "diff": {
+    "REB": 4
+   }
+  },
+  {
+   "player_id": 1629308,
+   "name": "Juan Toscano-Anderson",
+   "season": "2023-24",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 17,
+    "FGM": 104,
+    "FGA": 219,
+    "FG3M": 34,
+    "FG3A": 93,
+    "FTM": 26,
+    "FTA": 28,
+    "REB": 92,
+    "AST": 64,
+    "PTS": 285
+   },
+   "bbref_id": "toscaju01d",
+   "bbref": {
+    "GP": 17,
+    "FGM": 104,
+    "FGA": 219,
+    "FG3M": 34,
+    "FG3A": 93,
+    "FTM": 26,
+    "FTA": 28,
+    "REB": 94,
+    "AST": 62,
+    "PTS": 285
+   },
+   "diff": {
+    "REB": 2,
+    "AST": -2
+   }
+  },
+  {
+   "player_id": 1630186,
+   "name": "Jahmi'us Ramsey",
+   "season": "2023-24",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 32,
+    "FGM": 239,
+    "FGA": 453,
+    "FG3M": 63,
+    "FG3A": 157,
+    "FTM": 74,
+    "FTA": 106,
+    "REB": 249,
+    "AST": 116,
+    "PTS": 657
+   },
+   "bbref_id": "ramseja01d",
+   "bbref": {
+    "GP": 32,
+    "FGM": 239,
+    "FGA": 454,
+    "FG3M": 63,
+    "FG3A": 156,
+    "FTM": 74,
+    "FTA": 106,
+    "REB": 247,
+    "AST": 108,
+    "PTS": 657
+   },
+   "diff": {
+    "FGA": 1,
+    "FG3A": -1,
+    "REB": -2,
+    "AST": -8
+   }
+  },
+  {
+   "player_id": 1629716,
+   "name": "Marques Bolden",
+   "season": "2023-24",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 39,
+    "FGM": 205,
+    "FGA": 374,
+    "FG3M": 30,
+    "FG3A": 70,
+    "FTM": 30,
+    "FTA": 39,
+    "REB": 298,
+    "AST": 52,
+    "PTS": 490
+   },
+   "bbref_id": "boldema02d",
+   "bbref": {
+    "GP": 39,
+    "FGM": 205,
+    "FGA": 373,
+    "FG3M": 30,
+    "FG3A": 71,
+    "FTM": 30,
+    "FTA": 39,
+    "REB": 303,
+    "AST": 49,
+    "PTS": 490
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": 1,
+    "REB": 5,
+    "AST": -3
+   }
+  },
+  {
+   "player_id": 1630929,
+   "name": "Henri Drell",
+   "season": "2023-24",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 42,
+    "FGM": 227,
+    "FGA": 522,
+    "FG3M": 68,
+    "FG3A": 220,
+    "FTM": 53,
+    "FTA": 70,
+    "REB": 333,
+    "AST": 110,
+    "PTS": 610
+   },
+   "bbref_id": "drellhe01d",
+   "bbref": {
+    "GP": 42,
+    "FGM": 227,
+    "FGA": 518,
+    "FG3M": 68,
+    "FG3A": 220,
+    "FTM": 53,
+    "FTA": 70,
+    "REB": 331,
+    "AST": 112,
+    "PTS": 610
+   },
+   "diff": {
+    "FGA": -4,
+    "REB": -2,
+    "AST": 2
+   }
+  },
+  {
+   "player_id": 1631257,
+   "name": "Jermaine Samuels Jr.",
+   "season": "2024-25",
+   "stratum": "no_event_eligible",
+   "status": "not_found",
+   "v1": {
+    "GP": 50,
+    "FGM": 256,
+    "FGA": 515,
+    "FG3M": 68,
+    "FG3A": 219,
+    "FTM": 59,
+    "FTA": 89,
+    "REB": 314,
+    "AST": 112,
+    "PTS": 681
+   }
+  },
+  {
+   "player_id": 1642622,
+   "name": "Quinn Slazinski",
+   "season": "2024-25",
+   "stratum": "no_event_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 5,
+    "FGM": 2,
+    "FGA": 7,
+    "FG3M": 2,
+    "FG3A": 3,
+    "FTM": 1,
+    "FTA": 2,
+    "REB": 5,
+    "AST": 3,
+    "PTS": 8
+   },
+   "bbref_id": "slaziqu01d",
+   "bbref": {
+    "GP": 5,
+    "FGM": 2,
+    "FGA": 7,
+    "FG3M": 2,
+    "FG3A": 3,
+    "FTM": 1,
+    "FTA": 2,
+    "REB": 5,
+    "AST": 3,
+    "PTS": 8
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1629052,
+   "name": "Oshae Brissett",
+   "season": "2024-25",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 11,
+    "FGM": 40,
+    "FGA": 117,
+    "FG3M": 13,
+    "FG3A": 49,
+    "FTM": 21,
+    "FTA": 27,
+    "REB": 62,
+    "AST": 19,
+    "PTS": 133
+   },
+   "bbref_id": "brissos01d",
+   "bbref": {
+    "GP": 11,
+    "FGM": 40,
+    "FGA": 117,
+    "FG3M": 13,
+    "FG3A": 49,
+    "FTM": 21,
+    "FTA": 27,
+    "REB": 61,
+    "AST": 19,
+    "PTS": 133
+   },
+   "diff": {
+    "REB": -1
+   }
+  },
+  {
+   "player_id": 1629013,
+   "name": "Landry Shamet",
+   "season": "2024-25",
+   "stratum": "other_contract_event",
+   "status": "match",
+   "v1": {
+    "GP": 3,
+    "FGM": 11,
+    "FGA": 30,
+    "FG3M": 5,
+    "FG3A": 17,
+    "FTM": 4,
+    "FTA": 5,
+    "REB": 9,
+    "AST": 5,
+    "PTS": 32
+   },
+   "bbref_id": "shamela01d",
+   "bbref": {
+    "GP": 3,
+    "FGM": 11,
+    "FGA": 30,
+    "FG3M": 5,
+    "FG3A": 17,
+    "FTM": 4,
+    "FTA": 5,
+    "REB": 9,
+    "AST": 5,
+    "PTS": 32
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1630639,
+   "name": "A.J. Lawson",
+   "season": "2024-25",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 37,
+    "FGM": 260,
+    "FGA": 592,
+    "FG3M": 91,
+    "FG3A": 252,
+    "FTM": 90,
+    "FTA": 124,
+    "REB": 195,
+    "AST": 90,
+    "PTS": 773
+   },
+   "bbref_id": "lawsoaj01d",
+   "bbref": {
+    "GP": 38,
+    "FGM": 260,
+    "FGA": 585,
+    "FG3M": 91,
+    "FG3A": 251,
+    "FTM": 90,
+    "FTA": 124,
+    "REB": 195,
+    "AST": 91,
+    "PTS": 773
+   },
+   "diff": {
+    "GP": 1,
+    "FGA": -7,
+    "FG3A": -1,
+    "AST": 1
+   }
+  },
+  {
+   "player_id": 1630692,
+   "name": "Jordan Goodwin",
+   "season": "2024-25",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 17,
+    "FGM": 90,
+    "FGA": 213,
+    "FG3M": 27,
+    "FG3A": 86,
+    "FTM": 15,
+    "FTA": 21,
+    "REB": 96,
+    "AST": 52,
+    "PTS": 234
+   },
+   "bbref_id": "goodwjo01d",
+   "bbref": {
+    "GP": 17,
+    "FGM": 90,
+    "FGA": 215,
+    "FG3M": 27,
+    "FG3A": 87,
+    "FTM": 15,
+    "FTA": 21,
+    "REB": 94,
+    "AST": 52,
+    "PTS": 234
+   },
+   "diff": {
+    "FGA": 2,
+    "FG3A": 1,
+    "REB": -2
+   }
+  },
+  {
+   "player_id": 1642930,
+   "name": "R.J. Davis",
+   "season": "2025-26",
+   "stratum": "no_event_eligible",
+   "status": "not_found",
+   "v1": {
+    "GP": 49,
+    "FGM": 296,
+    "FGA": 632,
+    "FG3M": 129,
+    "FG3A": 304,
+    "FTM": 108,
+    "FTA": 125,
+    "REB": 185,
+    "AST": 240,
+    "PTS": 902
+   }
+  },
+  {
+   "player_id": 1643314,
+   "name": "Ray Harrison",
+   "season": "2025-26",
+   "stratum": "no_event_eligible",
+   "status": "match",
+   "v1": {
+    "GP": 10,
+    "FGM": 7,
+    "FGA": 26,
+    "FG3M": 4,
+    "FG3A": 16,
+    "FTM": 0,
+    "FTA": 0,
+    "REB": 11,
+    "AST": 4,
+    "PTS": 18
+   },
+   "bbref_id": "harrira02d",
+   "bbref": {
+    "GP": 10,
+    "FGM": 7,
+    "FGA": 26,
+    "FG3M": 4,
+    "FG3A": 16,
+    "FTM": 0,
+    "FTA": 0,
+    "REB": 11,
+    "AST": 4,
+    "PTS": 18
+   },
+   "diff": {}
+  },
+  {
+   "player_id": 1630531,
+   "name": "Jaden Springer",
+   "season": "2025-26",
+   "stratum": "no_event_not_eligible",
+   "status": "differs",
+   "v1": {
+    "GP": 31,
+    "FGM": 154,
+    "FGA": 351,
+    "FG3M": 40,
+    "FG3A": 131,
+    "FTM": 56,
+    "FTA": 73,
+    "REB": 115,
+    "AST": 120,
+    "PTS": 431
+   },
+   "bbref_id": "sprinja01d",
+   "bbref": {
+    "GP": 31,
+    "FGM": 154,
+    "FGA": 350,
+    "FG3M": 40,
+    "FG3A": 130,
+    "FTM": 56,
+    "FTA": 73,
+    "REB": 116,
+    "AST": 117,
+    "PTS": 431
+   },
+   "diff": {
+    "FGA": -1,
+    "FG3A": -1,
+    "REB": 1,
+    "AST": -3
+   }
+  },
+  {
+   "player_id": 1643016,
+   "name": "Bez Mbeng",
+   "season": "2025-26",
+   "stratum": "other_contract_event",
+   "status": "differs",
+   "v1": {
+    "GP": 41,
+    "FGM": 103,
+    "FGA": 210,
+    "FG3M": 20,
+    "FG3A": 75,
+    "FTM": 24,
+    "FTA": 42,
+    "REB": 197,
+    "AST": 158,
+    "PTS": 267
+   },
+   "bbref_id": "mbengbe01d",
+   "bbref": {
+    "GP": 41,
+    "FGM": 103,
+    "FGA": 208,
+    "FG3M": 20,
+    "FG3A": 74,
+    "FTM": 24,
+    "FTA": 42,
+    "REB": 203,
+    "AST": 157,
+    "PTS": 267
+   },
+   "diff": {
+    "FGA": -2,
+    "FG3A": -1,
+    "REB": 6,
+    "AST": -1
+   }
+  },
+  {
+   "player_id": 1641778,
+   "name": "Leaky Black",
+   "season": "2025-26",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 38,
+    "FGM": 150,
+    "FGA": 330,
+    "FG3M": 54,
+    "FG3A": 148,
+    "FTM": 22,
+    "FTA": 33,
+    "REB": 283,
+    "AST": 131,
+    "PTS": 390
+   },
+   "bbref_id": "blackle01d",
+   "bbref": {
+    "GP": 38,
+    "FGM": 151,
+    "FGA": 328,
+    "FG3M": 54,
+    "FG3A": 150,
+    "FTM": 21,
+    "FTA": 33,
+    "REB": 279,
+    "AST": 126,
+    "PTS": 390
+   },
+   "diff": {
+    "FGM": 1,
+    "FGA": -2,
+    "FG3A": 2,
+    "FTM": -1,
+    "REB": -4,
+    "AST": -5
+   }
+  },
+  {
+   "player_id": 1642490,
+   "name": "Josh Oduro",
+   "season": "2025-26",
+   "stratum": "two_way_event",
+   "status": "differs",
+   "v1": {
+    "GP": 43,
+    "FGM": 253,
+    "FGA": 452,
+    "FG3M": 12,
+    "FG3A": 48,
+    "FTM": 85,
+    "FTA": 127,
+    "REB": 330,
+    "AST": 71,
+    "PTS": 662
+   },
+   "bbref_id": "odurojo01d",
+   "bbref": {
+    "GP": 43,
+    "FGM": 253,
+    "FGA": 449,
+    "FG3M": 12,
+    "FG3A": 49,
+    "FTM": 84,
+    "FTA": 126,
+    "REB": 325,
+    "AST": 72,
+    "PTS": 661
+   },
+   "diff": {
+    "FGA": -3,
+    "FG3A": 1,
+    "FTM": -1,
+    "FTA": -1,
+    "REB": -5,
+    "AST": 1,
+    "PTS": -1
+   }
+  }
+ ]
+}

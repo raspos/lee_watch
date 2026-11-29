@@ -1,0 +1,97 @@
+{
+ "checked_on": "2026-11-29",
+ "player": "Lee Hyun-jung",
+ "gleague_id": 1631253,
+ "realgm_id": 108027,
+ "source": "https://basketball.realgm.com/player/Lee-Hyun-jung/GameLogs/108027",
+ "official_source": "https://stats.gleague.nba.com/player/1631253/boxscores",
+ "method": "read in the in-app browser (one page; the 2022-23 page then served a Cloudflare challenge, not bypassed)",
+ "identity_check": "RealGM page: born Oct 23, 2000, Yongin, Korea; Davidson; Rip City Remix — same person as G League ID 1631253",
+ "games": 6,
+ "fields_per_game": 15,
+ "fields_compared": 90,
+ "fields_differ": 4,
+ "minutes_rounding_consistent": true,
+ "differences": [
+  {
+   "date": "2026-11-10",
+   "game_id": "2052600025",
+   "field": "AST",
+   "official": 1,
+   "realgm": 2
+  },
+  {
+   "date": "2026-11-11",
+   "game_id": "2052600033",
+   "field": "AST",
+   "official": 2,
+   "realgm": 3
+  },
+  {
+   "date": "2026-11-13",
+   "game_id": "2052600047",
+   "field": "DREB",
+   "official": 4,
+   "realgm": 5
+  },
+  {
+   "date": "2026-11-13",
+   "game_id": "2052600047",
+   "field": "REB",
+   "official": 6,
+   "realgm": 7
+  }
+ ],
+ "rows": [
+  {
+   "date": "2026-11-10",
+   "game_id": "2052600025",
+   "matchup": "RCR @ SLC",
+   "official_min": 24,
+   "realgm_min": "24:09",
+   "min_rounding_ok": true
+  },
+  {
+   "date": "2026-11-11",
+   "game_id": "2052600033",
+   "matchup": "RCR @ SLC",
+   "official_min": 28,
+   "realgm_min": "27:37",
+   "min_rounding_ok": true
+  },
+  {
+   "date": "2026-11-13",
+   "game_id": "2052600047",
+   "matchup": "RCR @ STO",
+   "official_min": 31,
+   "realgm_min": "30:57",
+   "min_rounding_ok": true
+  },
+  {
+   "date": "2026-11-15",
+   "game_id": "2052600059",
+   "matchup": "RCR @ STO",
+   "official_min": 37,
+   "realgm_min": "36:50",
+   "min_rounding_ok": true
+  },
+  {
+   "date": "2026-11-20",
+   "game_id": "2052600084",
+   "matchup": "RCR vs. SCW",
+   "official_min": 38,
+   "realgm_min": "38:26",
+   "min_rounding_ok": true
+  },
+  {
+   "date": "2026-11-21",
+   "game_id": "2052600088",
+   "matchup": "RCR vs. SCW",
+   "official_min": 36,
+   "realgm_min": "35:44",
+   "min_rounding_ok": true
+  }
+ ],
+ "season_2022_23": "not checked: RealGM bot challenge",
+ "prior_claim": "audit-report.json: 39/42 (7 fields) with 3 differences (AST 11-10, AST 11-11, REB 11-13)"
+}

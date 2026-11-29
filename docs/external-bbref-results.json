@@ -1,0 +1,766 @@
+{
+ "generated_at": "2026-11-29T02:20:41.325118+00:00",
+ "source": "https://www.basketball-reference.com/leagues/NBA_YYYY_transactions.html",
+ "independence": "second publisher compiled from team/league releases; not an independent upstream",
+ "bbref_rows": 10603,
+ "bbref_by_kind": {
+  "standard": 4528,
+  "waive": 2997,
+  "exhibit10": 1148,
+  "two_way": 1061,
+  "ten_day": 645,
+  "convert": 165,
+  "claim": 59
+ },
+ "v1_events_vs_bbref": {
+  "any": {
+   "events": 536,
+   "found_within_3_days": 517,
+   "found_rate": 0.9645522388059702,
+   "same_day": 507,
+   "type_agrees": 513,
+   "type_agree_rate_among_found": 0.9922630560928434,
+   "name_not_in_bbref": 6
+  },
+  "two_way": {
+   "events": 258,
+   "found_within_3_days": 251,
+   "found_rate": 0.9728682170542635,
+   "same_day": 245,
+   "type_agrees": 251,
+   "type_agree_rate_among_found": 1.0,
+   "name_not_in_bbref": 1
+  }
+ },
+ "v1_events_not_found": [
+  {
+   "target": "two_way",
+   "player_id": 1627820,
+   "name": "Tyrone Wallace",
+   "season": "2017-18",
+   "date": "2018-01-05",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1641877,
+   "name": "Nathan Mensah",
+   "season": "2023-24",
+   "date": "2023-12-14",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1631254,
+   "name": "Kenneth Lofton Jr.",
+   "season": "2023-24",
+   "date": "2023-12-23",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1641989,
+   "name": "Elijah Harkless",
+   "season": "2024-25",
+   "date": "2025-01-01",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1642357,
+   "name": "David Jones Garcia",
+   "season": "2024-25",
+   "date": "2024-11-22",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1631262,
+   "name": "Jules Bernard",
+   "season": "2025-26",
+   "date": "2026-02-25",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "two_way",
+   "player_id": 1631466,
+   "name": "Nate Williams",
+   "season": "2025-26",
+   "date": "2026-02-17",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1627820,
+   "name": "Tyrone Wallace",
+   "season": "2017-18",
+   "date": "2018-01-05",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1628502,
+   "name": "Nigel Hayes-Davis",
+   "season": "2017-18",
+   "date": "2018-01-19",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1628249,
+   "name": "Mitchell Creek",
+   "season": "2018-19",
+   "date": "2019-01-25",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1629244,
+   "name": "Cam Reynolds",
+   "season": "2018-19",
+   "date": "2019-02-27",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1629052,
+   "name": "Oshae Brissett",
+   "season": "2020-21",
+   "date": "2021-04-01",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1630286,
+   "name": "Trevon Scott",
+   "season": "2021-22",
+   "date": "2021-12-22",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631466,
+   "name": "Nate Williams",
+   "season": "2022-23",
+   "date": "2023-04-01",
+   "v1_kind": "sign_rest_of_season",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1630562,
+   "name": "Matt Hurt",
+   "season": "2023-24",
+   "date": "2024-01-29",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631250,
+   "name": "Pete Nance",
+   "season": "2023-24",
+   "date": "2024-01-18",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1641877,
+   "name": "Nathan Mensah",
+   "season": "2023-24",
+   "date": "2023-12-14",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631254,
+   "name": "Kenneth Lofton Jr.",
+   "season": "2023-24",
+   "date": "2023-12-23",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631254,
+   "name": "Kenneth Lofton Jr.",
+   "season": "2023-24",
+   "date": "2024-03-11",
+   "v1_kind": "sign_rest_of_season",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1641989,
+   "name": "Elijah Harkless",
+   "season": "2024-25",
+   "date": "2025-01-01",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1642357,
+   "name": "David Jones Garcia",
+   "season": "2024-25",
+   "date": "2024-11-22",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1628964,
+   "name": "Mo Bamba",
+   "season": "2024-25",
+   "date": "2025-03-10",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1630286,
+   "name": "Trevon Scott",
+   "season": "2025-26",
+   "date": "2026-04-02",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631262,
+   "name": "Jules Bernard",
+   "season": "2025-26",
+   "date": "2026-02-25",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1631466,
+   "name": "Nate Williams",
+   "season": "2025-26",
+   "date": "2026-02-17",
+   "v1_kind": "sign_two_way",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1642380,
+   "name": "Adama Bal",
+   "season": "2025-26",
+   "date": "2026-03-28",
+   "v1_kind": "sign_ten_day",
+   "found": false,
+   "bbref_kind": null,
+   "bbref_date": null,
+   "day_diff": NaN,
+   "name_in_bbref": false,
+   "type_agrees": false
+  }
+ ],
+ "v1_events_type_disagree": [
+  {
+   "target": "any",
+   "player_id": 1626259,
+   "name": "Malcolm Miller",
+   "season": "2018-19",
+   "date": "2019-02-09",
+   "v1_kind": "sign_ten_day",
+   "found": true,
+   "bbref_kind": "standard",
+   "bbref_date": "2019-02-09",
+   "day_diff": 0.0,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1628435,
+   "name": "Chance Comanche",
+   "season": "2022-23",
+   "date": "2023-04-09",
+   "v1_kind": "sign_ten_day",
+   "found": true,
+   "bbref_kind": "standard",
+   "bbref_date": "2023-04-09",
+   "day_diff": 0.0,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1630600,
+   "name": "Isaiah Mobley",
+   "season": "2024-25",
+   "date": "2025-04-13",
+   "v1_kind": "sign_ten_day",
+   "found": true,
+   "bbref_kind": "standard",
+   "bbref_date": "2025-04-13",
+   "day_diff": 0.0,
+   "name_in_bbref": true,
+   "type_agrees": false
+  },
+  {
+   "target": "any",
+   "player_id": 1642615,
+   "name": "Tyreke Key",
+   "season": "2025-26",
+   "date": "2026-04-06",
+   "v1_kind": "sign_rest_of_season",
+   "found": true,
+   "bbref_kind": "ten_day",
+   "bbref_date": "2026-04-06",
+   "day_diff": 0.0,
+   "name_in_bbref": true,
+   "type_agrees": false
+  }
+ ],
+ "bbref_twoway_signings_of_at_risk_players": {
+  "checked": 162,
+  "recorded_by_v1": 159,
+  "recall": 0.9814814814814815,
+  "missed": [
+   {
+    "player_id": 1628987,
+    "name": "Kevin Hervey",
+    "bbref_date": "2019-12-12",
+    "season": "2019-20",
+    "v1_tw_date": null,
+    "text": "The Oklahoma City Thunder signed Kevin Hervey to a two-way contract."
+   },
+   {
+    "player_id": 1631262,
+    "name": "Jules Bernard",
+    "bbref_date": "2025-02-25",
+    "season": "2024-25",
+    "v1_tw_date": null,
+    "text": "The Minnesota Timberwolves signed Jules Bernard to a two-way contract."
+   },
+   {
+    "player_id": 1642942,
+    "name": "Jahmai Mashack",
+    "bbref_date": "2025-11-16",
+    "season": "2025-26",
+    "v1_tw_date": null,
+    "text": "The Memphis Grizzlies signed Jahmai Mashack to a two-way contract."
+   }
+  ]
+ },
+ "no_event_sample": {
+  "n": 27,
+  "with_bbref_signing": 0,
+  "rows": [
+   {
+    "player_id": 1626242,
+    "season": "2017-18",
+    "name": "Luis Montero",
+    "window": [
+     "2018-01-19",
+     "2018-03-30"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1628778,
+    "season": "2017-18",
+    "name": "Paul Watson",
+    "window": [
+     "2017-11-10",
+     "2018-03-30"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 200761,
+    "season": "2017-18",
+    "name": "Shawne Williams",
+    "window": [
+     "2017-11-10",
+     "2018-03-30"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1628023,
+    "season": "2018-19",
+    "name": "Julien Lewis",
+    "window": [
+     "2019-02-22",
+     "2019-03-29"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629193,
+    "season": "2018-19",
+    "name": "Phillip Carr",
+    "window": [
+     "2018-11-09",
+     "2019-03-29"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 202732,
+    "season": "2018-19",
+    "name": "DeAndre Liggins",
+    "window": [
+     "2018-11-09",
+     "2019-03-29"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629794,
+    "season": "2019-20",
+    "name": "Jahmal McMurray",
+    "window": [
+     "2019-11-15",
+     "2020-03-13"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629911,
+    "season": "2019-20",
+    "name": "D.J. Johnson",
+    "window": [
+     "2019-11-15",
+     "2020-03-13"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 101127,
+    "season": "2019-20",
+    "name": "Jarrett Jack",
+    "window": [
+     "2019-11-29",
+     "2020-03-13"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1627395,
+    "season": "2020-21",
+    "name": "Julian Washburn",
+    "window": [
+     "2021-02-17",
+     "2021-03-10"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1628397,
+    "season": "2020-21",
+    "name": "Ivan Rabb",
+    "window": [
+     "2021-02-17",
+     "2021-03-10"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1627746,
+    "season": "2020-21",
+    "name": "Skal Labissiere",
+    "window": [
+     "2021-02-17",
+     "2021-03-10"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1627215,
+    "season": "2021-22",
+    "name": "Walt Lemon Jr.",
+    "window": [
+     "2022-01-07",
+     "2022-04-08"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629872,
+    "season": "2021-22",
+    "name": "Wayne Blackshear",
+    "window": [
+     "2022-01-14",
+     "2022-04-08"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 201975,
+    "season": "2021-22",
+    "name": "Jodie Meeks",
+    "window": [
+     "2022-01-14",
+     "2022-04-08"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1630607,
+    "season": "2022-23",
+    "name": "Chris Smith",
+    "window": [
+     "2023-03-24",
+     "2023-03-31"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1631242,
+    "season": "2022-23",
+    "name": "Kellan Grady",
+    "window": [
+     "2022-11-11",
+     "2023-03-31"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 203460,
+    "season": "2022-23",
+    "name": "Andre Roberson",
+    "window": [
+     "2023-02-03",
+     "2023-03-31"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629873,
+    "season": "2023-24",
+    "name": "Jaysean Paige",
+    "window": [
+     "2023-11-17",
+     "2024-04-05"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1630575,
+    "season": "2023-24",
+    "name": "Scottie Lewis",
+    "window": [
+     "2024-01-26",
+     "2024-04-05"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629308,
+    "season": "2023-24",
+    "name": "Juan Toscano-Anderson",
+    "window": [
+     "2024-01-26",
+     "2024-04-05"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1631257,
+    "season": "2024-25",
+    "name": "Jermaine Samuels Jr.",
+    "window": [
+     "2024-11-15",
+     "2025-04-04"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1642622,
+    "season": "2024-25",
+    "name": "Quinn Slazinski",
+    "window": [
+     "2025-02-21",
+     "2025-04-04"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1629052,
+    "season": "2024-25",
+    "name": "Oshae Brissett",
+    "window": [
+     "2025-03-28",
+     "2025-04-04"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1642930,
+    "season": "2025-26",
+    "name": "R.J. Davis",
+    "window": [
+     "2025-11-14",
+     "2026-04-03"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1643314,
+    "season": "2025-26",
+    "name": "Ray Harrison",
+    "window": [
+     "2026-02-27",
+     "2026-04-03"
+    ],
+    "bbref_signings_in_window": []
+   },
+   {
+    "player_id": 1630531,
+    "season": "2025-26",
+    "name": "Jaden Springer",
+    "window": [
+     "2025-11-14",
+     "2026-04-03"
+    ],
+    "bbref_signings_in_window": []
+   }
+  ]
+ }
+}

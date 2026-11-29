@@ -1,0 +1,4494 @@
+{
+ "generated_at": "2026-11-29T02:13:16.215783+00:00",
+ "independence": "internal: same upstream (NBA G League stats); code independent of pipeline.*",
+ "season_totals_census": [
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "players_log": 483,
+   "players_official": 483,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 483,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.5797101449275363,
+    "PTS": 0.9958592132505176,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 0.9958592132505176,
+    "FGM": 1.0,
+    "FGA": 0.9979296066252588,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 0.9958592132505176,
+    "FTA": 0.9958592132505176
+   },
+   "players_all_fields_match": 277,
+   "players_all_fields_match_rate": 0.5734989648033126
+  },
+  {
+   "season": "2017-18",
+   "type": "Playoffs",
+   "players_log": 130,
+   "players_official": 130,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 130,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.9769230769230769,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 127,
+   "players_all_fields_match_rate": 0.9769230769230769
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "players_log": 484,
+   "players_official": 484,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 484,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.5351239669421488,
+    "PTS": 0.9958677685950413,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 0.9958677685950413,
+    "PF": 0.9979338842975206,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 0.9958677685950413,
+    "FTA": 0.9958677685950413
+   },
+   "players_all_fields_match": 257,
+   "players_all_fields_match_rate": 0.53099173553719
+  },
+  {
+   "season": "2018-19",
+   "type": "Playoffs",
+   "players_log": 134,
+   "players_official": 134,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 134,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.9776119402985075,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 131,
+   "players_all_fields_match_rate": 0.9776119402985075
+  },
+  {
+   "season": "2019-20",
+   "type": "Regular Season",
+   "players_log": 484,
+   "players_official": 484,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 484,
+   "field_match_rate": {
+    "GP": 0.9566115702479339,
+    "MIN": 0.5599173553719008,
+    "PTS": 0.9586776859504132,
+    "REB": 0.9669421487603306,
+    "OREB": 0.9917355371900827,
+    "DREB": 0.96900826446281,
+    "AST": 0.9710743801652892,
+    "STL": 0.9896694214876033,
+    "BLK": 0.987603305785124,
+    "TOV": 0.9752066115702479,
+    "PF": 0.9772727272727273,
+    "FGM": 0.9669421487603306,
+    "FGA": 0.9566115702479339,
+    "FG3M": 0.981404958677686,
+    "FG3A": 0.96900826446281,
+    "FTM": 0.9793388429752066,
+    "FTA": 0.9772727272727273
+   },
+   "players_all_fields_match": 266,
+   "players_all_fields_match_rate": 0.5495867768595041
+  },
+  {
+   "season": "2020-21",
+   "type": "Regular Season",
+   "players_log": 246,
+   "players_official": 246,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 246,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.7073170731707317,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 174,
+   "players_all_fields_match_rate": 0.7073170731707317
+  },
+  {
+   "season": "2020-21",
+   "type": "Playoffs",
+   "players_log": 83,
+   "players_official": 83,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 83,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 1.0,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 83,
+   "players_all_fields_match_rate": 1.0
+  },
+  {
+   "season": "2021-22",
+   "type": "Regular Season",
+   "players_log": 493,
+   "players_official": 493,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 493,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.5882352941176471,
+    "PTS": 0.8924949290060852,
+    "REB": 0.9006085192697769,
+    "OREB": 0.9878296146044625,
+    "DREB": 0.9066937119675457,
+    "AST": 0.9290060851926978,
+    "STL": 0.9513184584178499,
+    "BLK": 0.9655172413793104,
+    "TOV": 0.9310344827586207,
+    "PF": 0.9350912778904665,
+    "FGM": 0.8985801217038539,
+    "FGA": 0.8559837728194726,
+    "FG3M": 0.9594320486815415,
+    "FG3A": 0.920892494929006,
+    "FTM": 0.9594320486815415,
+    "FTA": 0.9574036511156186
+   },
+   "players_all_fields_match": 251,
+   "players_all_fields_match_rate": 0.5091277890466531
+  },
+  {
+   "season": "2021-22",
+   "type": "Showcase",
+   "players_log": 446,
+   "players_official": 446,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 446,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.7219730941704036,
+    "PTS": 0.9708520179372198,
+    "REB": 0.9641255605381166,
+    "OREB": 0.9910313901345291,
+    "DREB": 0.968609865470852,
+    "AST": 0.9820627802690582,
+    "STL": 0.9865470852017937,
+    "BLK": 0.9955156950672646,
+    "TOV": 0.9910313901345291,
+    "PF": 0.9775784753363229,
+    "FGM": 0.9753363228699552,
+    "FGA": 0.9618834080717489,
+    "FG3M": 0.9910313901345291,
+    "FG3A": 0.9730941704035875,
+    "FTM": 0.9932735426008968,
+    "FTA": 0.9910313901345291
+   },
+   "players_all_fields_match": 317,
+   "players_all_fields_match_rate": 0.7107623318385651
+  },
+  {
+   "season": "2021-22",
+   "type": "Playoffs",
+   "players_log": 124,
+   "players_official": 124,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 124,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 1.0,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 124,
+   "players_all_fields_match_rate": 1.0
+  },
+  {
+   "season": "2022-23",
+   "type": "Regular Season",
+   "players_log": 471,
+   "players_official": 471,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 471,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.5944798301486199,
+    "PTS": 0.9617834394904459,
+    "REB": 0.9532908704883227,
+    "OREB": 0.970276008492569,
+    "DREB": 0.9660297239915074,
+    "AST": 0.9575371549893843,
+    "STL": 0.9787685774946921,
+    "BLK": 0.9893842887473461,
+    "TOV": 0.9766454352441614,
+    "PF": 0.9660297239915074,
+    "FGM": 0.970276008492569,
+    "FGA": 0.940552016985138,
+    "FG3M": 0.9830148619957537,
+    "FG3A": 0.9532908704883227,
+    "FTM": 0.9787685774946921,
+    "FTA": 0.9787685774946921
+   },
+   "players_all_fields_match": 264,
+   "players_all_fields_match_rate": 0.5605095541401274
+  },
+  {
+   "season": "2022-23",
+   "type": "Showcase",
+   "players_log": 435,
+   "players_official": 435,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 435,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.6827586206896552,
+    "PTS": 0.967816091954023,
+    "REB": 0.9586206896551724,
+    "OREB": 0.9839080459770115,
+    "DREB": 0.9724137931034482,
+    "AST": 0.9655172413793104,
+    "STL": 0.9839080459770115,
+    "BLK": 0.9885057471264368,
+    "TOV": 0.9655172413793104,
+    "PF": 0.9793103448275862,
+    "FGM": 0.9747126436781609,
+    "FGA": 0.9448275862068966,
+    "FG3M": 0.9862068965517241,
+    "FG3A": 0.967816091954023,
+    "FTM": 0.9908045977011494,
+    "FTA": 0.9816091954022989
+   },
+   "players_all_fields_match": 275,
+   "players_all_fields_match_rate": 0.632183908045977
+  },
+  {
+   "season": "2022-23",
+   "type": "Playoffs",
+   "players_log": 123,
+   "players_official": 123,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 123,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.983739837398374,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 121,
+   "players_all_fields_match_rate": 0.983739837398374
+  },
+  {
+   "season": "2023-24",
+   "type": "Regular Season",
+   "players_log": 512,
+   "players_official": 512,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 512,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.595703125,
+    "PTS": 0.98046875,
+    "REB": 0.978515625,
+    "OREB": 0.994140625,
+    "DREB": 0.982421875,
+    "AST": 0.990234375,
+    "STL": 0.998046875,
+    "BLK": 0.9921875,
+    "TOV": 0.990234375,
+    "PF": 0.990234375,
+    "FGM": 0.984375,
+    "FGA": 0.978515625,
+    "FG3M": 0.9921875,
+    "FG3A": 0.984375,
+    "FTM": 0.9921875,
+    "FTA": 0.98828125
+   },
+   "players_all_fields_match": 302,
+   "players_all_fields_match_rate": 0.58984375
+  },
+  {
+   "season": "2023-24",
+   "type": "Showcase",
+   "players_log": 477,
+   "players_official": 477,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 477,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.7295597484276729,
+    "PTS": 1.0,
+    "REB": 0.9958071278825996,
+    "OREB": 0.9958071278825996,
+    "DREB": 1.0,
+    "AST": 0.989517819706499,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 0.9958071278825996,
+    "FG3M": 1.0,
+    "FG3A": 0.9979035639412998,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 344,
+   "players_all_fields_match_rate": 0.7211740041928721
+  },
+  {
+   "season": "2023-24",
+   "type": "Playoffs",
+   "players_log": 120,
+   "players_official": 120,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 120,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.95,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 114,
+   "players_all_fields_match_rate": 0.95
+  },
+  {
+   "season": "2024-25",
+   "type": "Regular Season",
+   "players_log": 507,
+   "players_official": 510,
+   "only_in_logs": 0,
+   "only_in_official": 3,
+   "matched_players": 507,
+   "field_match_rate": {
+    "GP": 0.9940828402366864,
+    "MIN": 0.6035502958579881,
+    "PTS": 0.9428007889546351,
+    "REB": 0.5562130177514792,
+    "OREB": 0.7633136094674556,
+    "DREB": 0.6568047337278107,
+    "AST": 0.5167652859960552,
+    "STL": 0.611439842209073,
+    "BLK": 0.7672583826429981,
+    "TOV": 0.6962524654832347,
+    "PF": 0.9763313609467456,
+    "FGM": 0.9526627218934911,
+    "FGA": 0.7218934911242604,
+    "FG3M": 0.9861932938856016,
+    "FG3A": 0.8461538461538461,
+    "FTM": 0.9842209072978304,
+    "FTA": 0.9763313609467456
+   },
+   "players_all_fields_match": 107,
+   "players_all_fields_match_rate": 0.21104536489151873
+  },
+  {
+   "season": "2024-25",
+   "type": "Showcase",
+   "players_log": 468,
+   "players_official": 468,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 468,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.7478632478632479,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 0.9978632478632479,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 0.9978632478632479
+   },
+   "players_all_fields_match": 349,
+   "players_all_fields_match_rate": 0.7457264957264957
+  },
+  {
+   "season": "2024-25",
+   "type": "Playoffs",
+   "players_log": 121,
+   "players_official": 121,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 121,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.9834710743801653,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 119,
+   "players_all_fields_match_rate": 0.9834710743801653
+  },
+  {
+   "season": "2025-26",
+   "type": "Regular Season",
+   "players_log": 526,
+   "players_official": 526,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 526,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.6045627376425855,
+    "PTS": 0.967680608365019,
+    "REB": 0.9619771863117871,
+    "OREB": 0.9904942965779467,
+    "DREB": 0.9695817490494296,
+    "AST": 0.9771863117870723,
+    "STL": 0.9866920152091255,
+    "BLK": 0.9961977186311787,
+    "TOV": 0.9847908745247148,
+    "PF": 0.9809885931558935,
+    "FGM": 0.973384030418251,
+    "FGA": 0.9467680608365019,
+    "FG3M": 0.9866920152091255,
+    "FG3A": 0.9638783269961977,
+    "FTM": 0.9923954372623575,
+    "FTA": 0.9866920152091255
+   },
+   "players_all_fields_match": 307,
+   "players_all_fields_match_rate": 0.5836501901140685
+  },
+  {
+   "season": "2025-26",
+   "type": "Showcase",
+   "players_log": 464,
+   "players_official": 464,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 464,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.7780172413793104,
+    "PTS": 0.9978448275862069,
+    "REB": 0.9978448275862069,
+    "OREB": 0.9978448275862069,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 0.9956896551724138,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 0.9978448275862069,
+    "FTA": 0.9935344827586207
+   },
+   "players_all_fields_match": 358,
+   "players_all_fields_match_rate": 0.771551724137931
+  },
+  {
+   "season": "2025-26",
+   "type": "Playoffs",
+   "players_log": 160,
+   "players_official": 160,
+   "only_in_logs": 0,
+   "only_in_official": 0,
+   "matched_players": 160,
+   "field_match_rate": {
+    "GP": 1.0,
+    "MIN": 0.96875,
+    "PTS": 1.0,
+    "REB": 1.0,
+    "OREB": 1.0,
+    "DREB": 1.0,
+    "AST": 1.0,
+    "STL": 1.0,
+    "BLK": 1.0,
+    "TOV": 1.0,
+    "PF": 1.0,
+    "FGM": 1.0,
+    "FGA": 1.0,
+    "FG3M": 1.0,
+    "FG3A": 1.0,
+    "FTM": 1.0,
+    "FTA": 1.0
+   },
+   "players_all_fields_match": 155,
+   "players_all_fields_match_rate": 0.96875
+  },
+  {
+   "season": "2026-27",
+   "type": "Showcase",
+   "players_log": 418,
+   "players_official": 414,
+   "only_in_logs": 4,
+   "only_in_official": 0,
+   "matched_players": 414,
+   "field_match_rate": {
+    "GP": 0.927536231884058,
+    "MIN": 0.7270531400966184,
+    "PTS": 0.8840579710144928,
+    "REB": 0.8768115942028986,
+    "OREB": 0.9227053140096618,
+    "DREB": 0.893719806763285,
+    "AST": 0.9106280193236715,
+    "STL": 0.9516908212560387,
+    "BLK": 0.9758454106280193,
+    "TOV": 0.9130434782608695,
+    "PF": 0.9033816425120773,
+    "FGM": 0.8888888888888888,
+    "FGA": 0.8671497584541062,
+    "FG3M": 0.9396135265700483,
+    "FG3A": 0.9009661835748792,
+    "FTM": 0.9420289855072463,
+    "FTA": 0.9323671497584541
+   },
+   "players_all_fields_match": 296,
+   "players_all_fields_match_rate": 0.714975845410628
+  }
+ ],
+ "season_totals_summary": {
+  "player_seasons_compared": 7491,
+  "player_seasons_all_fields_match": 4822,
+  "all_fields_match_rate": 0.643705780269657,
+  "players_only_in_logs": 0,
+  "players_only_in_official": 3
+ },
+ "season_totals_mismatches_sample": [
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 2731,
+   "field": "MIN",
+   "log_sum": 519.0,
+   "official": 517.8283333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 201203,
+   "field": "MIN",
+   "log_sum": 188.0,
+   "official": 189.30666666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 201872,
+   "field": "MIN",
+   "log_sum": 163.0,
+   "official": 164.34833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 201966,
+   "field": "MIN",
+   "log_sum": 484.0,
+   "official": 482.455
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 201977,
+   "field": "MIN",
+   "log_sum": 368.0,
+   "official": 369.29833333333335
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202080,
+   "field": "MIN",
+   "log_sum": 107.0,
+   "official": 108.33333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202197,
+   "field": "MIN",
+   "log_sum": 181.0,
+   "official": 179.81166666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202379,
+   "field": "MIN",
+   "log_sum": 1191.0,
+   "official": 1195.4333333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202407,
+   "field": "MIN",
+   "log_sum": 1340.0,
+   "official": 1338.455
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202458,
+   "field": "MIN",
+   "log_sum": 891.0,
+   "official": 892.7383333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202513,
+   "field": "MIN",
+   "log_sum": 140.0,
+   "official": 141.69333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 202951,
+   "field": "MIN",
+   "log_sum": 418.0,
+   "official": 416.31
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203093,
+   "field": "MIN",
+   "log_sum": 476.0,
+   "official": 477.31
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203100,
+   "field": "MIN",
+   "log_sum": 746.0,
+   "official": 744.735
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203104,
+   "field": "MIN",
+   "log_sum": 1523.0,
+   "official": 1525.49
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203159,
+   "field": "MIN",
+   "log_sum": 1443.0,
+   "official": 1444.37
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203480,
+   "field": "MIN",
+   "log_sum": 1344.0,
+   "official": 1346.5133333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203485,
+   "field": "MIN",
+   "log_sum": 1068.0,
+   "official": 1063.98
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203495,
+   "field": "MIN",
+   "log_sum": 577.0,
+   "official": 575.4433333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203511,
+   "field": "MIN",
+   "log_sum": 532.0,
+   "official": 530.2966666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203542,
+   "field": "MIN",
+   "log_sum": 381.0,
+   "official": 378.99833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203684,
+   "field": "MIN",
+   "log_sum": 493.0,
+   "official": 494.1716666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203687,
+   "field": "MIN",
+   "log_sum": 849.0,
+   "official": 846.495
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203705,
+   "field": "MIN",
+   "log_sum": 1251.0,
+   "official": 1252.315
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203710,
+   "field": "MIN",
+   "log_sum": 470.0,
+   "official": 471.42833333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203788,
+   "field": "MIN",
+   "log_sum": 154.0,
+   "official": 152.71833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203909,
+   "field": "MIN",
+   "log_sum": 848.0,
+   "official": 850.1866666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203921,
+   "field": "MIN",
+   "log_sum": 952.0,
+   "official": 955.34
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203923,
+   "field": "MIN",
+   "log_sum": 1293.0,
+   "official": 1291.2533333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203949,
+   "field": "MIN",
+   "log_sum": 509.0,
+   "official": 507.9433333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203958,
+   "field": "MIN",
+   "log_sum": 569.0,
+   "official": 570.5566666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203960,
+   "field": "MIN",
+   "log_sum": 1002.0,
+   "official": 1003.18
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203964,
+   "field": "MIN",
+   "log_sum": 696.0,
+   "official": 694.52
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203998,
+   "field": "MIN",
+   "log_sum": 1091.0,
+   "official": 1087.9566666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204037,
+   "field": "MIN",
+   "log_sum": 1012.0,
+   "official": 1010.24
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204064,
+   "field": "MIN",
+   "log_sum": 784.0,
+   "official": 787.55
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204065,
+   "field": "MIN",
+   "log_sum": 1102.0,
+   "official": 1100.0416666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204066,
+   "field": "MIN",
+   "log_sum": 786.0,
+   "official": 787.0366666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204103,
+   "field": "MIN",
+   "log_sum": 927.0,
+   "official": 925.855
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204112,
+   "field": "MIN",
+   "log_sum": 1212.0,
+   "official": 1209.62
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204136,
+   "field": "MIN",
+   "log_sum": 480.0,
+   "official": 477.87333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204155,
+   "field": "MIN",
+   "log_sum": 261.0,
+   "official": 263.34
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204179,
+   "field": "MIN",
+   "log_sum": 1225.0,
+   "official": 1226.48
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204181,
+   "field": "MIN",
+   "log_sum": 899.0,
+   "official": 900.1
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204192,
+   "field": "MIN",
+   "log_sum": 1329.0,
+   "official": 1326.7216666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626146,
+   "field": "MIN",
+   "log_sum": 651.0,
+   "official": 648.2116666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626148,
+   "field": "MIN",
+   "log_sum": 1697.0,
+   "official": 1695.1016666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626180,
+   "field": "MIN",
+   "log_sum": 442.0,
+   "official": 440.535
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626188,
+   "field": "MIN",
+   "log_sum": 1044.0,
+   "official": 1041.9816666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626194,
+   "field": "MIN",
+   "log_sum": 1761.0,
+   "official": 1764.5483333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626205,
+   "field": "MIN",
+   "log_sum": 365.0,
+   "official": 366.37833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626242,
+   "field": "MIN",
+   "log_sum": 950.0,
+   "official": 948.57
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626259,
+   "field": "MIN",
+   "log_sum": 949.0,
+   "official": 947.4016666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626261,
+   "field": "MIN",
+   "log_sum": 318.0,
+   "official": 319.31333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626266,
+   "field": "MIN",
+   "log_sum": 1372.0,
+   "official": 1370.3516666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626271,
+   "field": "MIN",
+   "log_sum": 1135.0,
+   "official": 1132.9466666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626281,
+   "field": "MIN",
+   "log_sum": 609.0,
+   "official": 611.0983333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626536,
+   "field": "MIN",
+   "log_sum": 370.0,
+   "official": 368.89666666666665
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626580,
+   "field": "MIN",
+   "log_sum": 816.0,
+   "official": 812.2866666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626586,
+   "field": "MIN",
+   "log_sum": 1064.0,
+   "official": 1061.8466666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626643,
+   "field": "MIN",
+   "log_sum": 397.0,
+   "official": 398.12833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626722,
+   "field": "MIN",
+   "log_sum": 968.0,
+   "official": 969.1416666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1626999,
+   "field": "MIN",
+   "log_sum": 490.0,
+   "official": 488.84833333333336
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627000,
+   "field": "MIN",
+   "log_sum": 226.0,
+   "official": 227.10333333333332
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627215,
+   "field": "MIN",
+   "log_sum": 1466.0,
+   "official": 1463.2016666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627306,
+   "field": "MIN",
+   "log_sum": 351.0,
+   "official": 349.84166666666664
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627316,
+   "field": "MIN",
+   "log_sum": 748.0,
+   "official": 745.72
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627362,
+   "field": "MIN",
+   "log_sum": 962.0,
+   "official": 959.7566666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627372,
+   "field": "MIN",
+   "log_sum": 227.0,
+   "official": 224.745
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627389,
+   "field": "MIN",
+   "log_sum": 1146.0,
+   "official": 1143.6683333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627395,
+   "field": "MIN",
+   "log_sum": 1210.0,
+   "official": 1211.505
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627396,
+   "field": "MIN",
+   "log_sum": 1170.0,
+   "official": 1171.1733333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627430,
+   "field": "MIN",
+   "log_sum": 128.0,
+   "official": 126.72166666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627589,
+   "field": "MIN",
+   "log_sum": 1393.0,
+   "official": 1391.1516666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627660,
+   "field": "MIN",
+   "log_sum": 591.0,
+   "official": 588.1533333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627735,
+   "field": "MIN",
+   "log_sum": 572.0,
+   "official": 573.1116666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627744,
+   "field": "MIN",
+   "log_sum": 716.0,
+   "official": 714.2466666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627753,
+   "field": "MIN",
+   "log_sum": 619.0,
+   "official": 620.62
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627762,
+   "field": "MIN",
+   "log_sum": 995.0,
+   "official": 996.57
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627766,
+   "field": "MIN",
+   "log_sum": 957.0,
+   "official": 953.9116666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627770,
+   "field": "MIN",
+   "log_sum": 603.0,
+   "official": 600.3833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627771,
+   "field": "MIN",
+   "log_sum": 769.0,
+   "official": 767.4183333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627772,
+   "field": "MIN",
+   "log_sum": 1481.0,
+   "official": 1476.8466666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627778,
+   "field": "MIN",
+   "log_sum": 1026.0,
+   "official": 1023.8816666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627779,
+   "field": "MIN",
+   "log_sum": 1500.0,
+   "official": 1498.865
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627780,
+   "field": "MIN",
+   "log_sum": 583.0,
+   "official": 580.5783333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627786,
+   "field": "MIN",
+   "log_sum": 552.0,
+   "official": 550.3016666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627814,
+   "field": "MIN",
+   "log_sum": 1127.0,
+   "official": 1129.3566666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627816,
+   "field": "MIN",
+   "log_sum": 239.0,
+   "official": 237.945
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627817,
+   "field": "MIN",
+   "log_sum": 281.0,
+   "official": 282.03333333333336
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627820,
+   "field": "MIN",
+   "log_sum": 861.0,
+   "official": 862.5433333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627821,
+   "field": "MIN",
+   "log_sum": 1145.0,
+   "official": 1147.3433333333332
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627829,
+   "field": "MIN",
+   "log_sum": 325.0,
+   "official": 323.55
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627848,
+   "field": "MIN",
+   "log_sum": 742.0,
+   "official": 743.7166666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627850,
+   "field": "MIN",
+   "log_sum": 1077.0,
+   "official": 1075.8016666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627856,
+   "field": "MIN",
+   "log_sum": 661.0,
+   "official": 659.6733333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627884,
+   "field": "MIN",
+   "log_sum": 844.0,
+   "official": 840.5283333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627885,
+   "field": "MIN",
+   "log_sum": 1077.0,
+   "official": 1075.555
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627896,
+   "field": "MIN",
+   "log_sum": 698.0,
+   "official": 691.4316666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627897,
+   "field": "MIN",
+   "log_sum": 1061.0,
+   "official": 1057.955
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627900,
+   "field": "MIN",
+   "log_sum": 738.0,
+   "official": 734.115
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627904,
+   "field": "MIN",
+   "log_sum": 451.0,
+   "official": 448.42333333333335
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627932,
+   "field": "MIN",
+   "log_sum": 466.0,
+   "official": 463.27166666666665
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627938,
+   "field": "MIN",
+   "log_sum": 920.0,
+   "official": 924.1116666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627967,
+   "field": "MIN",
+   "log_sum": 727.0,
+   "official": 728.235
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627981,
+   "field": "MIN",
+   "log_sum": 616.0,
+   "official": 614.6933333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627982,
+   "field": "MIN",
+   "log_sum": 1534.0,
+   "official": 1529.555
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628023,
+   "field": "MIN",
+   "log_sum": 863.0,
+   "official": 860.4633333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628035,
+   "field": "MIN",
+   "log_sum": 1049.0,
+   "official": 1047.395
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628052,
+   "field": "MIN",
+   "log_sum": 741.0,
+   "official": 739.0333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628069,
+   "field": "MIN",
+   "log_sum": 1162.0,
+   "official": 1164.4683333333332
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628095,
+   "field": "MIN",
+   "log_sum": 1396.0,
+   "official": 1397.695
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628113,
+   "field": "MIN",
+   "log_sum": 1270.0,
+   "official": 1272.4483333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628120,
+   "field": "MIN",
+   "log_sum": 1373.0,
+   "official": 1371.2783333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628123,
+   "field": "MIN",
+   "log_sum": 836.0,
+   "official": 831.685
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628174,
+   "field": "MIN",
+   "log_sum": 1252.0,
+   "official": 1250.3583333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628371,
+   "field": "MIN",
+   "log_sum": 35.0,
+   "official": 32.153333333333336
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628382,
+   "field": "MIN",
+   "log_sum": 206.0,
+   "official": 204.67833333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628383,
+   "field": "MIN",
+   "log_sum": 878.0,
+   "official": 879.5766666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628391,
+   "field": "MIN",
+   "log_sum": 359.0,
+   "official": 357.785
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628392,
+   "field": "MIN",
+   "log_sum": 713.0,
+   "official": 710.7083333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628397,
+   "field": "MIN",
+   "log_sum": 504.0,
+   "official": 502.23
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628403,
+   "field": "MIN",
+   "log_sum": 426.0,
+   "official": 424.215
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628405,
+   "field": "MIN",
+   "log_sum": 1105.0,
+   "official": 1103.9433333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628409,
+   "field": "MIN",
+   "log_sum": 1190.0,
+   "official": 1188.0666666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628411,
+   "field": "MIN",
+   "log_sum": 314.0,
+   "official": 315.065
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628416,
+   "field": "MIN",
+   "log_sum": 332.0,
+   "official": 330.7633333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628417,
+   "field": "MIN",
+   "log_sum": 1478.0,
+   "official": 1480.3783333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628421,
+   "field": "MIN",
+   "log_sum": 1153.0,
+   "official": 1155.4583333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628425,
+   "field": "MIN",
+   "log_sum": 101.0,
+   "official": 98.19166666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628432,
+   "field": "MIN",
+   "log_sum": 304.0,
+   "official": 302.9866666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628436,
+   "field": "MIN",
+   "log_sum": 1168.0,
+   "official": 1166.0833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628437,
+   "field": "MIN",
+   "log_sum": 45.0,
+   "official": 46.8
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628443,
+   "field": "MIN",
+   "log_sum": 1176.0,
+   "official": 1172.7616666666668
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628451,
+   "field": "MIN",
+   "log_sum": 331.0,
+   "official": 328.87833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628452,
+   "field": "MIN",
+   "log_sum": 1244.0,
+   "official": 1245.61
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628453,
+   "field": "MIN",
+   "log_sum": 1604.0,
+   "official": 1601.58
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628454,
+   "field": "MIN",
+   "log_sum": 1188.0,
+   "official": 1183.1366666666668
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628456,
+   "field": "MIN",
+   "log_sum": 797.0,
+   "official": 798.1483333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628461,
+   "field": "MIN",
+   "log_sum": 1369.0,
+   "official": 1370.1166666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628470,
+   "field": "MIN",
+   "log_sum": 526.0,
+   "official": 523.42
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628475,
+   "field": "MIN",
+   "log_sum": 1104.0,
+   "official": 1102.7733333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628476,
+   "field": "MIN",
+   "log_sum": 877.0,
+   "official": 875.845
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628477,
+   "field": "MIN",
+   "log_sum": 1598.0,
+   "official": 1593.9883333333332
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628491,
+   "field": "MIN",
+   "log_sum": 1205.0,
+   "official": 1207.4966666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628493,
+   "field": "MIN",
+   "log_sum": 1087.0,
+   "official": 1088.6483333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628495,
+   "field": "MIN",
+   "log_sum": 1589.0,
+   "official": 1591.1116666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628496,
+   "field": "MIN",
+   "log_sum": 1248.0,
+   "official": 1246.255
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628500,
+   "field": "MIN",
+   "log_sum": 1203.0,
+   "official": 1201.005
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628502,
+   "field": "MIN",
+   "log_sum": 1467.0,
+   "official": 1463.4766666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628504,
+   "field": "MIN",
+   "log_sum": 1530.0,
+   "official": 1528.1266666666668
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628505,
+   "field": "MIN",
+   "log_sum": 1886.0,
+   "official": 1881.9116666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628506,
+   "field": "MIN",
+   "log_sum": 1275.0,
+   "official": 1278.58
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628511,
+   "field": "MIN",
+   "log_sum": 1341.0,
+   "official": 1338.1816666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628512,
+   "field": "MIN",
+   "log_sum": 1480.0,
+   "official": 1478.9066666666668
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628513,
+   "field": "MIN",
+   "log_sum": 1398.0,
+   "official": 1399.835
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628516,
+   "field": "MIN",
+   "log_sum": 1158.0,
+   "official": 1156.3066666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628518,
+   "field": "MIN",
+   "log_sum": 1639.0,
+   "official": 1637.48
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628520,
+   "field": "MIN",
+   "log_sum": 404.0,
+   "official": 405.24833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628523,
+   "field": "MIN",
+   "log_sum": 1021.0,
+   "official": 1018.7183333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628526,
+   "field": "MIN",
+   "log_sum": 1063.0,
+   "official": 1059.3183333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628527,
+   "field": "MIN",
+   "log_sum": 839.0,
+   "official": 842.535
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628533,
+   "field": "MIN",
+   "log_sum": 511.0,
+   "official": 509.62166666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628536,
+   "field": "MIN",
+   "log_sum": 760.0,
+   "official": 758.9233333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628540,
+   "field": "MIN",
+   "log_sum": 337.0,
+   "official": 332.91333333333336
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628542,
+   "field": "MIN",
+   "log_sum": 960.0,
+   "official": 962.4316666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628547,
+   "field": "MIN",
+   "log_sum": 325.0,
+   "official": 323.855
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628548,
+   "field": "MIN",
+   "log_sum": 551.0,
+   "official": 553.8466666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628549,
+   "field": "MIN",
+   "log_sum": 737.0,
+   "official": 739.7016666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628552,
+   "field": "MIN",
+   "log_sum": 580.0,
+   "official": 583.7616666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628555,
+   "field": "MIN",
+   "log_sum": 96.0,
+   "official": 94.82166666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628576,
+   "field": "MIN",
+   "log_sum": 1544.0,
+   "official": 1542.855
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628577,
+   "field": "MIN",
+   "log_sum": 1326.0,
+   "official": 1324.3716666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628578,
+   "field": "MIN",
+   "log_sum": 1083.0,
+   "official": 1085.1083333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628579,
+   "field": "MIN",
+   "log_sum": 1472.0,
+   "official": 1469.6983333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628596,
+   "field": "MIN",
+   "log_sum": 491.0,
+   "official": 489.87666666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628604,
+   "field": "MIN",
+   "log_sum": 869.0,
+   "official": 867.52
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628606,
+   "field": "MIN",
+   "log_sum": 103.0,
+   "official": 104.14833333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628609,
+   "field": "MIN",
+   "log_sum": 371.0,
+   "official": 369.40166666666664
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628610,
+   "field": "MIN",
+   "log_sum": 1114.0,
+   "official": 1117.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628617,
+   "field": "MIN",
+   "log_sum": 550.0,
+   "official": 548.4333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628621,
+   "field": "MIN",
+   "log_sum": 791.0,
+   "official": 788.5316666666666
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628630,
+   "field": "MIN",
+   "log_sum": 1247.0,
+   "official": 1245.34
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628634,
+   "field": "MIN",
+   "log_sum": 94.0,
+   "official": 95.05
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628638,
+   "field": "MIN",
+   "log_sum": 715.0,
+   "official": 713.2116666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628665,
+   "field": "MIN",
+   "log_sum": 928.0,
+   "official": 925.08
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628666,
+   "field": "MIN",
+   "log_sum": 304.0,
+   "official": 302.64666666666665
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628670,
+   "field": "MIN",
+   "log_sum": 232.0,
+   "official": 228.625
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628671,
+   "field": "MIN",
+   "log_sum": 1005.0,
+   "official": 1008.19
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628677,
+   "field": "MIN",
+   "log_sum": 875.0,
+   "official": 876.1066666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628679,
+   "field": "MIN",
+   "log_sum": 1531.0,
+   "official": 1529.74
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628681,
+   "field": "MIN",
+   "log_sum": 1483.0,
+   "official": 1484.8216666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628689,
+   "field": "MIN",
+   "log_sum": 417.0,
+   "official": 415.5966666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628690,
+   "field": "MIN",
+   "log_sum": 1132.0,
+   "official": 1126.7283333333332
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628697,
+   "field": "MIN",
+   "log_sum": 312.0,
+   "official": 310.24333333333334
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628731,
+   "field": "MIN",
+   "log_sum": 269.0,
+   "official": 267.5283333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628734,
+   "field": "MIN",
+   "log_sum": 550.0,
+   "official": 551.3783333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628769,
+   "field": "MIN",
+   "log_sum": 1044.0,
+   "official": 1042.3333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628778,
+   "field": "MIN",
+   "log_sum": 1199.0,
+   "official": 1200.245
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628841,
+   "field": "MIN",
+   "log_sum": 528.0,
+   "official": 530.1266666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203520,
+   "field": "PTS",
+   "log_sum": 509.0,
+   "official": 507.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627760,
+   "field": "PTS",
+   "log_sum": 490.0,
+   "official": 489.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203907,
+   "field": "PF",
+   "log_sum": 95.0,
+   "official": 93.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1628417,
+   "field": "PF",
+   "log_sum": 93.0,
+   "official": 92.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 204192,
+   "field": "FGA",
+   "log_sum": 605.0,
+   "official": 604.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203520,
+   "field": "FTM",
+   "log_sum": 67.0,
+   "official": 65.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627760,
+   "field": "FTM",
+   "log_sum": 111.0,
+   "official": 110.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 203520,
+   "field": "FTA",
+   "log_sum": 89.0,
+   "official": 87.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Regular Season",
+   "player_id": 1627760,
+   "field": "FTA",
+   "log_sum": 139.0,
+   "official": 138.0
+  },
+  {
+   "season": "2017-18",
+   "type": "Playoffs",
+   "player_id": 1628123,
+   "field": "MIN",
+   "log_sum": 106.0,
+   "official": 104.66666666666667
+  },
+  {
+   "season": "2017-18",
+   "type": "Playoffs",
+   "player_id": 1628552,
+   "field": "MIN",
+   "log_sum": 74.0,
+   "official": 72.89333333333333
+  },
+  {
+   "season": "2017-18",
+   "type": "Playoffs",
+   "player_id": 1628700,
+   "field": "MIN",
+   "log_sum": 126.0,
+   "official": 124.24
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 101124,
+   "field": "MIN",
+   "log_sum": 913.0,
+   "official": 910.3466666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 200766,
+   "field": "MIN",
+   "log_sum": 807.0,
+   "official": 805.6466666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 201281,
+   "field": "MIN",
+   "log_sum": 901.0,
+   "official": 903.0883333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 201971,
+   "field": "MIN",
+   "log_sum": 316.0,
+   "official": 314.5966666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 201977,
+   "field": "MIN",
+   "log_sum": 1016.0,
+   "official": 1014.8266666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 202464,
+   "field": "MIN",
+   "log_sum": 172.0,
+   "official": 173.045
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 202712,
+   "field": "MIN",
+   "log_sum": 787.0,
+   "official": 788.845
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 202721,
+   "field": "MIN",
+   "log_sum": 1001.0,
+   "official": 999.1816666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 202918,
+   "field": "MIN",
+   "log_sum": 436.0,
+   "official": 433.5183333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203093,
+   "field": "MIN",
+   "log_sum": 792.0,
+   "official": 789.01
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203138,
+   "field": "MIN",
+   "log_sum": 1019.0,
+   "official": 1020.7733333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203175,
+   "field": "MIN",
+   "log_sum": 393.0,
+   "official": 394.12
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203193,
+   "field": "MIN",
+   "log_sum": 539.0,
+   "official": 535.9516666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203339,
+   "field": "MIN",
+   "log_sum": 231.0,
+   "official": 229.975
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203474,
+   "field": "MIN",
+   "log_sum": 231.0,
+   "official": 229.3
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203509,
+   "field": "MIN",
+   "log_sum": 439.0,
+   "official": 436.6666666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203564,
+   "field": "MIN",
+   "log_sum": 1109.0,
+   "official": 1105.8433333333332
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203583,
+   "field": "MIN",
+   "log_sum": 1433.0,
+   "official": 1431.9033333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203658,
+   "field": "MIN",
+   "log_sum": 820.0,
+   "official": 821.3183333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203684,
+   "field": "MIN",
+   "log_sum": 410.0,
+   "official": 408.1766666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203687,
+   "field": "MIN",
+   "log_sum": 1132.0,
+   "official": 1130.775
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203710,
+   "field": "MIN",
+   "log_sum": 1063.0,
+   "official": 1061.365
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203805,
+   "field": "MIN",
+   "log_sum": 1289.0,
+   "official": 1286.7016666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203895,
+   "field": "MIN",
+   "log_sum": 1120.0,
+   "official": 1116.365
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203923,
+   "field": "MIN",
+   "log_sum": 603.0,
+   "official": 601.5416666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203927,
+   "field": "MIN",
+   "log_sum": 1413.0,
+   "official": 1411.8983333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203928,
+   "field": "MIN",
+   "log_sum": 526.0,
+   "official": 527.865
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203960,
+   "field": "MIN",
+   "log_sum": 721.0,
+   "official": 725.25
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203962,
+   "field": "MIN",
+   "log_sum": 767.0,
+   "official": 765.065
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 203998,
+   "field": "MIN",
+   "log_sum": 792.0,
+   "official": 793.7133333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204037,
+   "field": "MIN",
+   "log_sum": 1208.0,
+   "official": 1206.1733333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204079,
+   "field": "MIN",
+   "log_sum": 566.0,
+   "official": 563.5933333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204103,
+   "field": "MIN",
+   "log_sum": 91.0,
+   "official": 92.32166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204147,
+   "field": "MIN",
+   "log_sum": 1351.0,
+   "official": 1354.105
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204158,
+   "field": "MIN",
+   "log_sum": 866.0,
+   "official": 863.6833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204176,
+   "field": "MIN",
+   "log_sum": 177.0,
+   "official": 179.31166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204179,
+   "field": "MIN",
+   "log_sum": 1377.0,
+   "official": 1379.1633333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 204215,
+   "field": "MIN",
+   "log_sum": 1256.0,
+   "official": 1257.8183333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626148,
+   "field": "MIN",
+   "log_sum": 785.0,
+   "official": 782.5516666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626187,
+   "field": "MIN",
+   "log_sum": 1500.0,
+   "official": 1498.975
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626207,
+   "field": "MIN",
+   "log_sum": 221.0,
+   "official": 219.85
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626217,
+   "field": "MIN",
+   "log_sum": 867.0,
+   "official": 868.0816666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626227,
+   "field": "MIN",
+   "log_sum": 1057.0,
+   "official": 1058.185
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626251,
+   "field": "MIN",
+   "log_sum": 585.0,
+   "official": 583.6533333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626260,
+   "field": "MIN",
+   "log_sum": 1592.0,
+   "official": 1587.105
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626263,
+   "field": "MIN",
+   "log_sum": 1394.0,
+   "official": 1396.39
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626275,
+   "field": "MIN",
+   "log_sum": 1215.0,
+   "official": 1216.9166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626281,
+   "field": "MIN",
+   "log_sum": 367.0,
+   "official": 368.47333333333336
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626296,
+   "field": "MIN",
+   "log_sum": 1340.0,
+   "official": 1342.6166666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626586,
+   "field": "MIN",
+   "log_sum": 465.0,
+   "official": 463.77
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1626999,
+   "field": "MIN",
+   "log_sum": 852.0,
+   "official": 849.3283333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627208,
+   "field": "MIN",
+   "log_sum": 1565.0,
+   "official": 1563.5466666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627215,
+   "field": "MIN",
+   "log_sum": 1459.0,
+   "official": 1457.43
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627218,
+   "field": "MIN",
+   "log_sum": 647.0,
+   "official": 642.9716666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627259,
+   "field": "MIN",
+   "log_sum": 160.0,
+   "official": 158.75
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627290,
+   "field": "MIN",
+   "log_sum": 642.0,
+   "official": 644.915
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627352,
+   "field": "MIN",
+   "log_sum": 390.0,
+   "official": 388.2216666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627372,
+   "field": "MIN",
+   "log_sum": 501.0,
+   "official": 503.25333333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627496,
+   "field": "MIN",
+   "log_sum": 1117.0,
+   "official": 1115.7183333333332
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627589,
+   "field": "MIN",
+   "log_sum": 1293.0,
+   "official": 1294.7333333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627660,
+   "field": "MIN",
+   "log_sum": 34.0,
+   "official": 32.92
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627738,
+   "field": "MIN",
+   "log_sum": 1010.0,
+   "official": 1007.3766666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627755,
+   "field": "MIN",
+   "log_sum": 131.0,
+   "official": 132.25
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627760,
+   "field": "MIN",
+   "log_sum": 1090.0,
+   "official": 1091.0216666666668
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627766,
+   "field": "MIN",
+   "log_sum": 1200.0,
+   "official": 1197.0833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627770,
+   "field": "MIN",
+   "log_sum": 354.0,
+   "official": 352.6616666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627771,
+   "field": "MIN",
+   "log_sum": 1208.0,
+   "official": 1205.2783333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627778,
+   "field": "MIN",
+   "log_sum": 1275.0,
+   "official": 1272.9316666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627780,
+   "field": "MIN",
+   "log_sum": 856.0,
+   "official": 854.9516666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627781,
+   "field": "MIN",
+   "log_sum": 421.0,
+   "official": 422.1333333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627785,
+   "field": "MIN",
+   "log_sum": 733.0,
+   "official": 731.9566666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627849,
+   "field": "MIN",
+   "log_sum": 944.0,
+   "official": 945.055
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627858,
+   "field": "MIN",
+   "log_sum": 873.0,
+   "official": 870.97
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627863,
+   "field": "MIN",
+   "log_sum": 604.0,
+   "official": 605.4283333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627875,
+   "field": "MIN",
+   "log_sum": 321.0,
+   "official": 319.705
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627883,
+   "field": "MIN",
+   "log_sum": 103.0,
+   "official": 101.71666666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627897,
+   "field": "MIN",
+   "log_sum": 514.0,
+   "official": 511.18833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627900,
+   "field": "MIN",
+   "log_sum": 116.0,
+   "official": 114.99333333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627902,
+   "field": "MIN",
+   "log_sum": 147.0,
+   "official": 143.4
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627919,
+   "field": "MIN",
+   "log_sum": 742.0,
+   "official": 740.8316666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627936,
+   "field": "MIN",
+   "log_sum": 771.0,
+   "official": 769.5416666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627938,
+   "field": "MIN",
+   "log_sum": 769.0,
+   "official": 766.4816666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1627967,
+   "field": "MIN",
+   "log_sum": 694.0,
+   "official": 691.8316666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628026,
+   "field": "MIN",
+   "log_sum": 1263.0,
+   "official": 1261.8433333333332
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628070,
+   "field": "MIN",
+   "log_sum": 1459.0,
+   "official": 1456.39
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628126,
+   "field": "MIN",
+   "log_sum": 167.0,
+   "official": 168.07
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628221,
+   "field": "MIN",
+   "log_sum": 1195.0,
+   "official": 1197.6883333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628246,
+   "field": "MIN",
+   "log_sum": 753.0,
+   "official": 755.5583333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628249,
+   "field": "MIN",
+   "log_sum": 1252.0,
+   "official": 1253.4566666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628387,
+   "field": "MIN",
+   "log_sum": 570.0,
+   "official": 571.0183333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628391,
+   "field": "MIN",
+   "log_sum": 138.0,
+   "official": 139.01666666666668
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628396,
+   "field": "MIN",
+   "log_sum": 508.0,
+   "official": 509.0366666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628399,
+   "field": "MIN",
+   "log_sum": 267.0,
+   "official": 268.47
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628410,
+   "field": "MIN",
+   "log_sum": 817.0,
+   "official": 815.845
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628413,
+   "field": "MIN",
+   "log_sum": 247.0,
+   "official": 248.60666666666665
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628419,
+   "field": "MIN",
+   "log_sum": 695.0,
+   "official": 692.1116666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628435,
+   "field": "MIN",
+   "log_sum": 374.0,
+   "official": 371.9633333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628436,
+   "field": "MIN",
+   "log_sum": 359.0,
+   "official": 357.75166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628439,
+   "field": "MIN",
+   "log_sum": 807.0,
+   "official": 809.6783333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628443,
+   "field": "MIN",
+   "log_sum": 1237.0,
+   "official": 1239.345
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628449,
+   "field": "MIN",
+   "log_sum": 957.0,
+   "official": 958.0866666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628463,
+   "field": "MIN",
+   "log_sum": 1244.0,
+   "official": 1239.8783333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628500,
+   "field": "MIN",
+   "log_sum": 1364.0,
+   "official": 1365.5116666666668
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628503,
+   "field": "MIN",
+   "log_sum": 1071.0,
+   "official": 1072.175
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628504,
+   "field": "MIN",
+   "log_sum": 835.0,
+   "official": 832.9333333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628510,
+   "field": "MIN",
+   "log_sum": 1537.0,
+   "official": 1535.26
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628513,
+   "field": "MIN",
+   "log_sum": 1040.0,
+   "official": 1038.8416666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628514,
+   "field": "MIN",
+   "log_sum": 1311.0,
+   "official": 1309.3066666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628517,
+   "field": "MIN",
+   "log_sum": 812.0,
+   "official": 813.3083333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628518,
+   "field": "MIN",
+   "log_sum": 1125.0,
+   "official": 1128.9233333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628533,
+   "field": "MIN",
+   "log_sum": 553.0,
+   "official": 554.3516666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628537,
+   "field": "MIN",
+   "log_sum": 1161.0,
+   "official": 1162.3766666666668
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628539,
+   "field": "MIN",
+   "log_sum": 1547.0,
+   "official": 1545.695
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628549,
+   "field": "MIN",
+   "log_sum": 622.0,
+   "official": 623.08
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628552,
+   "field": "MIN",
+   "log_sum": 1354.0,
+   "official": 1352.9616666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628599,
+   "field": "MIN",
+   "log_sum": 300.0,
+   "official": 298.05333333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628606,
+   "field": "MIN",
+   "log_sum": 635.0,
+   "official": 636.3483333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628609,
+   "field": "MIN",
+   "log_sum": 1044.0,
+   "official": 1045.22
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628610,
+   "field": "MIN",
+   "log_sum": 1539.0,
+   "official": 1535.0433333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628611,
+   "field": "MIN",
+   "log_sum": 767.0,
+   "official": 768.0516666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628617,
+   "field": "MIN",
+   "log_sum": 363.0,
+   "official": 364.42833333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628618,
+   "field": "MIN",
+   "log_sum": 881.0,
+   "official": 879.5533333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628653,
+   "field": "MIN",
+   "log_sum": 1259.0,
+   "official": 1255.6016666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628656,
+   "field": "MIN",
+   "log_sum": 1435.0,
+   "official": 1433.8183333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628665,
+   "field": "MIN",
+   "log_sum": 1204.0,
+   "official": 1201.2833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628679,
+   "field": "MIN",
+   "log_sum": 727.0,
+   "official": 725.795
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628681,
+   "field": "MIN",
+   "log_sum": 1617.0,
+   "official": 1619.4333333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628689,
+   "field": "MIN",
+   "log_sum": 99.0,
+   "official": 97.99833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628714,
+   "field": "MIN",
+   "log_sum": 167.0,
+   "official": 165.74666666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628753,
+   "field": "MIN",
+   "log_sum": 811.0,
+   "official": 809.4266666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628768,
+   "field": "MIN",
+   "log_sum": 1008.0,
+   "official": 1009.1133333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628769,
+   "field": "MIN",
+   "log_sum": 861.0,
+   "official": 859.69
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628778,
+   "field": "MIN",
+   "log_sum": 1543.0,
+   "official": 1541.48
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628841,
+   "field": "MIN",
+   "log_sum": 960.0,
+   "official": 957.0116666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628842,
+   "field": "MIN",
+   "log_sum": 796.0,
+   "official": 794.7
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628850,
+   "field": "MIN",
+   "log_sum": 775.0,
+   "official": 772.3233333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628871,
+   "field": "MIN",
+   "log_sum": 1676.0,
+   "official": 1674.08
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628876,
+   "field": "MIN",
+   "log_sum": 1431.0,
+   "official": 1428.14
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628959,
+   "field": "MIN",
+   "log_sum": 1152.0,
+   "official": 1150.0666666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628960,
+   "field": "MIN",
+   "log_sum": 368.0,
+   "official": 364.115
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628961,
+   "field": "MIN",
+   "log_sum": 1016.0,
+   "official": 1017.3866666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628965,
+   "field": "MIN",
+   "log_sum": 1181.0,
+   "official": 1179.2666666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628972,
+   "field": "MIN",
+   "log_sum": 378.0,
+   "official": 376.8833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628975,
+   "field": "MIN",
+   "log_sum": 763.0,
+   "official": 759.6066666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628984,
+   "field": "MIN",
+   "log_sum": 440.0,
+   "official": 441.48833333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1628999,
+   "field": "MIN",
+   "log_sum": 983.0,
+   "official": 981.3066666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629000,
+   "field": "MIN",
+   "log_sum": 570.0,
+   "official": 571.8933333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629001,
+   "field": "MIN",
+   "log_sum": 215.0,
+   "official": 213.29
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629002,
+   "field": "MIN",
+   "log_sum": 709.0,
+   "official": 710.4533333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629003,
+   "field": "MIN",
+   "log_sum": 939.0,
+   "official": 937.0266666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629005,
+   "field": "MIN",
+   "log_sum": 912.0,
+   "official": 913.22
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629009,
+   "field": "MIN",
+   "log_sum": 478.0,
+   "official": 475.63666666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629010,
+   "field": "MIN",
+   "log_sum": 767.0,
+   "official": 765.3916666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629016,
+   "field": "MIN",
+   "log_sum": 97.0,
+   "official": 98.05
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629033,
+   "field": "MIN",
+   "log_sum": 1208.0,
+   "official": 1210.1933333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629037,
+   "field": "MIN",
+   "log_sum": 1244.0,
+   "official": 1241.1933333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629045,
+   "field": "MIN",
+   "log_sum": 1420.0,
+   "official": 1418.025
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629055,
+   "field": "MIN",
+   "log_sum": 901.0,
+   "official": 902.1366666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629057,
+   "field": "MIN",
+   "log_sum": 125.0,
+   "official": 126.18333333333334
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629058,
+   "field": "MIN",
+   "log_sum": 1141.0,
+   "official": 1137.3333333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629061,
+   "field": "MIN",
+   "log_sum": 1154.0,
+   "official": 1155.54
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629067,
+   "field": "MIN",
+   "log_sum": 872.0,
+   "official": 869.665
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629078,
+   "field": "MIN",
+   "log_sum": 984.0,
+   "official": 982.6383333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629080,
+   "field": "MIN",
+   "log_sum": 328.0,
+   "official": 326.18833333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629082,
+   "field": "MIN",
+   "log_sum": 584.0,
+   "official": 581.65
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629109,
+   "field": "MIN",
+   "log_sum": 214.0,
+   "official": 212.295
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629117,
+   "field": "MIN",
+   "log_sum": 866.0,
+   "official": 870.2583333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629121,
+   "field": "MIN",
+   "log_sum": 636.0,
+   "official": 634.66
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629122,
+   "field": "MIN",
+   "log_sum": 834.0,
+   "official": 836.39
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629123,
+   "field": "MIN",
+   "log_sum": 1018.0,
+   "official": 1020.3516666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629126,
+   "field": "MIN",
+   "log_sum": 714.0,
+   "official": 711.8616666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629132,
+   "field": "MIN",
+   "log_sum": 926.0,
+   "official": 924.4
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629134,
+   "field": "MIN",
+   "log_sum": 1426.0,
+   "official": 1422.9766666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629136,
+   "field": "MIN",
+   "log_sum": 336.0,
+   "official": 338.645
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629139,
+   "field": "MIN",
+   "log_sum": 1120.0,
+   "official": 1118.91
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629145,
+   "field": "MIN",
+   "log_sum": 1178.0,
+   "official": 1179.37
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629149,
+   "field": "MIN",
+   "log_sum": 293.0,
+   "official": 291.6166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629150,
+   "field": "MIN",
+   "log_sum": 981.0,
+   "official": 982.0116666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629153,
+   "field": "MIN",
+   "log_sum": 650.0,
+   "official": 647.1366666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629166,
+   "field": "MIN",
+   "log_sum": 745.0,
+   "official": 746.2433333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629167,
+   "field": "MIN",
+   "log_sum": 1448.0,
+   "official": 1449.5516666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629168,
+   "field": "MIN",
+   "log_sum": 1164.0,
+   "official": 1161.79
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629185,
+   "field": "MIN",
+   "log_sum": 1572.0,
+   "official": 1573.545
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629190,
+   "field": "MIN",
+   "log_sum": 519.0,
+   "official": 520.95
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629195,
+   "field": "MIN",
+   "log_sum": 712.0,
+   "official": 710.6166666666667
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629197,
+   "field": "MIN",
+   "log_sum": 766.0,
+   "official": 762.9033333333333
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629200,
+   "field": "MIN",
+   "log_sum": 1172.0,
+   "official": 1168.3166666666666
+  },
+  {
+   "season": "2018-19",
+   "type": "Regular Season",
+   "player_id": 1629202,
+   "field": "MIN",
+   "log_sum": 959.0,
+   "official": 961.4816666666667
+  }
+ ],
+ "season_totals_mismatch_by_field": {
+  "AST": 351,
+  "BLK": 169,
+  "DREB": 346,
+  "FG3A": 249,
+  "FG3M": 90,
+  "FGA": 401,
+  "FGM": 194,
+  "FTA": 115,
+  "FTM": 92,
+  "GP": 54,
+  "MIN": 2409,
+  "OREB": 198,
+  "PF": 148,
+  "PTS": 227,
+  "REB": 406,
+  "STL": 277,
+  "TOV": 282
+ },
+ "completeness": {
+  "duplicate_player_game_rows": 0,
+  "team_games": 12020,
+  "team_games_without_player_rows": 0,
+  "team_games_player_points_equal_team_points": 1.0,
+  "team_games_points_mismatch": 0,
+  "games_without_two_teams": 0,
+  "points_identity_2fgm_3pm_ftm_mismatch_share_by_season": {
+   "2017-18": 0.0,
+   "2018-19": 0.0,
+   "2019-20": 0.4246540668241647,
+   "2020-21": 0.40370499825235934,
+   "2021-22": 0.43969052224371374,
+   "2022-23": 0.45374991454160113,
+   "2023-24": 0.4372280314346951,
+   "2024-25": 0.43438346212271317,
+   "2025-26": 0.4670948093220339,
+   "2026-27": 0.47143499775078723
+  },
+  "note": "From 2019-20 the share of rows where PTS != 2*FGM+FG3M+FTM jumps from 0% to ~45%: consistent with the G League one-free-throw rule (a single free throw worth the value of the foul). FTA therefore counts trips, not attempts, from 2019-20."
+ },
+ "callups": {
+  "parsed_rows": 673,
+  "with_date": 410,
+  "by_season": {
+   "2017-18": 60,
+   "2018-19": 55,
+   "2019-20": 36,
+   "2020-21": 41,
+   "2021-22": 164,
+   "2022-23": 58,
+   "2023-24": 81,
+   "2024-25": 79,
+   "2025-26": 88,
+   "2026-27": 11
+  },
+  "found_in_movement_within_3_days": 0.9902439024390244,
+  "not_found": [
+   {
+    "season": "2025-26",
+    "name": "Skal Labissière",
+    "date": "Jan. 27, 2026"
+   },
+   {
+    "season": "2025-26",
+    "name": "Ömer Yurtseven",
+    "date": "Mar. 15, 2026"
+   },
+   {
+    "season": "2019-20",
+    "name": "Devontae Cacock",
+    "date": "Dec. 11, 2019"
+   },
+   {
+    "season": "2021-22",
+    "name": "Alfonso McKinnie",
+    "date": "Dec. 10, 2021"
+   }
+  ]
+ },
+ "homonyms": [
+  {
+   "name": "Deonte Burton",
+   "ids": [
+    203907,
+    1629126
+   ],
+   "birthdate_school": {
+    "203907": [
+     "1991-07-26",
+     "Nevada"
+    ],
+    "1629126": [
+     "1994-01-31",
+     "Iowa State"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Devin Carter",
+   "ids": [
+    1628519,
+    1642269
+   ],
+   "birthdate_school": {
+    "1628519": [
+     "1993-12-08",
+     "None"
+    ],
+    "1642269": [
+     "2002-03-18",
+     "Providence"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Jalen Johnson",
+   "ids": [
+    1630552,
+    1631378
+   ],
+   "birthdate_school": {
+    "1630552": [
+     "2001-12-18",
+     "Duke"
+    ],
+    "1631378": [
+     "1997-11-09",
+     "Mercer"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Jaylin Williams",
+   "ids": [
+    1631119,
+    1642444
+   ],
+   "birthdate_school": {
+    "1631119": [
+     "2002-06-29",
+     "Arkansas"
+    ],
+    "1642444": [
+     "2000-07-26",
+     "Auburn"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Justin Jackson",
+   "ids": [
+    1628382,
+    1628992
+   ],
+   "birthdate_school": {
+    "1628382": [
+     "1995-03-28",
+     "North Carolina"
+    ],
+    "1628992": [
+     "1997-02-18",
+     "Maryland"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Marcus Thornton",
+   "ids": [
+    201977,
+    1626194
+   ],
+   "birthdate_school": {
+    "201977": [
+     "1987-06-05",
+     "Louisiana State"
+    ],
+    "1626194": [
+     "1993-02-09",
+     "William & Mary"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Mike Davis",
+   "ids": [
+    203339,
+    1629926
+   ],
+   "birthdate_school": {
+    "203339": [
+     "1988-10-21",
+     "Illinois"
+    ],
+    "1629926": [
+     "1996-05-22",
+     "None"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Themus Fulks",
+   "ids": [
+    1643787,
+    196700275
+   ],
+   "birthdate_school": {
+    "1643787": [
+     "2001-09-13",
+     "Central Florida"
+    ],
+    "196700275": [
+     "1995-01-01",
+     "None"
+    ]
+   },
+   "distinct_people": true
+  },
+  {
+   "name": "Xavier Johnson",
+   "ids": [
+    1628841,
+    1642550
+   ],
+   "birthdate_school": {
+    "1628841": [
+     "1993-06-08",
+     "Southern Illinois"
+    ],
+    "1642550": [
+     "1999-10-14",
+     "Indiana"
+    ]
+   },
+   "distinct_people": true
+  }
+ ],
+ "ids_with_multiple_names": 0,
+ "lee_games": [
+  {
+   "GAME_ID": "2022200297",
+   "GAME_DATE": "2023-02-22",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. AUS",
+   "MIN": "19",
+   "PTS": "7",
+   "REB": "9",
+   "AST": "4",
+   "STL": "1",
+   "BLK": "1",
+   "TOV": "2",
+   "FGM": "2",
+   "FGA": "10",
+   "FG3M": "1",
+   "FG3A": "5",
+   "FTM": "1",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2022200312",
+   "GAME_DATE": "2023-02-24",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. AUS",
+   "MIN": "16",
+   "PTS": "3",
+   "REB": "1",
+   "AST": "0",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "1",
+   "FGA": "7",
+   "FG3M": "1",
+   "FG3A": "5",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200319",
+   "GAME_DATE": "2023-02-25",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. SLC",
+   "MIN": "15",
+   "PTS": "2",
+   "REB": "4",
+   "AST": "2",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "0",
+   "FGA": "5",
+   "FG3M": "0",
+   "FG3A": "4",
+   "FTM": "1",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2022200341",
+   "GAME_DATE": "2023-03-02",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. CLC",
+   "MIN": "16",
+   "PTS": "3",
+   "REB": "2",
+   "AST": "2",
+   "STL": "2",
+   "BLK": "1",
+   "TOV": "1",
+   "FGM": "1",
+   "FGA": "6",
+   "FG3M": "1",
+   "FG3A": "6",
+   "FTM": "0",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2022200355",
+   "GAME_DATE": "2023-03-04",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. CLC",
+   "MIN": "12",
+   "PTS": "6",
+   "REB": "1",
+   "AST": "1",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "2",
+   "FGA": "3",
+   "FG3M": "2",
+   "FG3A": "3",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200394",
+   "GAME_DATE": "2023-03-11",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. WES",
+   "MIN": "14",
+   "PTS": "2",
+   "REB": "4",
+   "AST": "0",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "1",
+   "FGA": "6",
+   "FG3M": "0",
+   "FG3A": "4",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200416",
+   "GAME_DATE": "2023-03-15",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. SLC",
+   "MIN": "18",
+   "PTS": "9",
+   "REB": "5",
+   "AST": "0",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "2",
+   "FGM": "3",
+   "FGA": "5",
+   "FG3M": "1",
+   "FG3A": "2",
+   "FTM": "1",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2022200428",
+   "GAME_DATE": "2023-03-17",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. IWA",
+   "MIN": "18",
+   "PTS": "9",
+   "REB": "3",
+   "AST": "4",
+   "STL": "3",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "3",
+   "FGA": "4",
+   "FG3M": "3",
+   "FG3A": "4",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200437",
+   "GAME_DATE": "2023-03-18",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. IWA",
+   "MIN": "20",
+   "PTS": "12",
+   "REB": "8",
+   "AST": "0",
+   "STL": "1",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "5",
+   "FGA": "12",
+   "FG3M": "2",
+   "FG3A": "7",
+   "FTM": "0",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2022200451",
+   "GAME_DATE": "2023-03-21",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW @ RGV",
+   "MIN": "21",
+   "PTS": "5",
+   "REB": "4",
+   "AST": "3",
+   "STL": "2",
+   "BLK": "0",
+   "TOV": "2",
+   "FGM": "2",
+   "FGA": "4",
+   "FG3M": "1",
+   "FG3A": "3",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200462",
+   "GAME_DATE": "2023-03-23",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW @ RGV",
+   "MIN": "23",
+   "PTS": "8",
+   "REB": "8",
+   "AST": "2",
+   "STL": "0",
+   "BLK": "1",
+   "TOV": "0",
+   "FGM": "3",
+   "FGA": "6",
+   "FG3M": "2",
+   "FG3A": "3",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2022200480",
+   "GAME_DATE": "2023-03-25",
+   "SEASON_ID": "22022",
+   "MATCHUP": "SCW vs. TEX",
+   "MIN": "20",
+   "PTS": "0",
+   "REB": "1",
+   "AST": "2",
+   "STL": "0",
+   "BLK": "0",
+   "TOV": "0",
+   "FGM": "0",
+   "FGA": "4",
+   "FG3M": "0",
+   "FG3A": "2",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2052600025",
+   "GAME_DATE": "2026-11-10",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR @ SLC",
+   "MIN": "24",
+   "PTS": "3",
+   "REB": "6",
+   "AST": "1",
+   "STL": "0",
+   "BLK": "1",
+   "TOV": "0",
+   "FGM": "1",
+   "FGA": "5",
+   "FG3M": "1",
+   "FG3A": "4",
+   "FTM": "0",
+   "FTA": "0"
+  },
+  {
+   "GAME_ID": "2052600033",
+   "GAME_DATE": "2026-11-11",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR @ SLC",
+   "MIN": "28",
+   "PTS": "12",
+   "REB": "7",
+   "AST": "2",
+   "STL": "0",
+   "BLK": "1",
+   "TOV": "1",
+   "FGM": "4",
+   "FGA": "13",
+   "FG3M": "4",
+   "FG3A": "10",
+   "FTM": "0",
+   "FTA": "1"
+  },
+  {
+   "GAME_ID": "2052600047",
+   "GAME_DATE": "2026-11-13",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR @ STO",
+   "MIN": "31",
+   "PTS": "21",
+   "REB": "6",
+   "AST": "3",
+   "STL": "2",
+   "BLK": "0",
+   "TOV": "1",
+   "FGM": "7",
+   "FGA": "10",
+   "FG3M": "4",
+   "FG3A": "7",
+   "FTM": "2",
+   "FTA": "3"
+  },
+  {
+   "GAME_ID": "2052600059",
+   "GAME_DATE": "2026-11-15",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR @ STO",
+   "MIN": "37",
+   "PTS": "25",
+   "REB": "7",
+   "AST": "4",
+   "STL": "1",
+   "BLK": "1",
+   "TOV": "2",
+   "FGM": "8",
+   "FGA": "14",
+   "FG3M": "6",
+   "FG3A": "10",
+   "FTM": "2",
+   "FTA": "2"
+  },
+  {
+   "GAME_ID": "2052600084",
+   "GAME_DATE": "2026-11-20",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR vs. SCW",
+   "MIN": "38",
+   "PTS": "20",
+   "REB": "11",
+   "AST": "2",
+   "STL": "2",
+   "BLK": "0",
+   "TOV": "1",
+   "FGM": "6",
+   "FGA": "9",
+   "FG3M": "4",
+   "FG3A": "6",
+   "FTM": "2",
+   "FTA": "3"
+  },
+  {
+   "GAME_ID": "2052600088",
+   "GAME_DATE": "2026-11-21",
+   "SEASON_ID": "52026",
+   "MATCHUP": "RCR vs. SCW",
+   "MIN": "36",
+   "PTS": "4",
+   "REB": "5",
+   "AST": "2",
+   "STL": "0",
+   "BLK": "1",
+   "TOV": "0",
+   "FGM": "1",
+   "FGA": "6",
+   "FG3M": "1",
+   "FG3A": "4",
+   "FTM": "1",
+   "FTA": "1"
+  }
+ ],
+ "runtime_s": 214.6
+}

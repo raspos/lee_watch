@@ -6,6 +6,8 @@
 9    point-in-time snapshots
 10   predict with frozen artifacts, append to the permanent prediction log, export site JSON
 11   share image
+12   DATA LAB: exact explanation, model parameters, simulator context, backtest tables, audit summary
+     (a failure here never blocks the forecast; the page hides any explanation that does not match)
 Exit code 0 even when no new game is found; the export simply re-states the day's values.
 """
 from __future__ import annotations
@@ -69,6 +71,15 @@ def main():
     snapshots.build()
     export.main()
     og.main()
+    try:
+        from pipeline.publishing import datalab
+        from pipeline.validation import summary
+        datalab.main()
+        summary.main()
+    except Exception as e:  # never block the daily forecast
+        import traceback
+        traceback.print_exc()
+        print("DATA LAB export failed:", e)
 
 
 if __name__ == "__main__":

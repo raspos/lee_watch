@@ -54,3 +54,34 @@ def test_prediction_log_is_append_only():
         pytest.skip("log not committed yet")
     new = log.read_text(encoding="utf-8").replace("\r\n", "\n")
     assert new.startswith(old.replace("\r\n", "\n")), "published predictions were modified"
+
+
+LAB = WEB / "lab"
+
+
+@pytest.mark.skipif(not (LAB / "why.json").exists(), reason="data lab not built")
+def test_why_reproduces_published_probability():
+    w = json.loads((LAB / "why.json").read_text(encoding="utf-8"))
+    latest = json.loads((WEB / "latest.json").read_text(encoding="utf-8"))
+    if w["data_date"] != latest["data_date"]:
+        pytest.skip("explanation is for another date; the page hides it")
+    assert w["reproduction"]["abs_diff"] < 1e-10
+    assert w["reproduction"]["published_matches"]
+    sc = w["shapley_check"]
+    assert abs(sc["sum_logit"] - sc["expected_logit"]) < 1e-9
+    assert abs(sc["sum_prob"] - sc["expected_prob"]) < 1e-9
+    assert abs(sum(f["term"] for f in w["features"]) + w["intercept"] - w["logit"]) < 1e-6
+
+
+@pytest.mark.skipif(not (WEB / "downloads" / "model_params.json").exists(), reason="downloads not built")
+def test_numpy_reproduction_script():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rep", ROOT / "pipeline" / "publishing" / "reproduce.py")
+    rep = importlib.util.module_from_spec(spec); spec.loader.exec_module(rep)
+    P = json.loads((WEB / "downloads" / "model_params.json").read_text(encoding="utf-8"))
+    x = json.loads((WEB / "downloads" / "lee_latest_input.json").read_text(encoding="utf-8"))
+    p, _ = rep.predict(P["twS"], x["features"])
+    p30, _ = rep.predict(P["tw30"], x["features"])
+    latest = json.loads((WEB / "latest.json").read_text(encoding="utf-8"))
+    if x["data_date"] == latest["data_date"]:
+        assert abs(max(p, p30, latest["lee"].get("tw7") or 0) - latest["lee"]["twS"]) < 5e-5

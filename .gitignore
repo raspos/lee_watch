@@ -9,3 +9,6 @@ __pycache__/
 .env
 data/*.txt
 catboost_info/
+data/validation/*.parquet
+data/raw/external/
+data/raw/independent/
