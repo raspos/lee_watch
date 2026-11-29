@@ -181,6 +181,7 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
 
 type AuditReport = {
   audit_version: string; independent: boolean; source: string;
+  external_lee_check?: { checked_on: string; through: string; source: string; official_source: string; matched_fields: number; total_fields: number; rows: { date: string; differences: { field: string; official: number; external: number }[] }[] };
   checks: {
     duplicate_player_games: number; official_callups: number; callups_found_in_movement_feed: number;
     callups_at_risk_day_before_share: number; callups_at_risk_by_type: Record<string, number>;
@@ -256,12 +257,19 @@ function DataLab({ latest, report }: { latest: Latest | null; report: Report | n
         <Tile v={`${match}/${c.random_sample_vs_official.length}`} k={tr(lang,"표본 시즌 합계 완전 일치","Exact season-total matches")} />
         <Tile v={String(c.duplicate_player_games)} k={tr(lang,"중복 선수-경기 행","Duplicate player-game rows")} />
       </div>
-      <p className="note">{tr(lang,"콜업 사건이 기록에 존재한다는 것과 계약 가능 선수 모집단이 정확하다는 것은 다릅니다. 독립 출처 대조·공식 서비스 연수·미래정보 차단 검증은 미완료입니다.","Finding a call-up in the feed is not the same as reconstructing an accurate eligible population. Independent cross-checks, service years and full look-ahead tests are pending.")}</p>
+      <p className="note">{tr(lang,"콜업 사건이 기록에 존재한다는 것과 계약 가능 선수 모집단이 정확하다는 것은 다릅니다. 전체 모집단의 독립 출처 대조·공식 서비스 연수·미래정보 차단 검증은 미완료입니다.","Finding a call-up in the feed is not the same as reconstructing an accurate eligible population. Independent cross-checks, service years and full look-ahead tests are pending.")}</p>
       <details className="fold"><summary>{tr(lang,"이현중 기록 대조 및 불일치 표본","Lee totals and mismatching samples")}</summary>
         <div className="tscroll"><table className="perf"><thead><tr><th>{tr(lang,"시즌","Season")}</th><th>{tr(lang,"공식 GP / PTS / REB / 3PM / 3PA","Official GP / PTS / REB / 3PM / 3PA")}</th><th>{tr(lang,"재계산","Rebuilt")}</th></tr></thead><tbody>{c.lee_vs_official.map(o => <tr key={o.season+o.type}><td>{o.season} · {o.type}</td><td>{["gp","pts","reb","fg3m","fg3a"].map(k=>o.official?.[k] ?? "—").join(" / ")}</td><td>{["gp","pts","reb","fg3m","fg3a"].map(k=>o.rebuilt?.[k] ?? "—").join(" / ")}</td></tr>)}</tbody></table></div>
         <p className="note">{tr(lang,"불일치 표본의 단위: 경기 / 득점 / 리바운드 / 3점 성공","Mismatch columns: games / points / rebounds / threes made")}</p>
         <div className="tscroll"><table className="perf"><thead><tr><th>ID</th><th>{tr(lang,"시즌","Season")}</th><th>{tr(lang,"공식","Official")}</th><th>{tr(lang,"재계산","Rebuilt")}</th></tr></thead><tbody>{c.random_sample_vs_official.filter(o=>!o.match).map(o => <tr key={o.player_id+o.season}><td>{o.player_id}</td><td>{o.season}</td><td>{o.official?.join(" / ") ?? "—"}</td><td>{o.rebuilt.join(" / ")}</td></tr>)}</tbody></table></div>
       </details>
+      {audit?.external_lee_check && <details className="fold" open>
+        <summary>{tr(lang,"외부 매체 교차 대조: 이현중 첫 6경기","External publisher cross-check: Lee's first six games")}</summary>
+        <p>{audit.external_lee_check.matched_fields}/{audit.external_lee_check.total_fields} {tr(lang,"개 항목 일치","fields match")} · {audit.external_lee_check.checked_on}</p>
+        <div className="tscroll"><table className="perf"><thead><tr><th>{tr(lang,"경기일","Game date")}</th><th>{tr(lang,"항목","Field")}</th><th>G League</th><th>RealGM</th></tr></thead><tbody>{audit.external_lee_check.rows.flatMap(o=>o.differences.map(d=><tr key={o.date+d.field}><td>{o.date}</td><td>{d.field === "ast" ? tr(lang,"어시스트","Assists") : d.field === "reb" ? tr(lang,"리바운드","Rebounds") : d.field}</td><td>{d.official}</td><td>{d.external}</td></tr>))}</tbody></table></div>
+        <p className="note">{tr(lang,"외부 매체와 다른 세 항목을 확인했습니다. 공식 G리그 기록을 유지하며 불일치는 공개합니다. 두 제공자의 원천 데이터 독립성 및 차이 원인은 확인되지 않았습니다.","Three values differ from the external publisher. Official G League figures are retained; discrepancies are disclosed. Upstream independence and causes are unverified.")}</p>
+        <p><a href={audit.external_lee_check.official_source} target="_blank" rel="noreferrer">G League</a> · <a href={audit.external_lee_check.source} target="_blank" rel="noreferrer">RealGM</a></p>
+      </details>}
       <p><a href="./data/audit-report.json" download>{tr(lang,"자체 감사 결과 JSON 다운로드","Download internal audit JSON")}</a> · <a href={audit?.source} target="_blank" rel="noreferrer">{tr(lang,"원본 감사 결과","Original audit evidence")}</a></p>
     </> : <p className="note">{tr(lang,"감사 자료를 불러오지 못했습니다.","Audit data unavailable.")}</p>}
     <p className="note"><a href="https://github.com/raspos/lee_watch/blob/main/docs/model-protocol.md" target="_blank" rel="noreferrer">{tr(lang,"사전 검증 프로토콜","Validation protocol")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/model-report.md" target="_blank" rel="noreferrer">{tr(lang,"연구보고서","Research report")}</a> · <a href="https://github.com/raspos/lee_watch/blob/main/docs/limitations.md" target="_blank" rel="noreferrer">{tr(lang,"알려진 한계","Known limitations")}</a></p>
