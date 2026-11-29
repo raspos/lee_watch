@@ -119,7 +119,7 @@ def _finish_bio(idx, ages):
     return bio, ages, births
 
 
-def build():
+def load_inputs():
     gl = pd.read_parquet(PROC / "gl_games.parquet")
     gl = gl[gl.game_type != "playoffs"].copy()
     gl["WIN"] = (gl.WL == "W").astype(int)
@@ -128,14 +128,34 @@ def build():
     m = pd.read_parquet(PROC / "movement.parquet")
     sp = pd.read_parquet(PROC / "contract_spells.parquet")
     cal = pd.read_parquet(PROC / "calendar.parquet").set_index("season")
-    bio, ages, births = load_bio()
+    return gl, nba, m, sp, cal, load_bio()
+
+
+def build():
+    gl, nba, m, sp, cal, bios = load_inputs()
+    S, priors = compute(gl, nba, m, sp, cal, bios)
+    S.to_parquet(PROC / "snapshots.parquet", index=False)
+    (PROC / "priors.json").write_text(json.dumps(priors, indent=1))
+    print("snapshots", S.shape, "at-risk", S.at_risk.sum(), priors)
+
+
+def compute(gl, nba, m, sp, cal, bios, landmarks=None, outcome_inputs=None, calendar_override=None, quiet=False, priors_override=None):
+    """Snapshot rows. landmarks: optional {season: [Timestamp]} restricting the landmark set
+    (point-in-time audit). outcome_inputs: optional (m, sp, nba, gl) used only for outcomes, so a
+    date-truncated feature build can still be scored on what actually happened later.
+    calendar_override: optional {season: dict(deadline=..., contract_end=...)} for features."""
+    bio, ages, births = bios
     spp = {p: g for p, g in sp.groupby("PLAYER_ID")}
 
     # season-level aggregates for priors and previous-season features
     sea = gl.groupby(["PLAYER_ID", "season"])[COUNT].sum().reset_index()
     pr = sea[sea.season.isin(PRIOR_SEASONS)]
-    mu3, k3 = beta_prior(pr.FG3M, pr.FG3A, 50)
-    muft, kft = beta_prior(pr.FTM, pr.FTA, 30)
+    if priors_override is not None:
+        mu3, k3 = priors_override["fg3"]["mu"], priors_override["fg3"]["k"]
+        muft, kft = priors_override["ft"]["mu"], priors_override["ft"]["k"]
+    else:
+        mu3, k3 = beta_prior(pr.FG3M, pr.FG3A, 50)
+        muft, kft = beta_prior(pr.FTM, pr.FTA, 30)
     priors = dict(fg3=dict(mu=mu3, k=k3), ft=dict(mu=muft, k=kft))
     sea["prev_ts"] = sea.PTS / (2 * (sea.FGA + 0.44 * sea.FTA)).replace(0, np.nan)
     sea["prev_pts36"] = 36 * sea.PTS / sea.MIN.replace(0, np.nan)
@@ -152,11 +172,14 @@ def build():
     gl_seasons = gl.groupby("PLAYER_ID").season.apply(lambda s: sorted(set(s))).to_dict()
 
     # new-contract events (signing by a player not under contract the day before)
-    sig = m[m.event.isin(NEW_CONTRACT_KINDS) & ~m.resign].copy()
+    om, osp, onba, ogl = outcome_inputs if outcome_inputs is not None else (m, sp, nba, gl)
+    ospp = spp if outcome_inputs is None else {p: g for p, g in osp.groupby("PLAYER_ID")}
+    sig = om[om.event.isin(NEW_CONTRACT_KINDS) & ~om.resign].copy()
     sig = sig.sort_values("date")
-    sig["pre"] = [contracted_on(spp, int(p), d - pd.Timedelta(days=1)) for p, d in zip(sig.PLAYER_ID, sig.date)]
+    sig["pre"] = [contracted_on(ospp, int(p), d - pd.Timedelta(days=1)) for p, d in zip(sig.PLAYER_ID, sig.date)]
     sig["new"] = sig["pre"].isna() | sig["pre"].eq("sign_ten_day") & sig.event.ne("sign_ten_day")
-    sig.to_parquet(PROC / "signing_events.parquet", index=False)
+    if outcome_inputs is None and landmarks is None:
+        sig.to_parquet(PROC / "signing_events.parquet", index=False)
     ev_tw = {p: np.sort(g.date.values) for p, g in sig[sig.new & (sig.event == "sign_two_way")].groupby("PLAYER_ID")}
     ev_any = {p: np.sort(g.date.values) for p, g in sig[sig.new].groupby("PLAYER_ID")}
 
@@ -175,6 +198,14 @@ def build():
             # live season: one landmark per day so every game gets a before/after value
             today = pd.Timestamp(os.environ.get("LEE_WATCH_TODAY") or pd.Timestamp.now(tz="America/New_York").date())
             lms = list(pd.date_range(start + pd.Timedelta(days=1), max(today, last_data + pd.Timedelta(days=1)), freq="D"))
+        feat_deadline, feat_end = deadline, contract_end
+        if calendar_override and season in calendar_override:
+            feat_deadline = calendar_override[season].get("deadline", deadline)
+            feat_end = calendar_override[season].get("contract_end", contract_end)
+        if landmarks is not None:
+            lms = [L for L in landmarks.get(season, [])]
+            if not lms:
+                continue
         # league-wide active two-way contracts by date
         tw_sp = sp[sp.kind.str.startswith("sign_two_way") & ~sp.kind.str.contains("converted")]
         csum = g.copy()
@@ -199,11 +230,12 @@ def build():
             n_teams = 30
             agg["open_slots"] = n_teams * REGIME[season]["slots"] - active_tw
             agg["days_since_start"] = (L - start).days
-            agg["days_to_deadline"] = (deadline - L).days
-            agg["days_to_end"] = (contract_end - L).days
+            agg["days_to_deadline"] = (feat_deadline - L).days
+            agg["days_to_end"] = (feat_end - L).days
             agg["contract_status"] = [contracted_on(spp, int(p), L) for p in agg.index]
             out.append(agg.reset_index())
-        print(season, len(out), flush=True)
+        if not quiet:
+            print(season, len(out), flush=True)
     S = pd.concat(out, ignore_index=True)
 
     # derived rates
@@ -271,13 +303,14 @@ def build():
         return pd.Timestamp(a[0]) if len(a) else pd.NaT
     cal2 = cal.copy()
     cal2.loc["2019-20", "nba_last"] = pd.Timestamp("2020-03-11")
+    o_nba_dates = nba_dates if outcome_inputs is None else {p: np.sort(g.GAME_DATE.values) for p, g in onba.groupby("PLAYER_ID")}
     tw_d, any_d, deb_d = [], [], []
     for p, L, season in zip(S.PLAYER_ID, S.landmark, S.season):
         ce = cal2.loc[season, "nba_last"] if season != "2026-27" else pd.Timestamp("2027-04-11")
         dl = cal2.loc[season, "twoway_deadline"] if season != "2026-27" else pd.Timestamp("2027-03-04")
         tw_d.append(first_after(ev_tw.get(p), L, dl))
         any_d.append(first_after(ev_any.get(p), L, ce))
-        deb_d.append(first_after(nba_dates.get(p), L, ce))
+        deb_d.append(first_after(o_nba_dates.get(p), L, ce))
     S["tw_date"] = tw_d; S["any_date"] = any_d; S["nba_game_date"] = deb_d
     for h in (7, 30):
         S[f"tw{h}"] = ((S.tw_date - S.landmark).dt.days < h).astype(int)
@@ -287,7 +320,7 @@ def build():
     S["debutS"] = np.where(S.nba_games_prior == 0, S.nba_game_date.notna().astype(int), np.nan)
     S["playS"] = S.nba_game_date.notna().astype(int)
     # G League exit without contract (for competing risks): no G League game within 21 days after L
-    nxt_gl = {p: np.sort(g.GAME_DATE.values) for p, g in gl.groupby("PLAYER_ID")}
+    nxt_gl = {p: np.sort(g.GAME_DATE.values) for p, g in ogl.groupby("PLAYER_ID")}
     left = []
     for p, L, ad in zip(S.PLAYER_ID, S.landmark, S.any_date):
         a = nxt_gl.get(p)
@@ -297,9 +330,7 @@ def build():
     S["left_gl"] = left
     S["observed"] = (S.season != "2026-27").astype(int)
     S["at_risk"] = S.contract_status.isna().astype(int)
-    S.to_parquet(PROC / "snapshots.parquet", index=False)
-    (PROC / "priors.json").write_text(json.dumps(priors, indent=1))
-    print("snapshots", S.shape, "at-risk", S.at_risk.sum(), priors)
+    return S, priors
 
 
 if __name__ == "__main__":

@@ -27,143 +27,165 @@
   "Non-event check: for the sampled no-event player-seasons, confirm no NBA signing listed in that season's transaction page"
  ],
  "stratum_population": {
-  "no_event_eligible": 2972,
+  "no_event_eligible": 2761,
+  "other_contract_event": 269,
   "two_way_event": 247,
-  "no_event_not_eligible": 235
+  "no_event_not_eligible": 177
  },
  "sample": [
   {
-   "PLAYER_ID": 1626165,
+   "PLAYER_ID": 1626242,
    "season": "2017-18",
-   "name": "Brandon Ashley",
+   "name": "Luis Montero",
    "stratum": "no_event_eligible",
-   "gp": 43
+   "gp": 31
   },
   {
-   "PLAYER_ID": 1628777,
+   "PLAYER_ID": 1628778,
    "season": "2017-18",
-   "name": "Maverick Rowan",
+   "name": "Paul Watson",
    "stratum": "no_event_eligible",
-   "gp": 35
+   "gp": 44
   },
   {
-   "PLAYER_ID": 101187,
+   "PLAYER_ID": 200761,
    "season": "2017-18",
-   "name": "Alan Anderson",
+   "name": "Shawne Williams",
    "stratum": "no_event_not_eligible",
-   "gp": 13
-  },
-  {
-   "PLAYER_ID": 1627777,
-   "season": "2017-18",
-   "name": "Georges Niang",
-   "stratum": "two_way_event",
-   "gp": 26
-  },
-  {
-   "PLAYER_ID": 1627820,
-   "season": "2017-18",
-   "name": "Tyrone Wallace",
-   "stratum": "two_way_event",
-   "gp": 22
-  },
-  {
-   "PLAYER_ID": 1627967,
-   "season": "2018-19",
-   "name": "Adam Woodbury",
-   "stratum": "no_event_eligible",
    "gp": 36
   },
   {
-   "PLAYER_ID": 1629296,
-   "season": "2018-19",
-   "name": "Uche Ofoegbu",
-   "stratum": "no_event_eligible",
-   "gp": 12
+   "PLAYER_ID": 204067,
+   "season": "2017-18",
+   "name": "Jarell Eddie",
+   "stratum": "other_contract_event",
+   "gp": 26
   },
   {
-   "PLAYER_ID": 203112,
-   "season": "2018-19",
-   "name": "Quincy Acy",
-   "stratum": "no_event_not_eligible",
-   "gp": 3
-  },
-  {
-   "PLAYER_ID": 1628500,
-   "season": "2018-19",
-   "name": "Ben Moore",
+   "PLAYER_ID": 1627770,
+   "season": "2017-18",
+   "name": "Kay Felder",
    "stratum": "two_way_event",
    "gp": 3
   },
   {
-   "PLAYER_ID": 1629061,
-   "season": "2018-19",
-   "name": "Deng Adel",
+   "PLAYER_ID": 1628571,
+   "season": "2017-18",
+   "name": "Erik McCree",
    "stratum": "two_way_event",
-   "gp": 24
+   "gp": 11
   },
   {
-   "PLAYER_ID": 1629211,
-   "season": "2019-20",
-   "name": "Darel Poirier",
+   "PLAYER_ID": 1628023,
+   "season": "2018-19",
+   "name": "Julien Lewis",
    "stratum": "no_event_eligible",
    "gp": 5
   },
   {
-   "PLAYER_ID": 1629249,
-   "season": "2019-20",
-   "name": "Noah Allen",
+   "PLAYER_ID": 1629193,
+   "season": "2018-19",
+   "name": "Phillip Carr",
    "stratum": "no_event_eligible",
-   "gp": 39
+   "gp": 22
   },
   {
-   "PLAYER_ID": 1626147,
-   "season": "2019-20",
-   "name": "Justin Anderson",
+   "PLAYER_ID": 202732,
+   "season": "2018-19",
+   "name": "DeAndre Liggins",
    "stratum": "no_event_not_eligible",
-   "gp": 13
+   "gp": 25
   },
   {
-   "PLAYER_ID": 1626260,
-   "season": "2019-20",
-   "name": "Levi Randolph",
+   "PLAYER_ID": 1629150,
+   "season": "2018-19",
+   "name": "Emanuel Terry",
+   "stratum": "other_contract_event",
+   "gp": 26
+  },
+  {
+   "PLAYER_ID": 1628393,
+   "season": "2018-19",
+   "name": "Jawun Evans",
    "stratum": "two_way_event",
-   "gp": 37
-  },
-  {
-   "PLAYER_ID": 1629034,
-   "season": "2019-20",
-   "name": "Ray Spalding",
-   "stratum": "two_way_event",
-   "gp": 18
-  },
-  {
-   "PLAYER_ID": 1628656,
-   "season": "2020-21",
-   "name": "Billy Garrett",
-   "stratum": "no_event_eligible",
    "gp": 10
   },
   {
-   "PLAYER_ID": 1629745,
-   "season": "2020-21",
-   "name": "Tariq Owens",
+   "PLAYER_ID": 1628443,
+   "season": "2018-19",
+   "name": "Kadeem Allen",
+   "stratum": "two_way_event",
+   "gp": 24
+  },
+  {
+   "PLAYER_ID": 1629794,
+   "season": "2019-20",
+   "name": "Jahmal McMurray",
    "stratum": "no_event_eligible",
-   "gp": 9
+   "gp": 21
+  },
+  {
+   "PLAYER_ID": 1629911,
+   "season": "2019-20",
+   "name": "D.J. Johnson",
+   "stratum": "no_event_eligible",
+   "gp": 23
   },
   {
    "PLAYER_ID": 101127,
-   "season": "2020-21",
+   "season": "2019-20",
    "name": "Jarrett Jack",
    "stratum": "no_event_not_eligible",
+   "gp": 23
+  },
+  {
+   "PLAYER_ID": 1629743,
+   "season": "2019-20",
+   "name": "Donta Hall",
+   "stratum": "other_contract_event",
+   "gp": 35
+  },
+  {
+   "PLAYER_ID": 1628778,
+   "season": "2019-20",
+   "name": "Paul Watson",
+   "stratum": "two_way_event",
    "gp": 12
   },
   {
-   "PLAYER_ID": 1626253,
-   "season": "2020-21",
-   "name": "Axel Toupane",
+   "PLAYER_ID": 1629719,
+   "season": "2019-20",
+   "name": "Devontae Cacok",
    "stratum": "two_way_event",
-   "gp": 8
+   "gp": 10
+  },
+  {
+   "PLAYER_ID": 1627395,
+   "season": "2020-21",
+   "name": "Julian Washburn",
+   "stratum": "no_event_eligible",
+   "gp": 12
+  },
+  {
+   "PLAYER_ID": 1628397,
+   "season": "2020-21",
+   "name": "Ivan Rabb",
+   "stratum": "no_event_eligible",
+   "gp": 12
+  },
+  {
+   "PLAYER_ID": 1627746,
+   "season": "2020-21",
+   "name": "Skal Labissiere",
+   "stratum": "no_event_not_eligible",
+   "gp": 7
+  },
+  {
+   "PLAYER_ID": 1629606,
+   "season": "2020-21",
+   "name": "Robert Franks",
+   "stratum": "other_contract_event",
+   "gp": 11
   },
   {
    "PLAYER_ID": 1628383,
@@ -173,67 +195,88 @@
    "gp": 2
   },
   {
-   "PLAYER_ID": 1627967,
-   "season": "2021-22",
-   "name": "Adam Woodbury",
-   "stratum": "no_event_eligible",
-   "gp": 40
-  },
-  {
-   "PLAYER_ID": 1630286,
-   "season": "2021-22",
-   "name": "Trevon Scott",
-   "stratum": "no_event_eligible",
-   "gp": 9
-  },
-  {
-   "PLAYER_ID": 1627885,
-   "season": "2021-22",
-   "name": "Shaquille Harrison",
-   "stratum": "no_event_not_eligible",
-   "gp": 7
-  },
-  {
-   "PLAYER_ID": 1628982,
-   "season": "2021-22",
-   "name": "Melvin Frazier Jr.",
+   "PLAYER_ID": 1629663,
+   "season": "2020-21",
+   "name": "Louis King",
    "stratum": "two_way_event",
-   "gp": 49
+   "gp": 13
   },
   {
-   "PLAYER_ID": 1629875,
+   "PLAYER_ID": 1627215,
    "season": "2021-22",
-   "name": "Xavier Moon",
+   "name": "Walt Lemon Jr.",
+   "stratum": "no_event_eligible",
+   "gp": 31
+  },
+  {
+   "PLAYER_ID": 1629872,
+   "season": "2021-22",
+   "name": "Wayne Blackshear",
+   "stratum": "no_event_eligible",
+   "gp": 8
+  },
+  {
+   "PLAYER_ID": 201975,
+   "season": "2021-22",
+   "name": "Jodie Meeks",
+   "stratum": "no_event_not_eligible",
+   "gp": 18
+  },
+  {
+   "PLAYER_ID": 1626169,
+   "season": "2021-22",
+   "name": "Stanley Johnson",
+   "stratum": "other_contract_event",
+   "gp": 3
+  },
+  {
+   "PLAYER_ID": 1630207,
+   "season": "2021-22",
+   "name": "Nate Hinton",
    "stratum": "two_way_event",
    "gp": 14
   },
   {
-   "PLAYER_ID": 1628539,
-   "season": "2022-23",
-   "name": "Mychal Mulder",
-   "stratum": "no_event_eligible",
-   "gp": 47
-  },
-  {
-   "PLAYER_ID": 1630238,
-   "season": "2022-23",
-   "name": "Malik Fitts",
-   "stratum": "no_event_eligible",
+   "PLAYER_ID": 1630346,
+   "season": "2021-22",
+   "name": "Matt Ryan",
+   "stratum": "two_way_event",
    "gp": 28
   },
   {
-   "PLAYER_ID": 1626184,
+   "PLAYER_ID": 1630607,
    "season": "2022-23",
-   "name": "Chasson Randle",
-   "stratum": "no_event_not_eligible",
-   "gp": 40
+   "name": "Chris Smith",
+   "stratum": "no_event_eligible",
+   "gp": 1
   },
   {
-   "PLAYER_ID": 1630637,
+   "PLAYER_ID": 1631242,
    "season": "2022-23",
-   "name": "Carlik Jones",
+   "name": "Kellan Grady",
+   "stratum": "no_event_eligible",
+   "gp": 42
+  },
+  {
+   "PLAYER_ID": 203460,
+   "season": "2022-23",
+   "name": "Andre Roberson",
+   "stratum": "no_event_not_eligible",
+   "gp": 14
+  },
+  {
+   "PLAYER_ID": 1631123,
+   "season": "2022-23",
+   "name": "Jamaree Bouyea",
+   "stratum": "other_contract_event",
+   "gp": 29
+  },
+  {
+   "PLAYER_ID": 1629653,
+   "season": "2022-23",
+   "name": "Devon Dotson",
    "stratum": "two_way_event",
-   "gp": 10
+   "gp": 40
   },
   {
    "PLAYER_ID": 1630696,
@@ -243,109 +286,131 @@
    "gp": 11
   },
   {
-   "PLAYER_ID": 1629610,
+   "PLAYER_ID": 1629873,
    "season": "2023-24",
-   "name": "DaQuan Jeffries",
+   "name": "Jaysean Paige",
    "stratum": "no_event_eligible",
-   "gp": 12
+   "gp": 28
   },
   {
-   "PLAYER_ID": 1630612,
+   "PLAYER_ID": 1630575,
    "season": "2023-24",
-   "name": "Ruben Nembhard Jr.",
+   "name": "Scottie Lewis",
    "stratum": "no_event_eligible",
-   "gp": 3
+   "gp": 18
   },
   {
-   "PLAYER_ID": 203145,
+   "PLAYER_ID": 1629308,
    "season": "2023-24",
-   "name": "Kent Bazemore",
+   "name": "Juan Toscano-Anderson",
    "stratum": "no_event_not_eligible",
-   "gp": 22
+   "gp": 17
   },
   {
-   "PLAYER_ID": 1630554,
+   "PLAYER_ID": 1630186,
    "season": "2023-24",
-   "name": "Jason Preston",
+   "name": "Jahmi'us Ramsey",
+   "stratum": "other_contract_event",
+   "gp": 30
+  },
+  {
+   "PLAYER_ID": 1629716,
+   "season": "2023-24",
+   "name": "Marques Bolden",
    "stratum": "two_way_event",
-   "gp": 15
+   "gp": 31
   },
   {
-   "PLAYER_ID": 1631254,
+   "PLAYER_ID": 1630929,
    "season": "2023-24",
-   "name": "Kenneth Lofton Jr.",
+   "name": "Henri Drell",
+   "stratum": "two_way_event",
+   "gp": 10
+  },
+  {
+   "PLAYER_ID": 1631257,
+   "season": "2024-25",
+   "name": "Jermaine Samuels Jr.",
+   "stratum": "no_event_eligible",
+   "gp": 48
+  },
+  {
+   "PLAYER_ID": 1642622,
+   "season": "2024-25",
+   "name": "Quinn Slazinski",
+   "stratum": "no_event_eligible",
+   "gp": 4
+  },
+  {
+   "PLAYER_ID": 1629052,
+   "season": "2024-25",
+   "name": "Oshae Brissett",
+   "stratum": "no_event_not_eligible",
+   "gp": 11
+  },
+  {
+   "PLAYER_ID": 1629013,
+   "season": "2024-25",
+   "name": "Landry Shamet",
+   "stratum": "other_contract_event",
+   "gp": 2
+  },
+  {
+   "PLAYER_ID": 1630639,
+   "season": "2024-25",
+   "name": "A.J. Lawson",
+   "stratum": "two_way_event",
+   "gp": 9
+  },
+  {
+   "PLAYER_ID": 1630692,
+   "season": "2024-25",
+   "name": "Jordan Goodwin",
    "stratum": "two_way_event",
    "gp": 13
   },
   {
-   "PLAYER_ID": 1630312,
-   "season": "2024-25",
-   "name": "Robert Baker",
+   "PLAYER_ID": 1642930,
+   "season": "2025-26",
+   "name": "R.J. Davis",
    "stratum": "no_event_eligible",
-   "gp": 32
+   "gp": 48
   },
   {
-   "PLAYER_ID": 1630654,
-   "season": "2024-25",
-   "name": "Armando Bacot",
+   "PLAYER_ID": 1643314,
+   "season": "2025-26",
+   "name": "Ray Harrison",
    "stratum": "no_event_eligible",
-   "gp": 49
+   "gp": 9
   },
   {
-   "PLAYER_ID": 1628990,
-   "season": "2024-25",
-   "name": "Chandler Hutchison",
+   "PLAYER_ID": 1630531,
+   "season": "2025-26",
+   "name": "Jaden Springer",
    "stratum": "no_event_not_eligible",
-   "gp": 4
+   "gp": 31
   },
   {
-   "PLAYER_ID": 1630623,
-   "season": "2024-25",
-   "name": "Tyson Etienne",
+   "PLAYER_ID": 1643016,
+   "season": "2025-26",
+   "name": "Bez Mbeng",
+   "stratum": "other_contract_event",
+   "gp": 39
+  },
+  {
+   "PLAYER_ID": 1641778,
+   "season": "2025-26",
+   "name": "Leaky Black",
    "stratum": "two_way_event",
-   "gp": 38
+   "gp": 35
   },
   {
-   "PLAYER_ID": 1631321,
-   "season": "2024-25",
-   "name": "Sidy Cissoko",
+   "PLAYER_ID": 1642490,
+   "season": "2025-26",
+   "name": "Josh Oduro",
    "stratum": "two_way_event",
-   "gp": 11
-  },
-  {
-   "PLAYER_ID": 1641745,
-   "season": "2025-26",
-   "name": "Adam Flagler",
-   "stratum": "no_event_eligible",
-   "gp": 15
-  },
-  {
-   "PLAYER_ID": 1643241,
-   "season": "2025-26",
-   "name": "Davonte Gaines",
-   "stratum": "no_event_eligible",
-   "gp": 2
-  },
-  {
-   "PLAYER_ID": 1630165,
-   "season": "2025-26",
-   "name": "Killian Hayes",
-   "stratum": "no_event_not_eligible",
-   "gp": 28
-  },
-  {
-   "PLAYER_ID": 1631132,
-   "season": "2025-26",
-   "name": "Christian Koloko",
-   "stratum": "two_way_event",
-   "gp": 2
-  },
-  {
-   "PLAYER_ID": 1631166,
-   "season": "2025-26",
-   "name": "Drew Timme",
-   "stratum": "two_way_event",
-   "gp": 4
+   "gp": 35
   }
- ]
+ ],
+ "revision": "r2 2026-11-29: r1 mis-read the contract-event column (pandas .any method), leaving the other_contract_event stratum empty. Fixed before any external page was opened."
 }
