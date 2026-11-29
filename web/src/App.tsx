@@ -22,8 +22,21 @@ export default function App() {
   const ph = (id: string) => photos?.items.find((p) => p.id === id || p.id.includes(id));
   const nat = photos?.items.filter((p) => p.era === "national") || [];
   const [hash, setHash] = useState(() => location.hash);
-  useEffect(() => { const f = () => { setHash(location.hash); if (location.hash.startsWith("#lab")) window.scrollTo({ top: 0 }); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => { const f = () => { setHash(location.hash); if (location.hash.startsWith("#lab") || location.hash.startsWith("#more")) window.scrollTo({ top: 0 }); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   const lab = hash.startsWith("#lab") ? (hash.split("/")[1] || "audit") : null;
+  const more = hash.startsWith("#more") ? (hash.split("/")[1] || "road") : null;
+  if (more) return (
+    <LangCtx.Provider value={{ lang, setLang }}>
+      <TopBar />
+      <main>
+        <MoreNav active={more} page />
+        {more === "road" && <LongRoad profile={profile} photos={photos} />}
+        {more === "formula" && <Formula report={report} photo={nat[3]} />}
+        {more === "method" && <Method report={report} latest={latest} photos={photos} />}
+      </main>
+      <Footer latest={latest} />
+    </LangCtx.Provider>
+  );
   if (lab) return (
     <LangCtx.Provider value={{ lang, setLang }}>
       <TopBar />
@@ -44,12 +57,34 @@ export default function App() {
         <WhoMadeIt comps={comps} photo={nat[9]} />
         <CallupBoard board={board} />
         <OpenDoors rosters={rosters} />
-        <LongRoad profile={profile} photos={photos} />
-        <Formula report={report} photo={nat[3]} />
-        <Method report={report} latest={latest} photos={photos} />
+        <MoreNav />
       </main>
       <Footer latest={latest} />
     </LangCtx.Provider>
+  );
+}
+
+/* ------------------------------------------------------------------ categories below the main page */
+const MORE = [
+  { key: "road", href: "#more/road", k: "THE LONG ROAD", ko: "이현중의 농구 인생", en: "The long road", d_ko: "용인에서 데이비슨, 호주·일본을 거쳐 G리그까지", d_en: "From Yongin to Davidson, Australia, Japan and the G League" },
+  { key: "formula", href: "#more/formula", k: "THE FORMULA", ko: "NBA의 선택 공식", en: "Who the NBA picks", d_ko: "어떤 G리그 선수가 실제로 계약했나", d_en: "Which G League players actually signed" },
+  { key: "lab", href: "#lab/audit", k: "DATA LAB", ko: "데이터 검증센터", en: "Data lab", d_ko: "데이터 검증·확률 계산 과정·시뮬레이터", d_en: "Data audit, how the number is computed, simulator" },
+  { key: "method", href: "#more/method", k: "METHOD", ko: "방법론과 데이터", en: "Method & data", d_ko: "모형·출처·한계", d_en: "Model, sources, limitations" },
+];
+
+function MoreNav({ active, page }: { active?: string; page?: boolean }) {
+  const lang = useLang();
+  if (page) return (
+    <div className="more-bar"><div className="wrap">
+      <a href="#top" onClick={() => (location.hash = "")}>← {tr(lang, "메인으로", "Back to main")}</a>
+      <nav>{MORE.map((m) => <a key={m.key} href={m.href} aria-current={active === m.key ? "page" : undefined}>{lang === "ko" ? m.ko : m.en}</a>)}</nav>
+    </div></div>
+  );
+  return (
+    <section className="sec light" id="more"><div className="wrap">
+      <h2 className="sec-title"><span>MORE</span>{tr(lang, "더 보기", "More")}</h2>
+      <div className="more-cards">{MORE.map((m) => <a key={m.key} className="more-card" href={m.href}><span>{m.k}</span><b>{lang === "ko" ? m.ko : m.en}</b><em>{lang === "ko" ? m.d_ko : m.d_en}</em></a>)}</div>
+    </div></section>
   );
 }
 
@@ -66,7 +101,7 @@ function TopBar() {
         <a href="#board">{tr(lang, "후보 순위", "Board")}</a>
         <a href="#doors">{tr(lang, "계약시장", "Market")}</a>
         <a href="#lab/audit">DATA LAB</a>
-        <a href="#method">{tr(lang, "방법론", "Method")}</a>
+        <a href="#more/road">{tr(lang, "더 보기", "More")}</a>
       </nav>
       <div className="lang">
         <button aria-pressed={lang === "ko"} onClick={() => setLang("ko")}>KO</button>
