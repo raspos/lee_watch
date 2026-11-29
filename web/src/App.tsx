@@ -455,7 +455,7 @@ function CallupBoard({ board }: { board: Board | null }) {
               <span className="rank">{ranked.indexOf(p) + 1}</span>
               <span className="who"><Face id={p.id} name={p.name} size={40} /><span><b>{p.name}</b><small>{p.team} · {p.pos || "—"} · {p.gp}{tr(lang, "경기", "g")}</small></span></span>
               <span className="hide-s">{num(p.age, 1)}</span>
-              <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted">{tr(lang, "자격 밖", "n/a")}</small>}</span>
+              <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted" title={tr(lang, "NBA 출전 시즌이 4시즌 이상이라 투웨이 계약 대상이 아닙니다", "4+ NBA seasons: not eligible for a two-way contract")}>{tr(lang, "투웨이 대상 아님", "Not eligible")}</small>}</span>
               <span className="pv strong">{pct(p.anyS, 1)}</span>
               <span className={`hide-s ${p.d_any == null ? "" : p.d_any >= 0 ? "up" : "down"}`}>{pp(p.d_any)}</span>
             </div>
