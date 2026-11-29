@@ -568,11 +568,6 @@ function LongRoad({ profile, photos }: { profile: Profile | null; photos: Photos
             );
           })}
         </ol>
-        <div className="gallery">
-          {nat.filter((p) => !used.has(p.id)).slice(0, 6).map((p) => (
-            <figure key={p.id}><PhotoImg p={p} sizes="(max-width: 700px) 50vw, 300px" /><PhotoCredit p={p} lang={lang} /></figure>
-          ))}
-        </div>
       </div>
     </section>
   );
