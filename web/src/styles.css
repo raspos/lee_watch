@@ -457,3 +457,4 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
   .hero:has(.hero-photo.cover) .h1-ko { font-size: 5vw; }
   .hero:has(.hero-photo.cover) .sb-meta { font-size: 12px; }
 }
+.visitors { margin-left: 6px; padding-left: 8px; border-left: 1px solid #444; white-space: nowrap; font-variant-numeric: tabular-nums; }
