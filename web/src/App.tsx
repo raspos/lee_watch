@@ -194,7 +194,9 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
         { name: tr(lang, "투웨이 계약", "Two-way"), type: "line", data: h.map((x) => x.twS), color: C.tw, lineStyle: { width: 2.5 }, symbol: "circle", symbolSize: (_: any, p: any) => (gameDates.has(dates[p.dataIndex - 1] || "") ? 8 : 0), showSymbol: true,
           endLabel: { show: true, formatter: tr(lang, "투웨이", "Two-way"), color: C.ink, fontWeight: 600 },
           markLine: { symbol: "none", silent: true, lineStyle: { color: C.muted, type: "dashed" }, label: { color: C.ink2, fontSize: 11, formatter: "{b}" },
-            data: prob.events.filter((e) => dates.includes(e.date.slice(0, 10))).slice(0, 3).map((e) => ({ xAxis: e.date.slice(0, 10), name: lang === "ko" ? e.ko : e.en })) } },
+            data: Object.entries(prob.events.filter((e) => dates.includes(e.date.slice(0, 10))).reduce((m: Record<string, string[]>, e) => {
+              const d = e.date.slice(0, 10); (m[d] = m[d] || []).push(lang === "ko" ? e.ko : e.en); return m; }, {}))
+              .slice(0, 3).map(([d, names]) => ({ xAxis: d, name: names.join(" · ") })) } },
         { name: tr(lang, "NBA 계약", "NBA contract"), type: "line", data: h.map((x) => x.anyS), color: C.any, lineStyle: { width: 2 }, symbol: "none",
           endLabel: { show: true, formatter: tr(lang, "NBA 계약", "NBA deal"), color: C.ink, fontWeight: 600 } },
       ],
