@@ -185,6 +185,19 @@ def main():
         f = v11["targets"]["twS"]["review_flags"]
         model_notes.append(dict(ko="사전 등록 기준으로 '승격 검토 대상'인 후보: " + (", ".join(k for k, v in f.items() if v["review_candidate"]) or "없음") + ". 운영 모형은 v1.0 그대로입니다.",
                                 en="Candidates meeting the registered review rule: " + (", ".join(k for k, v in f.items() if v["review_candidate"]) or "none") + ". Production stays v1.0."))
+    if v11:
+        t, a = v11["targets"]["twS"], v11["targets"]["anyS"]
+        def cb(T, c):
+            return T["common"][c]["dev_mean"]["brier"]
+        d_tw = (cb(t, "C3") - cb(t, "C0")) / cb(t, "C0"); d_any = (cb(a, "C3") - cb(a, "C0")) / cb(a, "C0")
+        model_notes.append(dict(
+            ko=f"미래 정보를 지운 모형(C3)은 같은 관측에서 Brier가 투웨이 {100*d_tw:+.1f}%, NBA 계약 {100*d_any:+.1f}% 나빴습니다(보정 기울기는 1.0에 더 가까움). v1.0 백테스트 성능에는 그만큼의 사후 정보 이점이 들어 있습니다.",
+            en=f"With look-ahead removed (C3), Brier on common rows is {100*d_tw:+.1f}% (two-way) and {100*d_any:+.1f}% (any contract) worse, with calibration slope closer to 1: v1.0 backtests carry that much hindsight benefit."))
+    sens = load("docs/sensitivity-results.json")
+    if sens:
+        ps = [r["p"] for r in sens["rows"]]
+        model_notes.append(dict(ko=f"이현중 투웨이 확률은 가정에 따라 {100*min(ps):.1f}%~{100*max(ps):.1f}% 사이에서 움직입니다(공개값 {100*sens['published']:.1f}%).",
+                                en=f"Lee's two-way probability ranges {100*min(ps):.1f}%–{100*max(ps):.1f}% across scenarios (published {100*sens['published']:.1f}%)."))
     out = dict(generated_at=datetime.now(timezone.utc).isoformat(), tiles=tiles, sections=sections, corrections=corrections, model_notes=model_notes,
                sources=["docs/independent-audit-results.json", "docs/external-bbref-results.json", "docs/external-bbref-gleague-results.json",
                         "data/validation/realgm_lee_recheck.json", "docs/pit-ab-results.json", "docs/v11-results.json"])

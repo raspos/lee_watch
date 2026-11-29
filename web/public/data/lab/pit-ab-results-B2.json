@@ -1,0 +1,546 @@
+{
+ "generated_at": "2026-11-29T04:04:45.979132+00:00",
+ "status": "diagnostic",
+ "definition": "Point-in-time A/B audit (DATA LAB §5).\n\nA = v1.0 snapshot row (all history available when the feature was computed).\nB = the same row recomputed after physically deleting every record dated after the landmark:\n    movement rows dated > L, NBA games dated >= L and G League games dated >= L are removed,\n    then contract spells, open two-way slots, cohort membership and every model input are rebuilt.\n    Calendar inputs use only what was published before the season:\n      * two-way deadline: CBA rule seasons unchanged; 2020-21..2022-23 had no midseason deadline\n        (NBA Board of Governors 2021-22 roster rules; carried over from 2020-21), so B uses the\n        scheduled end of the NBA regular season (B1). B2 = 2017-CBA Jan 15 rule, reported as an\n        alternative only.\n      * 2019-20 contract end: A uses the COVID suspension date (2020-03-11, not knowable earlier);\n        B uses the scheduled regular-season end, 2020-04-15.\n    Outcomes (what happened after L) are always built from the full record: allowed by protocol.\n    Empirical-Bayes priors are frozen v1.0 constants in both (they come from 2017-18..2020-21,\n    seasons that are never test seasons; reported separately).",
+ "seasons": [
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26"
+ ],
+ "n_landmarks": 161,
+ "n_player_landmarks_A": 73358,
+ "n_player_landmarks_B": 73358,
+ "rows_only_in_A": 0,
+ "rows_only_in_B": 0,
+ "cohort": {
+  "tw": {
+   "A": 36638,
+   "B": 29311,
+   "both": 28855,
+   "only_A": 7783,
+   "only_B": 456,
+   "distinct_players_changed": 745
+  },
+  "any": {
+   "A": 52730,
+   "B": 54297,
+   "both": 52730,
+   "only_A": 0,
+   "only_B": 1567,
+   "distinct_players_changed": 189
+  },
+  "debut": {
+   "A": 38142,
+   "B": 38214,
+   "both": 38142,
+   "only_A": 0,
+   "only_B": 72,
+   "distinct_players_changed": 9
+  }
+ },
+ "at_risk_flips": {
+  "n": 1567,
+  "by_reason": {
+   "extended_by_later_nba_games": 1158,
+   "other:next_signing": 357,
+   "implicit_spell_until_later_nba_game": 40,
+   "orphan_waive_backfill": 12
+  },
+  "by_season": {
+   "2017-18": 119,
+   "2018-19": 138,
+   "2019-20": 146,
+   "2020-21": 23,
+   "2021-22": 637,
+   "2022-23": 123,
+   "2023-24": 166,
+   "2024-25": 84,
+   "2025-26": 131
+  }
+ },
+ "features": {
+  "GP": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "MIN": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "mpg": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "pts36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "reb36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "oreb36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "dreb36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "ast36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "stl36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "blk36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "tov36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "pf36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "fg3a36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "fta36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "plus_minus36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "fg3_eb": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "ft_eb": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "ts": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "efg": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "usg": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "orb_pct": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "drb_pct": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "ast_pct": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "ast_to": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "fg3_rate": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "pts_sd": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "win_pct": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "l5_pts36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "l5_ts": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "l5_mpg": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "trend_pts36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "trend_ts": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "trend_mpg": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "days_since_last_game": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "age": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "height_in": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "weight_lb": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "draft_pick": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "drafted": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "intl": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "prev_ts": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "prev_pts36": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "has_prev_gl": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "nba_games_prior": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "nba_seasons_prior": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "gl_seasons_prior": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "open_slots": {
+   "rows_differ": 66163,
+   "share": 0.9019193543989749,
+   "max_abs": 6.0,
+   "seasons": [
+    "2017-18",
+    "2018-19",
+    "2019-20",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ]
+  },
+  "days_since_start": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "days_to_deadline": {
+   "rows_differ": 20046,
+   "share": 0.2732626298426893,
+   "max_abs": 118.0,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23"
+   ]
+  },
+  "days_to_end": {
+   "rows_differ": 7204,
+   "share": 0.09820333160664141,
+   "max_abs": 35.0,
+   "seasons": [
+    "2019-20"
+   ]
+  },
+  "slots3": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "covid_hardship": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  },
+  "bubble": {
+   "rows_differ": 0,
+   "share": 0.0,
+   "max_abs": 0.0,
+   "seasons": []
+  }
+ },
+ "features_identical": [
+  "GP",
+  "MIN",
+  "mpg",
+  "pts36",
+  "reb36",
+  "oreb36",
+  "dreb36",
+  "ast36",
+  "stl36",
+  "blk36",
+  "tov36",
+  "pf36",
+  "fg3a36",
+  "fta36",
+  "plus_minus36",
+  "fg3_eb",
+  "ft_eb",
+  "ts",
+  "efg",
+  "usg",
+  "orb_pct",
+  "drb_pct",
+  "ast_pct",
+  "ast_to",
+  "fg3_rate",
+  "pts_sd",
+  "win_pct",
+  "l5_pts36",
+  "l5_ts",
+  "l5_mpg",
+  "trend_pts36",
+  "trend_ts",
+  "trend_mpg",
+  "days_since_last_game",
+  "age",
+  "height_in",
+  "weight_lb",
+  "draft_pick",
+  "drafted",
+  "intl",
+  "prev_ts",
+  "prev_pts36",
+  "has_prev_gl",
+  "nba_games_prior",
+  "nba_seasons_prior",
+  "gl_seasons_prior",
+  "days_since_start",
+  "slots3",
+  "covid_hardship",
+  "bubble"
+ ],
+ "production_probability_change": {
+  "twS": {
+   "rows_scored_in_both": 28855,
+   "rows_changed_gt_0_1pp": 12689,
+   "mean_abs_pp": 0.4477358933188718,
+   "max_abs_pp": 10.300815447288814,
+   "p99_abs_pp": 6.01305595362412
+  },
+  "anyS": {
+   "rows_scored_in_both": 52730,
+   "rows_changed_gt_0_1pp": 25033,
+   "mean_abs_pp": 1.2773739033795397,
+   "max_abs_pp": 16.909341671334033,
+   "p99_abs_pp": 12.361232253428438
+  },
+  "debutS": {
+   "rows_scored_in_both": 38142,
+   "rows_changed_gt_0_1pp": 15838,
+   "mean_abs_pp": 0.36002819227476274,
+   "max_abs_pp": 12.813166876948346,
+   "p99_abs_pp": 4.648295216926903
+  },
+  "tw30": {
+   "rows_scored_in_both": 28855,
+   "rows_changed_gt_0_1pp": 9571,
+   "mean_abs_pp": 0.40001705806740706,
+   "max_abs_pp": 24.373003226135264,
+   "p99_abs_pp": 6.793778259950013
+  },
+  "any30": {
+   "rows_scored_in_both": 52730,
+   "rows_changed_gt_0_1pp": 27456,
+   "mean_abs_pp": 0.6105858567792461,
+   "max_abs_pp": 15.919010846744813,
+   "p99_abs_pp": 6.361861267370932
+  }
+ },
+ "lee_rows": 5,
+ "lee_rows_status_diff": 0,
+ "open_slots": {
+  "landmarks_differ": 144,
+  "mean_diff": -0.7391304347826086,
+  "min": -6,
+  "max": 5,
+  "by_season": {
+   "2017-18": {
+    "mean": -2.3,
+    "min": -3,
+    "max": -1
+   },
+   "2018-19": {
+    "mean": 2.25,
+    "min": 1,
+    "max": 5
+   },
+   "2019-20": {
+    "mean": 2.53,
+    "min": 2,
+    "max": 4
+   },
+   "2020-21": {
+    "mean": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "2021-22": {
+    "mean": -3.24,
+    "min": -4,
+    "max": -2
+   },
+   "2022-23": {
+    "mean": 2.15,
+    "min": 2,
+    "max": 3
+   },
+   "2023-24": {
+    "mean": -3.2,
+    "min": -6,
+    "max": 0
+   },
+   "2024-25": {
+    "mean": -0.55,
+    "min": -2,
+    "max": 1
+   },
+   "2025-26": {
+    "mean": -3.05,
+    "min": -4,
+    "max": -2
+   }
+  }
+ }
+}
