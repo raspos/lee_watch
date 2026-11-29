@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T02:13:16.215783+00:00",
+ "generated_at": "2026-11-29T02:52:32.864383+00:00",
  "independence": "internal: same upstream (NBA G League stats); code independent of pipeline.*",
  "season_totals_census": [
   {
@@ -3944,7 +3944,7 @@
  },
  "callups": {
   "parsed_rows": 673,
-  "with_date": 410,
+  "with_date": 673,
   "by_season": {
    "2017-18": 60,
    "2018-19": 55,
@@ -3957,7 +3957,7 @@
    "2025-26": 88,
    "2026-27": 11
   },
-  "found_in_movement_within_3_days": 0.9902439024390244,
+  "found_in_movement_within_3_days": 0.974739970282318,
   "not_found": [
    {
     "season": "2025-26",
@@ -3970,16 +3970,107 @@
     "date": "Mar. 15, 2026"
    },
    {
+    "season": "2017-18",
+    "name": "Nigel Hayes",
+    "date": "March 31, 2018"
+   },
+   {
+    "season": "2017-18",
+    "name": "Nigel Hayes",
+    "date": "March 6, 2018"
+   },
+   {
+    "season": "2017-18",
+    "name": "Walter Lemon Jr.",
+    "date": "February 21, 2018"
+   },
+   {
+    "season": "2017-18",
+    "name": "Nigel Hayes",
+    "date": "January 19, 2018"
+   },
+   {
     "season": "2019-20",
     "name": "Devontae Cacock",
     "date": "Dec. 11, 2019"
    },
    {
+    "season": "2020-21",
+    "name": "Cam Reynolds",
+    "date": "March 26, 2021"
+   },
+   {
+    "season": "2020-21",
+    "name": "Cam Reynolds",
+    "date": "May 14, 2021"
+   },
+   {
     "season": "2021-22",
     "name": "Alfonso McKinnie",
     "date": "Dec. 10, 2021"
+   },
+   {
+    "season": "2018-19",
+    "name": "Dusty Hannahs",
+    "date": "March 30, 2018"
+   },
+   {
+    "season": "2018-19",
+    "name": "Walter Lemon Jr.",
+    "date": "March 29, 2019"
+   },
+   {
+    "season": "2018-19",
+    "name": "Tajere McCall",
+    "date": "February 26, 2019"
+   },
+   {
+    "season": "2018-19",
+    "name": "Emmanuel Terry",
+    "date": "February 20, 2019"
+   },
+   {
+    "season": "2018-19",
+    "name": "Emmanuel Terry",
+    "date": "January 27, 2019"
+   },
+   {
+    "season": "2018-19",
+    "name": "Juwan Evans",
+    "date": "December 7, 2018"
+   },
+   {
+    "season": "2022-23",
+    "name": "Jeenathan Williams",
+    "date": "April 1, 2023"
    }
   ]
+ },
+ "status_day_before_callup": {
+  "v1_rules": {
+   "callups_parsed": 673,
+   "callups_with_id": 659,
+   "excluded_ten_day_chains": 70,
+   "unsigned_day_before": 0.8421052631578947,
+   "n": 589,
+   "by_type": {
+    "standard": 0.7156,
+    "ten_day": 0.9595,
+    "two_way": 0.7768
+   }
+  },
+  "capped": {
+   "callups_parsed": 673,
+   "callups_with_id": 659,
+   "excluded_ten_day_chains": 19,
+   "unsigned_day_before": 0.9296875,
+   "n": 640,
+   "by_type": {
+    "standard": 0.8807,
+    "ten_day": 0.9933,
+    "two_way": 0.8712
+   }
+  }
  },
  "homonyms": [
   {
@@ -4490,5 +4581,5 @@
    "FTA": "1"
   }
  ],
- "runtime_s": 214.6
+ "runtime_s": 111.4
 }
