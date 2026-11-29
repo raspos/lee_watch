@@ -433,3 +433,27 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
   .hero:has(.hero-photo.cover) .scoreboard { background: transparent; backdrop-filter: none; border: 0; box-shadow: none; padding: 0; }
   .hero:has(.hero-photo.cover) .sb-sub { border-top-color: rgba(255,255,255,.18); }
 }
+/* hero v3: padding grows with the screen, content keeps its own width */
+@media (min-width: 761px) {
+  .hero:has(.hero-photo.cover) .hero-copy { max-width: none; width: auto; box-sizing: border-box; }
+  .hero:has(.hero-photo.cover) .hero-copy > * { max-width: 640px; }
+  .hero:has(.hero-photo.cover) .scoreboard { width: min(100%, 640px); }
+}
+.h1-ko, .h1-en, .tagline { word-break: keep-all; }
+.h1-ko { white-space: nowrap; }
+.sb-meta span, .sb-sub span { word-break: keep-all; }
+@media (min-width: 761px) {
+  .hero:has(.hero-photo.cover) .hero-copy { padding-left: clamp(24px, 5vw, 96px); }
+  .hero:has(.hero-photo.cover) .hero-copy > * { max-width: min(640px, 40vw); }
+  .hero:has(.hero-photo.cover) .scoreboard { width: min(640px, 40vw); }
+  .hero:has(.hero-photo.cover) .h1-ko { font-size: clamp(44px, 5.4vw, 96px); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero:has(.hero-photo.cover) .hero-copy > *, .hero:has(.hero-photo.cover) .scoreboard { max-width: 52vw; width: 52vw; }
+}
+@media (min-width: 761px) { .hero:has(.hero-photo.cover) .sb-number { font-size: clamp(72px, 8.5vw, 150px); } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero:has(.hero-photo.cover) .hero-copy > *, .hero:has(.hero-photo.cover) .scoreboard { max-width: 44vw; width: 44vw; }
+  .hero:has(.hero-photo.cover) .h1-ko { font-size: 5vw; }
+  .hero:has(.hero-photo.cover) .sb-meta { font-size: 12px; }
+}
