@@ -15,8 +15,34 @@ concurrency:
   group: lee-watch
   cancel-in-progress: false
 jobs:
+  # Pushes that only touch the web front end, docs or README skip data collection and go straight to deploy.
+  # Scheduled runs and manual runs always update. "[skip update]" in the commit message also skips.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      data: ${{ steps.f.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: f
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ "$EVENT" != "push" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if printf '%s' "$MSG" | grep -q '\[skip update\]'; then echo "data=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then echo "data=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA")
+          echo "$files"
+          if [ -n "$files" ] && ! echo "$files" | grep -qvE '^(web/(src|scripts|index\.html|package(-lock)?\.json|vite\.config\.ts|tsconfig[^/]*)|docs/|README\.md)'; then
+            echo "data=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "data=true" >> "$GITHUB_OUTPUT"
+          fi
   update:
-    if: "!contains(github.event.head_commit.message, '[skip update]')"
+    needs: [changes]
+    if: needs.changes.outputs.data == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -36,8 +62,8 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
   deploy:
-    needs: [update]
-    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    needs: [changes, update]
+    if: always() && needs.changes.result == 'success' && (needs.update.result == 'success' || needs.update.result == 'skipped')
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
