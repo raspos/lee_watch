@@ -53,7 +53,7 @@ export default function App() {
         <Trend latest={latest} prob={prob} games={games?.games || []} />
         <WhyCard latest={latest} />
         <LastNext latest={latest} games={games?.games || []} />
-        <Journey games={games?.games || []} banner={nat[0]} />
+        <Journey games={games?.games || []} banner={nat[0]} now={latest} />
         <Edge data={profile as any} />
         <WhoMadeIt comps={comps} photo={nat[9]} />
         <CallupBoard board={board} />
@@ -283,7 +283,7 @@ function LastNext({ latest, games }: { latest: Latest | null; games: Game[] }) {
 const Stat = ({ v, k }: { v: string | number; k: string }) => <div className="stat"><b>{v}</b><span>{k}</span></div>;
 
 /* ------------------------------------------------------------------ journey */
-function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
+function Journey({ games, banner, now }: { games: Game[]; banner?: Photo; now?: Latest | null }) {
   const lang = useLang();
   const [open, setOpen] = useState<number | null>(null);
   const [all, setAll] = useState(false);
@@ -311,6 +311,7 @@ function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
                   <span className="g-prob-k">{tr(lang, "경기 후 투웨이 확률", "Two-way odds after")}</span>
                 </div>}
                 <p className="g-why">{why(g, lang)}</p>
+                {gap(g, games, now, lang)}
                 <button className="more" onClick={() => setOpen(open === g.n ? null : g.n)} aria-expanded={open === g.n}>
                   {open === g.n ? tr(lang, "접기", "Close") : tr(lang, "상세 기록", "Details")}
                 </button>
@@ -355,6 +356,22 @@ function Journey({ games, banner }: { games: Game[]; banner?: Photo }) {
       </div>
     </section>
   );
+}
+
+// Probability drift between games (time passing, contract market), so card numbers connect to the next card.
+function gap(g: Game, games: Game[], now: Latest | null | undefined, lang: Lang) {
+  if (g.tw_post == null) return null;
+  const i = games.findIndex((x) => x.game_id === g.game_id);
+  const next = games[i + 1];
+  const DAY = 86400000, d0 = new Date(g.date.slice(0, 10) + "T12:00:00Z").getTime();
+  const end = next ? next.tw_pre : now?.lee?.twS ?? null;
+  const endDate = next ? next.date.slice(0, 10) : now?.data_date;
+  if (end == null || !endDate) return null;
+  const days = Math.round((new Date(endDate + "T12:00:00Z").getTime() - d0) / DAY) - 1;
+  if (days < 1 || Math.abs(end - g.tw_post) < 0.0005) return null;
+  return <p className="g-gap">{next
+    ? tr(lang, `이후 ${days}일 경기 없음 · ${pct(g.tw_post, 1)} → ${pct(end, 1)}`, `${days} days without a game · ${pct(g.tw_post, 1)} → ${pct(end, 1)}`)
+    : tr(lang, `이후 ${days}일 · 현재 ${pct(end, 1)}`, `${days} days since · now ${pct(end, 1)}`)}</p>;
 }
 
 function why(g: Game, lang: Lang) {
