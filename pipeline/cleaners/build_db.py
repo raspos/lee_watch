@@ -68,7 +68,20 @@ def load_logs(folder: str, pot: str) -> pd.DataFrame:
     key = ["GAME_ID", "PLAYER_ID"] if pot == "P" else ["GAME_ID", "TEAM_ID"]
     before = len(df)
     df = df.drop_duplicates(key)
-    df.attrs["dupes_removed"] = before - len(df)
+    dupes = before - len(df)
+    # Games still in progress come back without a result (WL empty). Keep only final games, so a collection
+    # that runs during a game never publishes a partial box score (2026-11-30: 85-86 mid-game line on 11-29).
+    not_final = 0
+    if "WL" in df.columns:
+        # current season only: frozen history keeps its rows (2019-20 game 2021900026 is final but has no WL)
+        live = (df["season"] == "2026-27") & (df["WL"].isna() | (df["WL"].astype(str).str.strip().isin(["", "None"])))
+        not_final = int(live.sum())
+        if not_final:
+            print(f"{folder}/{pot}: skipped {not_final} rows from games not yet final:",
+                  sorted(df.loc[live, "GAME_ID"].astype(str).unique())[:10])
+        df = df[~live].copy()
+    df.attrs["dupes_removed"] = dupes
+    df.attrs["not_final_removed"] = not_final
     return df
 
 
