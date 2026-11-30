@@ -461,3 +461,5 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
 .dotmk.ring { background: #fff; border: 2px solid var(--orange); width: 9px; height: 9px; box-sizing: border-box; }
 .dotmk.none { width: 5px; height: 5px; background: var(--muted); }
 .g-gap { font-size: 12px; color: #9d978b; margin: 4px 0 0; border-top: 1px dashed #3a3732; padding-top: 6px; }
+.dotmk.both { width: 11px; height: 11px; box-sizing: border-box; border: 2.5px solid var(--ink); }
+.dotmk.none { width: 6px; height: 6px; background: #b8b2a6; }
