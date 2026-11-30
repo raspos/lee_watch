@@ -165,6 +165,13 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo; shot?: Ph
 }
 
 /* ------------------------------------------------------------------ trend */
+// Each point is the value at the start of that day (games before that date only).
+// "after": a game was played the previous day (first value that includes it) — takes precedence;
+// "game": Lee plays that day (the point is the pre-game value); "none": neither.
+function dayKind(d: string, games: Set<string>): "after" | "game" | "none" {
+  const prev = new Date(new Date(d + "T12:00:00Z").getTime() - 86400000).toISOString().slice(0, 10);
+  return games.has(prev) ? "after" : games.has(d) ? "game" : "none";
+}
 function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile | null; games: Game[] }) {
   const lang = useLang();
   const validated = latest?.model.status === "validated";
@@ -175,13 +182,15 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
     const gameDates = new Set(games.map((g) => g.date.slice(0, 10)));
     return {
       animation: false,
-      grid: { left: 44, right: 16, top: 28, bottom: 36 },
+      grid: { left: 44, right: lang === "ko" ? 72 : 76, top: 28, bottom: 36 },
       tooltip: {
         trigger: "axis", backgroundColor: "#141414", borderWidth: 0, textStyle: { color: "#f6f2e9", fontFamily: "Pretendard Variable" },
         formatter: (ps: any[]) => {
           const i = ps[0].dataIndex; const x = h[i];
           const g = games.find((gg) => gg.date.slice(0, 10) === dates[i - 1] || gg.date.slice(0, 10) === dates[i]);
-          return `<b>${fmtDate(x.date, lang, true)}</b><br/>${tr(lang, "투웨이", "Two-way")} <b>${pct(x.twS, 1)}</b> <span style="opacity:.7">(${pct(x.lo)}–${pct(x.hi)})</span><br/>${tr(lang, "NBA 계약", "NBA contract")} <b>${pct(x.anyS, 1)}</b><br/><span style="opacity:.7">${x.type === "live" ? tr(lang, "공개 예측", "Published") : tr(lang, "출시 전 재현값", "Reconstructed")}</span>${g && gameDates.has(dates[i - 1] || "") ? "" : ""}`;
+          const kind = dayKind(dates[i], gameDates);
+          const kl = kind === "after" ? tr(lang, "경기 다음 날", "Day after a game") : kind === "game" ? tr(lang, "경기 날(경기 전 값)", "Game day (pre-game)") : tr(lang, "경기 없는 날", "No game");
+          return `<b>${fmtDate(x.date, lang, true)}</b> <span style="opacity:.7">${kl}</span><br/>${tr(lang, "투웨이", "Two-way")} <b>${pct(x.twS, 1)}</b> <span style="opacity:.7">(${pct(x.lo)}–${pct(x.hi)})</span><br/>${tr(lang, "NBA 계약", "NBA contract")} <b>${pct(x.anyS, 1)}</b><br/><span style="opacity:.7">${x.type === "live" ? tr(lang, "공개 예측", "Published") : tr(lang, "출시 전 재현값", "Reconstructed")}</span>${g && gameDates.has(dates[i - 1] || "") ? "" : ""}`;
         },
       },
       xAxis: { type: "category", data: dates, boundaryGap: false, axisLine: { lineStyle: { color: C.grid } }, axisTick: { show: false },
@@ -191,7 +200,13 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
       series: [
         { type: "line", data: h.map((x) => x.lo), stack: "band", lineStyle: { opacity: 0 }, symbol: "none", silent: true },
         { type: "line", data: h.map((x) => (x.hi != null && x.lo != null ? x.hi - x.lo : null)), stack: "band", lineStyle: { opacity: 0 }, symbol: "none", areaStyle: { color: "rgba(217,72,15,0.14)" }, silent: true },
-        { name: tr(lang, "투웨이 계약", "Two-way"), type: "line", data: h.map((x) => x.twS), color: C.tw, lineStyle: { width: 2.5 }, symbol: "circle", symbolSize: (_: any, p: any) => (gameDates.has(dates[p.dataIndex - 1] || "") ? 8 : 0), showSymbol: true,
+        { name: tr(lang, "투웨이 계약", "Two-way"), type: "line", color: C.tw, lineStyle: { width: 2.5 }, symbol: "circle", showSymbol: true,
+          data: h.map((x, i) => {
+            const k = dayKind(dates[i], gameDates);
+            return { value: x.twS, symbolSize: k === "after" ? 9 : k === "game" ? 9 : 4,
+              itemStyle: k === "after" ? { color: C.tw, borderColor: "#fff", borderWidth: 1.5 }
+                : k === "game" ? { color: "#fff", borderColor: C.tw, borderWidth: 2.5 } : { color: C.muted } };
+          }),
           endLabel: { show: true, formatter: tr(lang, "투웨이", "Two-way"), color: C.ink, fontWeight: 600 },
           markLine: { symbol: "none", silent: true, lineStyle: { color: C.muted, type: "dashed" }, label: { color: C.ink2, fontSize: 11, formatter: "{b}" },
             data: Object.entries(prob.events.filter((e) => dates.includes(e.date.slice(0, 10))).reduce((m: Record<string, string[]>, e) => {
@@ -213,6 +228,8 @@ function Trend({ latest, prob, games }: { latest: Latest | null; prob: ProbFile 
               <span><i className="sw band" />{tr(lang, "90% 구간", "90% range")}</span>
               <span><i className="sw" style={{ background: C.any }} />{tr(lang, "NBA 계약(모든 형태)", "Any NBA contract")}</span>
               <span><i className="dotmk" />{tr(lang, "경기 다음 날", "Day after a game")}</span>
+              <span><i className="dotmk ring" />{tr(lang, "경기 날", "Game day")}</span>
+              <span><i className="dotmk none" />{tr(lang, "경기 없는 날", "No game")}</span>
             </div>
             <Chart option={option} height={300} label={tr(lang, "이현중 계약 확률 추이", "Lee contract probability trend")} />
             <p className="note">
