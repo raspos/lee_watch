@@ -20,11 +20,11 @@ export default function Visitors() {
   useEffect(() => {
     let isNew = true;
     try { isNew = !sessionStorage.getItem(SESSION); } catch { isNew = false; }
-    if (location.hostname !== "raspos.github.io") isNew = false; // local previews never count
+    if (!["raspos.github.io", "lee.databrew.co.kr"].includes(location.hostname)) isNew = false; // local previews never count
     const day = `raspos_lee_watch_d_${kstDay()}`;
     const one = async (key: string) => {
       let d = await get(`${API}/${isNew ? "hit" : "get"}/${key}`);
-      if (typeof d?.value !== "number" && !isNew && location.hostname === "raspos.github.io") d = await get(`${API}/hit/${key}`); // key not created yet
+      if (typeof d?.value !== "number" && !isNew && ["raspos.github.io", "lee.databrew.co.kr"].includes(location.hostname)) d = await get(`${API}/hit/${key}`); // key not created yet
       return typeof d?.value === "number" ? d.value : null;
     };
     Promise.all([one(day), one(TOTAL)]).then(([today, total]) => {
