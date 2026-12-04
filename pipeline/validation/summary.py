@@ -159,7 +159,32 @@ def main():
             c2 = pit2["cohort"]["tw"]
             sections[-1]["body_ko"].append(f"대안 B2(2020-21~2022-23 마감을 2017 단체협약의 1월 15일로 가정): 투웨이 모집단 B2 {c2['B']:,}행(A {c2['A']:,}). 실제로 그 세 시즌은 시즌 중 마감이 없었으므로(NBA 이사회 2021-22 로스터 규정) B1을 주 결과로 씁니다.")
             sections[-1]["body_en"].append(f"Alternative B2 (Jan 15 deadline for 2020-21…2022-23): two-way cohort {c2['B']:,} rows (A {c2['A']:,}). Those seasons had no midseason deadline, so B1 is primary.")
+    ts = load("docs/twoway-slots-audit.json"); c6 = load("docs/v11-c6-open-slots.json")
+    if ts:
+        t = ts["today"]
+        tiles.append(dict(key="slots", value=f"{t['tracker_filled']}/{t['cap']}", kind="internal", ko=f"공식 투웨이 계약(공석 {t['cap'] - t['tracker_filled']}) · 모형 입력 공석 {t['v10_model_open_slots']}", en=f"Official two-way deals (open {t['cap'] - t['tracker_filled']}) · model input open {t['v10_model_open_slots']}"))
+        body_ko = [f"{ts['date']} 공식 트래커: {t['tracker_filled']}/{t['cap']}명(공석 {t['cap'] - t['tracker_filled']}). v1.0 모형 입력 공석: {t['v10_model_open_slots']}.",
+                   f"원인: 공식 이동 기록의 계약 전환 {ts['conversions']['total']}건 중 {ts['conversions']['to_two_way']}건이 '투웨이로 전환'인데 v1.0은 모든 전환을 '투웨이 → 정식'으로 보고 집계에서 뺐습니다. 전환 방향을 읽어 다시 세면 이동 기록만으로 {t['corrected_filled_from_feed']}명, 트래커 포함 {t['corrected_filled_with_tracker']}명입니다.",
+                   "과거 시즌은 날짜별 공식 로스터가 없어 공석 재구성의 정확도를 검증할 수 없습니다. 전환 방향만 고치면 투웨이 구간이 이후 NBA 출전으로 연장되는 문제와 겹쳐 정원을 넘는 날이 생깁니다.",
+                   "v1.0은 학습 때와 같은 정의로 계속 계산합니다(실시간 트래커 값을 과거 학습 자료에 소급하지 않음)."]
+        if c6:
+            import numpy as np
+            dev = [c6[k] for k in ("C0_refit", "C6_no_open_slots")]
+            b = [float(np.mean([d[s_]["brier"] for s_ in ("2021-22", "2022-23", "2023-24", "2024-25")])) for d in dev]
+            body_ko.append(f"공석 변수를 뺀 후보(C6): 개발 시즌 Brier {b[0]:.5f} → {b[1]:.5f}, 2025-26 진단 {dev[0]['2025-26']['brier']:.5f} → {dev[1]['2025-26']['brier']:.5f}. 승격 기준(2% 개선) 미달. 같은 날 이현중 확률 {100*dev[0]['lee']:.1f}% → {100*dev[1]['lee']:.1f}%({dev[0]['lee_date']} 스냅샷).")
+        sections.insert(0, dict(key="slots", kind="internal", open=True, ko="계약시장 변수(투웨이 공석) 불일치", en="Contract-market input (open two-way slots) mismatch",
+            body_ko=body_ko, body_en=["Official tracker vs v1.0 input differ because v1.0 counts ContractConverted rows as two-way → standard; 104 of 139 are conversions to two-way. Historical accuracy cannot be verified (no dated official rosters). v1.0 keeps its training definition."],
+            table=dict(head=["시즌 / Season", "v1.0 평균 공석", "전환 방향 보정 평균", "차이"], rows=[[r["season"], r["v10_open_mean"], r["corrected_open_mean"], r["diff_mean"]] for r in ts["by_season"]]),
+            links=[dict(href=GH + "docs/twoway-slots-audit.json", label="twoway-slots-audit.json")]))
     corrections = [
+        dict(date="2026-12-04", status="open", status_ko="원인 확인·v1.0 유지", status_en="Cause found; v1.0 kept", title_ko="투웨이 공석: 공식 0석 vs 모형 입력 12석", title_en="Open two-way slots: official 0 vs model 12",
+             body_ko="계약 전환(Exhibit 10 → 투웨이) 104건을 투웨이로 세지 않은 재구성 문제. 이번 시즌 11명. 과거 정확도는 검증 불가. 공석 변수를 뺀 후보(C6)는 승격 기준 미달.", body_en="Conversions to two-way (104) were not counted; 11 players this season. Candidate without the variable did not meet the bar."),
+        dict(date="2026-12-04", status="fixed", status_ko="정정", status_en="Fixed", title_ko="투웨이 명단 선수 ID 누락 4명", title_en="Four tracker players without IDs",
+             body_ko="Devin Carter(1642269, 동명이인 1628519와 구분)·Julian Phillips·Nate Bittle·Malachi Smith. 같은 원인(전환으로 투웨이가 된 선수)으로 ID를 못 찾았다. 전환 기록도 찾도록 고쳤다.", body_en="Same cause; lookup now includes conversions."),
+        dict(date="2026-12-04", status="fixed", status_ko="정정", status_en="Fixed", title_ko="'계약 성공' 목록에 계약 후 방출·계약 전 G리그 미출전 선수 섞임", title_en="Signed list mixed in later releases",
+             body_ko="체결 이후 상태와 계약 전 G리그 출전 여부를 표시한다(Orlando Robinson: 방출 후 G리그 복귀, Riley Minix: 계약 전 G리그 출전 없음).", body_en="Status after signing and pre-signing G League play now shown."),
+        dict(date="2026-12-04", status="fixed", status_ko="표현 정정", status_en="Wording fixed", title_ko="보정 기울기 1 미만의 의미를 반대로 설명", title_en="Calibration slope < 1 described backwards",
+             body_ko="기울기 1 미만은 예측이 실제보다 극단적이라는 뜻이다.", body_en="Slope below 1 means predictions are too extreme."),
         dict(date="2026-11-29", status="fixed", status_ko="정정", status_en="Fixed", title_ko="한 선수가 두 ID로 나뉜 오류(Themus Fulks)", title_en="One player split across two IDs (Themus Fulks)",
              body_ko="2026-27시즌 같은 팀에서 경기를 번갈아 두 ID로 기록. 후보 순위표에 두 번 표시됐다. 수집 단계에서 자리표시 ID를 정규 ID로 합치는 규칙을 넣었다. 과거 공개 예측 기록은 그대로 둔다.",
              body_en="Recorded under two IDs in alternating games; listed twice on the board. Placeholder IDs are now merged at build time. Past published rows are unchanged."),

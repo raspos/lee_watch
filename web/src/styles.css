@@ -463,3 +463,6 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
 .g-gap { font-size: 12px; color: #9d978b; margin: 4px 0 0; border-top: 1px dashed #3a3732; padding-top: 6px; }
 .dotmk.both { width: 11px; height: 11px; box-sizing: border-box; border: 2.5px solid var(--ink); }
 .dotmk.none { width: 6px; height: 6px; background: #b8b2a6; }
+.srow .sstat { display: block; font-style: normal; font-size: 12px; color: var(--ink2); grid-column: 2 / -1; }
+.srow .sstat.waived, .srow .sstat.waived_back_in_gl, .srow .sstat.unsigned_in_gl { color: var(--blue); }
+.sb-foot .stale { color: #ff9b5e; }

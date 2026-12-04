@@ -28,7 +28,7 @@ export type BoardPlayer = {
   twS: number | null; twS_lo: number | null; twS_hi: number | null; anyS: number | null; debutS: number | null; tw30: number | null; any30: number | null;
   d_tw: number | null; d_any: number | null;
 };
-export type Board = { date: string; players: BoardPlayer[]; signed: { id: number; name: string; date: string; type: string; desc: string; last_pub: number | null }[]; n_pool: number; n_tw_pool: number };
+export type Board = { date: string; players: BoardPlayer[]; signed: { id: number; name: string; date: string; type: string; desc: string; last_pub: number | null; status?: string; gl_before?: boolean }[]; n_pool: number; n_tw_pool: number };
 export type Comp = {
   id: number; name: string; season: string; team: string; age: number | null; ht: number | null; pos: string | null; gp: number;
   pts36: number | null; fg3: number | null; fg3a36: number | null; ts: number | null; usg: number | null; dist: number;

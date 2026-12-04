@@ -54,3 +54,12 @@
 ## 예측 기록 (data/predictions/predictions.csv, 추가만 가능)
 
 generated_at, data_date, player_id, model_version, pred_type(`live`/`reconstructed`/`research`), twS·anyS(+90% 구간), debutS, tw7, tw30, any7, any30, rank_tw, n_pool.
+
+## 정의 보완 (2026-12-04)
+
+| 변수 | 정의 | 주의 |
+|---|---|---|
+| `has_prev_gl` | **직전 시즌** G리그 정규시즌·쇼케이스 출전 기록이 있으면 1 | 이현중은 2022-23에 뛰었지만 직전 시즌(2025-26)에는 기록이 없어 0이다. 오류가 아니라 정의 때문이다. 전체 G리그 경력은 `gl_seasons_prior`(이현중 1)로 따로 들어간다. 장기 공백 뒤 복귀를 따로 나타내는 변수는 v1.0에 없다. |
+| `gl_seasons_prior` | 이번 시즌 전까지 G리그에서 뛴 시즌 수 | |
+| `open_slots` | 30개 구단 × 투웨이 정원 − 그날 '투웨이 계약 중'으로 재구성된 선수 수 | v1.0 재구성은 계약 전환(ContractConverted) 139건 중 투웨이로의 전환 104건을 투웨이로 세지 않는다. 그래서 2026-12-04에 공식 트래커는 공석 0개(90/90), 모형 입력은 12개다. `docs/twoway-slots-audit.json` 참고. |
+| `twoway_eligible_approx` | 직전 시즌까지 NBA 정규시즌 출전 시즌 수 ≤ 3 | 공식 서비스 연수가 아니라 근사다. 단체협약상 자격은 서비스 연수 기준이며, 확인할 수 없는 경우를 UNKNOWN으로 따로 두지 않는다(한계). |

@@ -144,7 +144,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo; shot?: Ph
                   
                 </span>
                 <span>{tr(lang, "90% 구간", "90% range")} {pct(l.twS_lo)}–{pct(l.twS_hi)}</span>
-                <span>{tr(lang, `계약 후보 ${l.n_tw}명 중 ${l.rank_tw}위`, `#${l.rank_tw} of ${l.n_tw} candidates`)}</span>
+                <span>{tr(lang, `투웨이 계약 후보 ${l.n_tw}명 중 ${l.rank_tw}위`, `#${l.rank_tw} of ${l.n_tw} two-way candidates`)}</span>
               </div>
             </>
           ) : (
@@ -156,6 +156,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo; shot?: Ph
             <div><b>{validated ? pct(l?.tw30, 1) : "—"}</b><span>{tr(lang, "30일 내 투웨이", "Two-way in 30 days")}</span></div>
           </div>
           <div className="sb-foot">
+            {latest && (Date.now() - new Date(latest.data_date + "T00:00:00+09:00").getTime()) / 86400000 > 2 && <b className="stale">{tr(lang, "데이터 갱신 지연", "Data update delayed")} · </b>}
             <a href="#lab/why" className="info">ⓘ {tr(lang, "통계 모형 추정치", "Model estimate")}</a> · {tr(lang, "기준일", "As of")} {fmtDate(latest?.data_date, lang)} · v{latest?.model.version}
           </div>
         </div>
@@ -342,6 +343,7 @@ function Journey({ games, banner, now }: { games: Game[]; banner?: Photo; now?: 
                     </div>
                   )}
                   {g.shots.length > 0 && <Court shots={g.shots} />}
+                  <p className="note inv">{tr(lang, `슈팅 좌표 ${g.shots.length}/${g.fga} 확보`, `Shot locations ${g.shots.length}/${g.fga}`)}{g.shots.length < g.fga ? tr(lang, " · 나머지는 공식 기록에 아직 없음", " · rest not yet in official data") : ""}</p>
                   {g.pred_type === "reconstructed" && <p className="note inv">{tr(lang, "출시 전 과거 데이터 기반 재현값", "Reconstructed before launch")}</p>}
                 </div>
               )}
@@ -486,7 +488,7 @@ function CallupBoard({ board }: { board: Board | null }) {
         <div className="board">
           <div className="brow bhead">
             <span>#</span><span>{tr(lang, "선수", "Player")}</span><span className="hide-s">{tr(lang, "나이", "Age")}</span>
-            <span>{tr(lang, "투웨이", "Two-way")}</span><span>{tr(lang, "NBA 계약", "NBA deal")}</span><span className="hide-s">{tr(lang, "7일 변화", "7-day")}</span>
+            <span>{tr(lang, "투웨이", "Two-way")}</span><span>{tr(lang, "NBA 계약", "NBA deal")}</span><span className="hide-s" title={tr(lang, "NBA 계약 확률의 7일 전 대비 변화", "Change in NBA-contract odds vs 7 days ago")}>{tr(lang, "NBA 계약 7일 변화", "NBA deal, 7-day")}</span>
           </div>
           {list.slice(0, limit).map((p, i) => (
             <div key={p.id}>
@@ -524,9 +526,9 @@ function CallupBoard({ board }: { board: Board | null }) {
         </div>
         {board.signed.length > 0 && (
           <div className="signed">
-            <h3>{tr(lang, "이번 시즌 NBA 계약에 성공한 G리그 선수", "Signed from the G League this season")}</h3>
+            <h3>{tr(lang, "이번 시즌 NBA 계약 체결 기록(G리그 출전 선수)", "NBA signings of G League players this season")}</h3>
             {board.signed.map((s) => (
-              <div className="srow" key={`${s.id}-${s.date}`}><Face id={s.id} name={s.name} size={32} nbaFirst /><b>{s.name}</b><span>{fmtDate(s.date, lang)}</span><small>{s.desc}</small></div>
+              <div className="srow" key={`${s.id}-${s.date}`}><Face id={s.id} name={s.name} size={32} nbaFirst /><b>{s.name}</b><span>{fmtDate(s.date, lang)}</span><small>{s.desc}</small><em className={`sstat ${s.status}`}>{s.status ? STATUS_LABEL(s.status, lang) : ""}{s.gl_before === false ? tr(lang, " · 계약 전 G리그 출전 없음", " · no G League game before signing") : ""}</em></div>
             ))}
           </div>
         )}
@@ -534,6 +536,15 @@ function CallupBoard({ board }: { board: Board | null }) {
     </section>
   );
 }
+
+const STATUS_LABEL = (k: string, lang: Lang) => ({
+  two_way_active: tr(lang, "투웨이 계약 중", "On a two-way"),
+  waived: tr(lang, "계약 후 방출", "Waived after signing"),
+  waived_back_in_gl: tr(lang, "계약 후 방출 → G리그 복귀", "Waived, back in the G League"),
+  unsigned_in_gl: tr(lang, "현재 G리그·미계약", "Back in the G League, unsigned"),
+  ten_day_expired_unknown: tr(lang, "10일 계약 기간 종료(이후 기록 없음)", "10-day ended (no later record)"),
+  active_no_later_record: tr(lang, "이후 방출 기록 없음", "No later release on record"),
+} as Record<string, string>)[k] || k;
 
 /* ------------------------------------------------------------------ open doors */
 function OpenDoors({ rosters }: { rosters: Rosters | null }) {
@@ -730,7 +741,7 @@ function Method({ report, latest, photos }: { report: Report | null; latest: Lat
             <li>{tr(lang, "NBA 공식 선수 이동 기록에는 Exhibit 10 계약이 따로 표시되지 않고, 방출 기록의 절반가량은 체결 기록 없이 나타납니다. 그래서 일부 선수의 계약 상태는 추정값입니다.", "The NBA transactions feed does not label Exhibit 10 deals, and about half of waivers have no matching signing row, so some contract states are inferred.")}</li>
             <li>{tr(lang, "공식 콜업 목록 중 84%가 계약 전날 '계약 없음' 상태로 재구성됩니다(연속 10일 계약 제외).", "84% of official call-ups are reconstructed as 'no contract' the day before (excluding consecutive 10-day deals).")}</li>
             <li>{tr(lang, "선발 출전 여부, 온·오프 코트 지표는 공개 경기 기록에 없어 사용하지 않습니다.", "Starts and on/off ratings are not in the public game logs and are not used.")}</li>
-            <li>{tr(lang, "2025-26 최종 테스트에서 NBA 계약·데뷔 확률은 순위는 잘 맞혔지만 크기 보정이 약했습니다(보정 기울기 0.63·0.41). 데뷔 확률은 참고치입니다. 그 시즌에는 실제 계약이 예측보다 많았습니다.", "In the 2025-26 final test, contract and debut odds ranked players well but were weakly calibrated (slopes 0.63 and 0.41); treat debut odds as indicative. Actual signings exceeded predictions that season.")}</li>
+            <li>{tr(lang, "2025-26 최종 테스트에서 NBA 계약·데뷔 확률은 순위는 잘 맞혔지만 보정 기울기가 1보다 작았습니다(0.63·0.41: 예측이 실제보다 극단적). 데뷔 확률은 참고치입니다. 그 시즌에는 실제 계약이 예측보다 많았습니다.", "In the 2025-26 final test, contract and debut odds ranked players well but were too extreme (calibration slopes 0.63 and 0.41 < 1); treat debut odds as indicative. Actual signings exceeded predictions that season.")}</li>
             <li>{tr(lang, "7일 확률은 역사적 기초율보다 나아진 정도가 작습니다.", "7-day probabilities improve only slightly on the historical base rate.")}</li>
             <li>{tr(lang, "출전 1~3경기 선수의 높은 확률은 실제보다 높게 나오는 경향이 있습니다.", "High odds for players with 1–3 games tend to run above actual outcomes.")}</li>
             <li>{tr(lang, "일부 계약 구간이 실제보다 길게 잡히는 문제를 확인했습니다. 다음 버전(1.1)에서 별도 검증 후 고칩니다.", "Some contract spells are reconstructed as longer than they were; to be fixed in v1.1 after separate validation.")}</li>
@@ -758,7 +769,7 @@ function Footer({ latest }: { latest: Latest | null }) {
       <div className="wrap">
         <p className="foot-line">{tr(lang, "꿈은 응원하되, 확률은 데이터에 맡긴다.", "Cheer the dream. Leave the odds to the data.")}</p>
         <p>{tr(lang, "이 사이트는 NBA, NBA G리그, 구단, 선수와 관계없는 독립 데이터 기록입니다.", "An independent data project, not affiliated with the NBA, the G League, any team or the player.")}</p>
-        <p>© <a href="https://databrew.co.kr/">databrew</a> · {tr(lang, "업데이트", "Updated")} {latest ? new Date(latest.updated_at).toLocaleString(lang === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul" }) : "—"} <Visitors /></p>
+        <p>© <a href="https://databrew.co.kr/">databrew</a> · {tr(lang, "수집", "Collected")} {latest ? new Date(latest.updated_at).toLocaleString(lang === "ko" ? "ko-KR" : "en-US", { timeZone: "Asia/Seoul" }) : "—"} KST · {tr(lang, "확률 기준일", "Odds as of")} {latest?.data_date ?? "—"} <Visitors /></p>
       </div>
     </footer>
   );

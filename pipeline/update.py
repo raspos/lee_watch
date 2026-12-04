@@ -80,6 +80,9 @@ def main():
         import traceback
         traceback.print_exc()
         print("DATA LAB export failed:", e)
+    # publication gate: severe data errors stop here (no commit, no deploy, last validated site stays)
+    from pipeline.validation import daily_checks
+    daily_checks.main()
 
 
 if __name__ == "__main__":

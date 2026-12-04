@@ -109,6 +109,7 @@ export function Edge({ data }: { data: EdgeData | null }) {
           ))}
         </div>
         <div className="strips">{rows.map((r) => <Strip key={r.key} row={r} guardsOnly={guards} />)}</div>
+        <p className="note">{tr(lang, "비교 대상: 이번 시즌 G리그 출전 선수 전원(NBA 투웨이 계약 선수 포함) · 3점슛 성공률은 3점 시도 15개 이상, 나머지는 출전 60분 이상이라 표본 수가 다름", "Pool: every 2026-27 G League player (two-way players included) · 3P% needs 15+ 3PA, other stats 60+ minutes, so sample sizes differ")}</p>
         <h3 className="edge-h3">{tr(lang, "슈터로서의 위치", "As a shooter")}</h3>
         {option && <Chart option={option} height={380} label={tr(lang, "3점슛 시도량과 성공률", "Three-point volume and accuracy")} />}
         <p className="note">{tr(lang, `이번 시즌 G리그 · 3점슛 시도 15개·출전 60분 이상 ${pts.length}명 · 점을 누르면 선수 기록 · 기준일 ${meta?.date ?? ""}`, `2026-27 G League · 15+ 3PA and 60+ minutes, ${pts.length} players · tap a dot for details · as of ${meta?.date ?? ""}`)}</p>

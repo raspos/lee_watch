@@ -417,7 +417,7 @@ def main():
     jdump(LAB / "backtest.json", backtest(w["published_twS"] if w["published_twS"] is not None else w["raw_probability"]))
     downloads(S, lee, P_all, w)
     for f in ("independent-audit-results.json", "external-bbref-results.json", "external-bbref-gleague-results.json",
-              "pit-ab-results.json", "pit-ab-results-B2.json", "v11-results.json", "sensitivity-results.json"):
+              "pit-ab-results.json", "pit-ab-results-B2.json", "v11-results.json", "sensitivity-results.json", "twoway-slots-audit.json", "v11-c6-open-slots.json"):
         p = ROOT / "docs" / f
         if p.exists():
             shutil.copy(p, LAB / f)

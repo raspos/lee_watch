@@ -344,8 +344,26 @@ def main():
     glc = set(gl_games[gl_games.season == CURRENT].PLAYER_ID)
     sg = sig[sig.new & (sig.season == CURRENT) & sig.PLAYER_ID.isin(glc) & (sig.date >= cal.loc[CURRENT, "gl_first"])]
     names = gl_games.drop_duplicates("PLAYER_ID").set_index("PLAYER_ID").PLAYER_NAME
+    # what happened after the signing (movement rows dated after it), and whether he played in the G League before it
+    mvt = pd.read_parquet(PROC / "movement.parquet")
+    trk_ids = set(pd.read_parquet(PROC / "contract_spells.parquet").query("kind == 'tracker_two_way'").PLAYER_ID)
+    on_board = set(latest[latest.anyS.notna()].PLAYER_ID)
+    def after_status(e):
+        later = mvt[(mvt.PLAYER_ID == e.PLAYER_ID) & (mvt.date > e.date)].sort_values("date")
+        waived = later[later.event == "waive"]
+        if e.PLAYER_ID in on_board:
+            return "waived_back_in_gl" if len(waived) else "unsigned_in_gl"
+        if len(waived):
+            return "waived"
+        if e.PLAYER_ID in trk_ids:
+            return "two_way_active"
+        if e.event == "sign_ten_day" and (today - e.date).days > 10:
+            return "ten_day_expired_unknown"
+        return "active_no_later_record"
+    gl_first_game = gl_games[gl_games.season == CURRENT].groupby("PLAYER_ID").GAME_DATE.min()
     signed = [dict(id=int(e.PLAYER_ID), name=names.get(e.PLAYER_ID, e.PLAYER_SLUG), date=e.date, type=e.event,
-                   desc=e.TRANSACTION_DESCRIPTION,
+                   desc=e.TRANSACTION_DESCRIPTION, status=after_status(e),
+                   gl_before=bool(e.PLAYER_ID in gl_first_game.index and gl_first_game[e.PLAYER_ID] < e.date),
                    last_pub=r(log[(log.player_id == e.PLAYER_ID) & (log.data_date < e.date.strftime("%Y-%m-%d"))].sort_values("data_date").twS.iloc[-1])
                    if len(log[(log.player_id == e.PLAYER_ID) & (log.data_date < e.date.strftime("%Y-%m-%d"))]) else None)
               for e in sg.sort_values("date", ascending=False).itertuples()]
@@ -425,7 +443,8 @@ def main():
     # -------------------------------------------------------------- NBA two-way market
     tw = pd.read_csv(PROC / "twoway_tracker.csv")
     from pipeline.cleaners.build_db import norm_name
-    mvn = mv[mv.event.isin(["sign_two_way"])].sort_values("date").copy()
+    # two-way signings and conversions TO a two-way contract (Exhibit 10 -> two-way): both start a two-way deal
+    mvn = mv[(mv.event == "sign_two_way") | ((mv.event == "convert") & mv.TRANSACTION_DESCRIPTION.str.contains("to a Two-Way", case=False, na=False))].sort_values("date").copy()
     mvn["nk"] = mvn.PLAYER_SLUG.fillna("").str.replace("-", " ").map(norm_name)
     lastsign = mvn.groupby("nk").tail(1).set_index("nk")
     teams = {}

@@ -78,7 +78,7 @@ export function WhyCard({ latest }: { latest: Latest | null }) {
       {ok ? <>
         <ol className="why-steps">
           <li><b>{pct(w!.lay.historical.rate, 1)}</b><span>{tr(lang, `과거 같은 시점 미계약 선수 ${w!.lay.historical.player_seasons.toLocaleString()}명의 실제 투웨이 계약률`, `Actual two-way rate of ${w!.lay.historical.player_seasons.toLocaleString()} unsigned players at this point in past seasons`)}</span></li>
-          <li><b>{tr(lang, "과거 선수와 비교", "Versus past players")}</b><span>{[...w!.lay.comparison].sort((a, b) => Math.abs(b.percentile - 50) - Math.abs(a.percentile - 50)).slice(0, 5).map((c) => c.percentile >= 50 ? `${lang === "ko" ? c.ko : c.en} ${tr(lang, "상위", "top")} ${Math.max(1, Math.round(100 - c.percentile))}%` : `${lang === "ko" ? c.ko : c.en} ${tr(lang, "하위", "bottom")} ${Math.max(1, Math.round(c.percentile))}%`).join(" · ")}</span></li>
+          <li><b>{tr(lang, "과거 선수와 비교", "Versus past players")}</b><span>{[...w!.lay.comparison].sort((a, b) => Math.abs(b.percentile - 50) - Math.abs(a.percentile - 50)).slice(0, 5).map((c) => { const hi = c.percentile >= 50, v = Math.max(1, Math.round(hi ? 100 - c.percentile : c.percentile)); const nm = lang === "ko" ? c.ko : c.en; if (c.feature === "age") return tr(lang, `나이 ${hi ? "많은" : "어린"} 순 상위 ${v}%`, `${hi ? "older" : "younger"} than ${100 - v}%`); return `${nm} ${hi ? tr(lang, "상위", "top") : tr(lang, "하위", "bottom")} ${v}%`; }).join(" · ")}</span></li>
           <li><b>{pct(w!.published_twS, 1)}</b><span>{tr(lang, `통계 모형 추정 · 90% 구간 ${pct(w!.interval.lo)}–${pct(w!.interval.hi)}`, `Model estimate · 90% range ${pct(w!.interval.lo)}–${pct(w!.interval.hi)}`)}</span></li>
         </ol>
         <h3 className="mini">{tr(lang, "확률을 움직이는 요인", "What moves the probability")}</h3>
@@ -115,6 +115,19 @@ export function LabPage({ tab, latest, method }: { tab: string; latest: Latest |
 }
 
 /* ------------------------------------------------------------------ DATA AUDIT */
+function DailyChecks() {
+  const lang = useLang();
+  const c = useData<any>("checks.json");
+  if (!c) return null;
+  const bad = c.checks.filter((x: any) => !x.ok);
+  return <details className="fold" open={bad.length > 0}>
+    <summary>{tr(lang, `매일 자동 검증 ${c.n - bad.length}/${c.n} 통과`, `Daily checks ${c.n - bad.length}/${c.n} passed`)} <span className={`badge ${c.passed ? "b-done" : "b-pending"}`}>{c.passed ? tr(lang, "게시됨", "Published") : tr(lang, "게시 중단", "Held")}</span></summary>
+    <p className="note">{tr(lang, `기준일 ${c.data_date} · 심각한 오류가 나오면 새 확률을 올리지 않고 마지막 검증본을 유지합니다.`, `As of ${c.data_date} · severe errors stop publication; the last validated data stays up.`)}</p>
+    {bad.length > 0 && <div className="tscroll"><table className="perf small"><thead><tr><th>{tr(lang, "항목", "Check")}</th><th>{tr(lang, "수준", "Level")}</th><th>{tr(lang, "내용", "Detail")}</th></tr></thead>
+      <tbody>{bad.map((x: any) => <tr key={x.key}><td>{x.key}</td><td>{x.severity === "severe" ? tr(lang, "심각", "Severe") : tr(lang, "경고", "Warning")}</td><td>{x.detail}</td></tr>)}</tbody></table></div>}
+  </details>;
+}
+
 function AuditTab() {
   const lang = useLang();
   const s = useData<Summary>("lab/audit-summary.json");
@@ -124,6 +137,7 @@ function AuditTab() {
     <div className="method-tiles">
       {s.tiles.map((t: any) => <div className="tile" key={t.key}><b>{t.value}</b><span>{lang === "ko" ? t.ko : t.en}</span><Badge kind={t.kind} lang={lang} /></div>)}
     </div>
+    <DailyChecks />
     {s.sections.map((sec: any) => (
       <details className="fold" key={sec.key} open={sec.open}>
         <summary>{lang === "ko" ? sec.ko : sec.en} <Badge kind={sec.kind} lang={lang} /></summary>
