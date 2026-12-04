@@ -412,7 +412,7 @@ def main():
                      scatter_min="FG3A >= 15 and MIN >= 60", n_scatter=len(scatter))
     lee_now = latest[latest.PLAYER_ID == LEE]
     # -------------------------------------------------------------- comparables
-    hist_rows = S[(S.at_risk == 1) & (S.observed == 1) & (S.GP >= 3)].copy()
+    hist_rows = S[(S.season < CURRENT) & (S.at_risk == 1) & (S.observed == 1) & (S.GP >= 3)].copy()
     dss = int(lee_s.days_since_start)
     hist_rows["dd"] = (hist_rows.days_since_start - dss).abs()
     hist_rows = hist_rows.sort_values("dd").groupby(["PLAYER_ID", "season"]).head(1)
@@ -439,7 +439,7 @@ def main():
                           settled=bool(len(after) >= 82)))
     jdump("comparable-players.json", dict(as_of_days=dss, method="표준화 유클리드 거리(14개 변수), 같은 시즌 경과일 ±10일",
                                           features=feats, players=comps,
-                                          pool=int(len(hist_rows))))
+                                          pool=int(len(hist_rows)), pool_unit="player-season", min_games=3, window_days=10))
     # -------------------------------------------------------------- NBA two-way market
     tw = pd.read_csv(PROC / "twoway_tracker.csv")
     from pipeline.cleaners.build_db import norm_name
@@ -474,15 +474,20 @@ def main():
                                    source="https://gleague.nba.com/twowayplayers"))
     # -------------------------------------------------------------- latest / profile / model report / status
     sched = []
+    past_schedule = None
     try:
         sd = gl("scheduleleaguev2", {"LeagueID": "20", "Season": CURRENT}, "schedule", f"gl_{CURRENT}", refresh=True)
+        past_schedule = []
         for x in sd["leagueSchedule"]["gameDates"]:
             for g in x["games"]:
+                if "RCR" in (g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"]) and g["gameStatus"] == 3:
+                    past_schedule.append(dict(game_id=str(g["gameId"]), date=g["gameDateTimeUTC"]))
                 if "RCR" in (g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"]) and g["gameStatus"] == 1:
                     sched.append(dict(date=g["gameDateTimeUTC"], home=g["homeTeam"]["teamTricode"], away=g["awayTeam"]["teamTricode"],
                                       home_name=f'{g["homeTeam"]["teamCity"]} {g["homeTeam"]["teamName"]}',
                                       away_name=f'{g["awayTeam"]["teamCity"]} {g["awayTeam"]["teamName"]}'))
     except Exception as e:
+        past_schedule = None
         print("schedule", e)
     lp = lee_now.iloc[0] if len(lee_now) else None
     prev_pub = lee_log[lee_log.data_date < today.strftime("%Y-%m-%d")]
@@ -498,7 +503,7 @@ def main():
                            prev_twS=r(prev_pub.twS.iloc[-1]) if len(prev_pub) else None,
                            prev_date=prev_pub.data_date.iloc[-1] if len(prev_pub) else None,
                            days_to_deadline=int((pd.Timestamp(REGIME[CURRENT]["deadline"]) - today).days)),
-                       next_games=sched[:3], consistency_violations=viol, phase="THE CHASE")
+                       next_games=sched[:3], past_schedule=past_schedule, consistency_violations=viol, phase="THE CHASE")
     jdump("latest.json", latest_json)
     # Explain the exact frozen M2 prediction, not a heuristic score or a historical base rate.
     # The reference is the fitted intercept (all standardized design columns = 0).
