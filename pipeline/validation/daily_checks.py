@@ -70,7 +70,7 @@ def reproduce_why(why, published):
                 and math.isclose(raw, why["raw_probability"], abs_tol=2e-5)
                 and math.isclose(expected, published, abs_tol=7e-5)
                 and math.isclose(why["published_twS"], published, abs_tol=7e-5))
-    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError):
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError, AttributeError):
         return False
 
 
@@ -96,8 +96,23 @@ def main():
     # Lee: published games = processed games; never fewer than already published (collection failure is not a slump)
     lee = cur[cur.PLAYER_ID == 1631253]
     gs = games["games"]
-    check("lee_games_match_processed", len(gs) == len(lee) and sum(x["pts"] for x in gs) == int(lee.PTS.sum())
-          and sum(x["reb"] for x in gs) == int(lee.REB.sum()), True, f"{len(gs)} vs {len(lee)}")
+    norm_id = lambda x: str(x).zfill(10)
+    fields = {"pts": "PTS", "reb": "REB", "oreb": "OREB", "dreb": "DREB",
+              "ast": "AST", "stl": "STL", "blk": "BLK", "tov": "TOV",
+              "pf": "PF", "fgm": "FGM", "fga": "FGA", "fg3m": "FG3M",
+              "fg3a": "FG3A", "ftm": "FTM", "fta": "FTA", "pm": "PLUS_MINUS"}
+    by_id = {norm_id(r.GAME_ID): r for r in lee.itertuples()}
+    discrepancies = []
+    for x in gs:
+        row = by_id.get(norm_id(x["game_id"]))
+        if row is None:
+            discrepancies.append([x["game_id"], "missing"])
+        else:
+            for key, col in fields.items():
+                if x.get(key) != getattr(row, col):
+                    discrepancies.append([x["game_id"], key, x.get(key), getattr(row, col)])
+    check("lee_games_match_processed", len(gs) == len(lee) and len({x["game_id"] for x in gs}) == len(gs)
+          and not discrepancies, True, discrepancies[:10])
     prev = previous("lee-games.json")
     if prev:
         check("lee_games_not_fewer_than_published", len(gs) >= len(prev["games"]), True, f"{len(gs)} < {len(prev['games'])}")
@@ -114,14 +129,23 @@ def main():
     check("board_probability_nesting", not bad, True, bad[:5])
     check("board_probability_range", all(all(p.get(k) is None or valid_probability(p[k]) for k in ps) for p in board["players"]), True)
     check("lee_probability_intervals", all(valid_interval(lee_p, k) for k in ("twS", "anyS")), True)
-    check("board_probability_intervals", all(valid_interval(p, "twS") for p in board["players"]), True)
+    check("board_probability_intervals", all(valid_interval(p, k) for p in board["players"] for k in ("twS", "anyS")), True)
+    check("board_horizons_present", all(all(k in p for k in ps) for p in board["players"]), True)
+    lee_rows = [p for p in board["players"] if p["id"] == 1631253]
+    if lee_p.get("twS") is not None:
+        check("lee_board_matches_latest", len(lee_rows) == 1 and all(lee_rows[0].get(k) == lee_p.get(k) for k in ps), True)
     # ranks and populations
     n_tw = sum(1 for p in board["players"] if p.get("twS") is not None)
     n_any = sum(1 for p in board["players"] if p.get("anyS") is not None)
     check("population_counts", lee_p.get("n_tw") in (None, n_tw) and lee_p.get("n_any") in (None, n_any), True, f"latest {lee_p.get('n_tw')}/{lee_p.get('n_any')} board {n_tw}/{n_any}")
-    if lee_p.get("twS") is not None:
-        rank = 1 + sum(1 for p in board["players"] if p.get("twS") is not None and p["twS"] > lee_p["twS"] + EPS)
-        check("lee_rank_consistent", rank == lee_p.get("rank_tw"), True, f"{rank} vs {lee_p.get('rank_tw')}")
+    for key, rank_key in (("twS", "rank_tw"), ("anyS", "rank_any")):
+        if lee_p.get(key) is not None:
+            others = [p[key] for p in board["players"] if p["id"] != 1631253 and p.get(key) is not None]
+            # Full-precision rank is not always recoverable from rounded probabilities.
+            low = 1 + sum(v > lee_p[key] + EPS for v in others)
+            high = 1 + sum(v >= lee_p[key] - EPS for v in others)
+            rank = lee_p.get(rank_key)
+            check("lee_rank_consistent_" + key, isinstance(rank, int) and low <= rank <= high, True, f"{low}-{high} vs {rank}")
     # same data date everywhere; explanation reproduces the published number
     dates = {"latest": d, "board": board.get("date"), "why": (why or {}).get("data_date"), "profile_edge": ((prof or {}).get("edge_meta") or {}).get("date"),
              "rosters": (rost or {}).get("date")}
