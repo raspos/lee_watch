@@ -155,6 +155,7 @@ function Hero({ latest, head }: { latest: Latest | null; head?: Photo; shot?: Ph
             <div><b>{validated ? pct(l?.debutS) : "—"}</b><span>{tr(lang, "NBA 데뷔 출전(참고치)", "NBA debut (indicative)")}</span></div>
             <div><b>{validated ? pct(l?.tw30, 1) : "—"}</b><span>{tr(lang, "30일 내 투웨이", "Two-way in 30 days")}</span></div>
           </div>
+          {latest?.model.version === "1.0.0" && <div className="sb-foot"><a className="info" href="#lab">{tr(lang, "잠정 추정치 · 계약 상태 재구성 및 과거 검증의 한계", "Provisional estimate · contract reconstruction and backtest limitations")}</a></div>}
           <div className="sb-foot">
             {latest && (Date.now() - new Date(latest.data_date + "T00:00:00+09:00").getTime()) / 86400000 > 2 && <b className="stale">{tr(lang, "데이터 갱신 지연", "Data update delayed")} · </b>}
             <a href="#lab/why" className="info">ⓘ {tr(lang, "통계 모형 추정치", "Model estimate")}</a> · {tr(lang, "기준일", "As of")} {fmtDate(latest?.data_date, lang)} · v{latest?.model.version}
@@ -414,7 +415,7 @@ function WhoMadeIt({ comps, photo }: { comps: Comps | null; photo?: Photo }) {
     <section className="sec ivory" id="who">
       <div className="wrap">
         <h2 className="sec-title"><span>WHO MADE IT?</span>{tr(lang, "먼저 그 길을 걸었던 선수들", "Those who walked this road")}</h2>
-        <p className="meta-line">{tr(lang, `2017-18 이후 같은 시점(시즌 ${comps.as_of_days}일째)의 미계약 선수 ${comps.pool}명 중 기록이 가장 비슷한 선수`, `Closest records among ${comps.pool} unsigned players at day ${comps.as_of_days}, since 2017-18`)}</p>
+        <p className="meta-line">{tr(lang, `완료된 과거 시즌의 미계약 선수-시즌 ${comps.pool.toLocaleString("ko-KR")}건 중 유사 기록 (시즌 ${comps.as_of_days}일째 ±10일, 3경기 이상). 계약률 비교 집단과는 별도입니다.`, `Closest records among ${comps.pool.toLocaleString("en-US")} unsigned player-seasons in completed seasons (day ${comps.as_of_days} ±10 days, ≥3 games). Separate from the historical rate cohort.`)}</p>
         <div className="seg" role="tablist">
           {[10, 20, 50].map((n) => <button key={n} aria-pressed={k === n} onClick={() => setK(n)}>{tr(lang, `상위 ${n}명`, `Top ${n}`)}</button>)}
         </div>
@@ -497,7 +498,7 @@ function CallupBoard({ board }: { board: Board | null }) {
               <span className="rank">{ranked.indexOf(p) + 1}</span>
               <span className="who"><Face id={p.id} name={p.name} size={40} /><span><b>{p.name}</b><small>{p.team} · {p.pos || "—"} · {p.gp}{tr(lang, "경기", "g")}</small></span></span>
               <span className="hide-s">{num(p.age, 1)}</span>
-              <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted" title={tr(lang, "NBA 출전 시즌이 4시즌 이상이라 투웨이 계약 대상이 아닙니다", "4+ NBA seasons: not eligible for a two-way contract")}>{tr(lang, "투웨이 대상 아님", "Not eligible")}</small>}</span>
+              <span className="pv">{p.tw_eligible ? pct(p.twS, 1) : <small className="muted" title={tr(lang, "NBA 출전 시즌 수 기준 근사 분류이며 공식 서비스 연수는 미확인입니다", "Approximation from NBA seasons played; official service years unverified")}>{tr(lang, "자격 미충족 추정", "Estimated ineligible")}</small>}</span>
               <span className="pv strong">{pct(p.anyS, 1)}</span>
               <span className={`hide-s ${p.d_any == null ? "" : p.d_any >= 0 ? "up" : "down"}`}>{pp(p.d_any)}</span>
             </div>
@@ -704,7 +705,7 @@ function Method({ report, latest, photos }: { report: Report | null; latest: Lat
           <Tile v={pop ? String(pop.any_events) : "—"} k={tr(lang, "신규 NBA 계약 사건", "New NBA contracts")} />
           <Tile v={pop ? String(pop.twoway_events) : "—"} k={tr(lang, "신규 투웨이 계약", "New two-way deals")} />
           <Tile v={pop ? String(pop.no_contract_player_seasons) : "—"} k={tr(lang, "계약 없이 끝난 선수-시즌", "Seasons with no deal")} />
-          <Tile v={`v${report.version}`} k={latest?.model.status === "validated" ? tr(lang, "검증 통과", "Validated") : tr(lang, "검증 중", "Validating")} />
+          <Tile v={`v${report.version}`} k={latest?.model.status === "validated" ? tr(lang, "잠정 모형", "Provisional model") : tr(lang, "검증 중", "Validating")} />
         </div>
         <details className="fold" open>
           <summary>{tr(lang, "모형 성능(시즌별 순차 검증)", "Model performance (walk-forward)")}</summary>
