@@ -1,0 +1,110 @@
+{
+ "generated_at": "2026-12-04T12:48:21.849732+00:00",
+ "date": "2026-11-29",
+ "conversions": {
+  "total": 139,
+  "to_two_way": 104,
+  "to_nba": 35
+ },
+ "today": {
+  "tracker_filled": 90,
+  "v10_model_open_slots": 12,
+  "v10_filled_from_feed": 78,
+  "corrected_filled_from_feed": 88,
+  "corrected_filled_with_tracker": 90,
+  "cap": 90
+ },
+ "by_season": [
+  {
+   "season": "2017-18",
+   "v10_open_mean": 7.1,
+   "corrected_open_mean": 2.9,
+   "diff_mean": -4.2,
+   "diff_min": -7,
+   "diff_max": -2,
+   "negative_corrected_open": 0
+  },
+  {
+   "season": "2018-19",
+   "v10_open_mean": 9.1,
+   "corrected_open_mean": -0.35,
+   "diff_mean": -9.45,
+   "diff_min": -11,
+   "diff_max": -7,
+   "negative_corrected_open": 11
+  },
+  {
+   "season": "2019-20",
+   "v10_open_mean": 8.41,
+   "corrected_open_mean": -2.24,
+   "diff_mean": -10.65,
+   "diff_min": -13,
+   "diff_max": -9,
+   "negative_corrected_open": 13
+  },
+  {
+   "season": "2020-21",
+   "v10_open_mean": 1.67,
+   "corrected_open_mean": -6.0,
+   "diff_mean": -7.67,
+   "diff_min": -8,
+   "diff_max": -7,
+   "negative_corrected_open": 3
+  },
+  {
+   "season": "2021-22",
+   "v10_open_mean": 13.86,
+   "corrected_open_mean": -2.57,
+   "diff_mean": -16.43,
+   "diff_min": -20,
+   "diff_max": -12,
+   "negative_corrected_open": 18
+  },
+  {
+   "season": "2022-23",
+   "v10_open_mean": 7.0,
+   "corrected_open_mean": -2.95,
+   "diff_mean": -9.95,
+   "diff_min": -14,
+   "diff_max": -7,
+   "negative_corrected_open": 16
+  },
+  {
+   "season": "2023-24",
+   "v10_open_mean": 18.2,
+   "corrected_open_mean": 2.6,
+   "diff_mean": -15.6,
+   "diff_min": -19,
+   "diff_max": -12,
+   "negative_corrected_open": 1
+  },
+  {
+   "season": "2024-25",
+   "v10_open_mean": 12.45,
+   "corrected_open_mean": 1.7,
+   "diff_mean": -10.75,
+   "diff_min": -14,
+   "diff_max": -5,
+   "negative_corrected_open": 0
+  },
+  {
+   "season": "2025-26",
+   "v10_open_mean": 11.35,
+   "corrected_open_mean": 0.8,
+   "diff_mean": -10.55,
+   "diff_min": -13,
+   "diff_max": -7,
+   "negative_corrected_open": 5
+  },
+  {
+   "season": "2026-27",
+   "v10_open_mean": 12.0,
+   "corrected_open_mean": 2.0,
+   "diff_mean": -10.0,
+   "diff_min": -10,
+   "diff_max": -10,
+   "negative_corrected_open": 0
+  }
+ ],
+ "note": "Corrected open slots can go below zero when spells overlap (unclosed old two-way spells); those landmarks flag remaining reconstruction error."
+}

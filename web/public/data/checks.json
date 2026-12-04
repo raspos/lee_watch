@@ -1,0 +1,124 @@
+{
+ "generated_at": "2026-12-04T13:06:11.659332+00:00",
+ "data_date": "2026-12-04",
+ "passed": true,
+ "n": 19,
+ "failed_severe": 0,
+ "warnings": 1,
+ "checks": [
+  {
+   "key": "duplicate_player_game",
+   "ok": true,
+   "severity": "severe",
+   "detail": "0"
+  },
+  {
+   "key": "points_composition",
+   "ok": true,
+   "severity": "severe",
+   "detail": "[]"
+  },
+  {
+   "key": "rebounds_sum",
+   "ok": true,
+   "severity": "severe",
+   "detail": "0"
+  },
+  {
+   "key": "made_le_attempted",
+   "ok": true,
+   "severity": "severe",
+   "detail": "0"
+  },
+  {
+   "key": "lee_games_match_processed",
+   "ok": true,
+   "severity": "severe",
+   "detail": "8 vs 8"
+  },
+  {
+   "key": "lee_games_not_fewer_than_published",
+   "ok": true,
+   "severity": "severe",
+   "detail": "8 < 8"
+  },
+  {
+   "key": "shot_coordinates_complete",
+   "ok": true,
+   "severity": "warn",
+   "detail": "[]"
+  },
+  {
+   "key": "shot_makes_le_fgm",
+   "ok": true,
+   "severity": "severe",
+   "detail": ""
+  },
+  {
+   "key": "lee_probability_range",
+   "ok": true,
+   "severity": "severe",
+   "detail": "{'tw7': 0.0066, 'tw30': 0.1118, 'twS': 0.3153, 'any7': 0.025, 'any30': 0.1319, 'anyS': 0.4151, 'debutS': 0.3483}"
+  },
+  {
+   "key": "lee_probability_nesting",
+   "ok": true,
+   "severity": "severe",
+   "detail": "{'tw7': 0.0066, 'tw30': 0.1118, 'twS': 0.3153, 'any7': 0.025, 'any30': 0.1319, 'anyS': 0.4151, 'debutS': 0.3483}"
+  },
+  {
+   "key": "board_probability_nesting",
+   "ok": true,
+   "severity": "severe",
+   "detail": "[]"
+  },
+  {
+   "key": "board_probability_range",
+   "ok": true,
+   "severity": "severe",
+   "detail": ""
+  },
+  {
+   "key": "population_counts",
+   "ok": true,
+   "severity": "severe",
+   "detail": "latest 322/339 board 322/339"
+  },
+  {
+   "key": "lee_rank_consistent",
+   "ok": true,
+   "severity": "severe",
+   "detail": "39 vs 39"
+  },
+  {
+   "key": "json_dates_match",
+   "ok": true,
+   "severity": "severe",
+   "detail": "{'latest': '2026-12-04', 'board': '2026-12-04', 'why': '2026-12-04', 'profile_edge': '2026-12-04', 'rosters': '2026-12-04'}"
+  },
+  {
+   "key": "why_reproduces_published",
+   "ok": true,
+   "severity": "severe",
+   "detail": ""
+  },
+  {
+   "key": "tracker_within_cap",
+   "ok": true,
+   "severity": "severe",
+   "detail": "90/90"
+  },
+  {
+   "key": "tracker_vs_model_open_slots",
+   "ok": false,
+   "severity": "warn",
+   "detail": "tracker open 0 vs model input 12.0"
+  },
+  {
+   "key": "data_freshness_days_since_last_game",
+   "ok": true,
+   "severity": "warn",
+   "detail": "1"
+  }
+ ]
+}
