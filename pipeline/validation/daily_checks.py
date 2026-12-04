@@ -8,6 +8,7 @@ web/public/data/checks.json and shown in DATA LAB.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -33,6 +34,44 @@ def previous(name):
                                          text=True, encoding="utf-8", check=True).stdout)
     except Exception:
         return None
+
+
+def valid_probability(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and 0 <= v <= 1
+
+
+def valid_interval(row, key):
+    p, lo, hi = (row.get(k) for k in (key, key + "_lo", key + "_hi"))
+    if p is None:
+        return lo is None and hi is None
+    # Bootstrap percentile ranges need not contain the point estimate.
+    return all(valid_probability(v) for v in (p, lo, hi)) and lo <= hi
+
+
+def reproduce_why(why, published):
+    """Independently check rounded public design values; not a retraining test."""
+    try:
+        if not valid_probability(published) or not why["features"]:
+            return False
+        fs = why["features"]
+        if len({f["feature"] for f in fs}) != len(fs):
+            return False
+        z = float(why["intercept"])
+        for f in fs:
+            standardized = (f["prepared"] - f["mean"]) / f["scale"]
+            term = standardized * f["coef"]
+            if not (math.isclose(standardized, f["z"], abs_tol=2e-5, rel_tol=2e-6)
+                    and math.isclose(term, f["term"], abs_tol=2e-5, rel_tol=2e-6)):
+                return False
+            z += term
+        raw = 1 / (1 + math.exp(-max(-700, min(700, z))))
+        expected = max(raw, why["reproduction"]["tw30_raw"], why["reproduction"]["tw7_published"])
+        return (math.isclose(z, why["logit"], abs_tol=2e-5)
+                and math.isclose(raw, why["raw_probability"], abs_tol=2e-5)
+                and math.isclose(expected, published, abs_tol=7e-5)
+                and math.isclose(why["published_twS"], published, abs_tol=7e-5))
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError):
+        return False
 
 
 def main():
@@ -68,12 +107,14 @@ def main():
     # probabilities: range and nesting, Lee and board
     lee_p = latest["lee"] or {}
     ps = {k: lee_p.get(k) for k in ("tw7", "tw30", "twS", "any7", "any30", "anyS", "debutS")}
-    check("lee_probability_range", all(v is None or 0 <= v <= 1 for v in ps.values()), True, ps)
-    chain = [("tw7", "tw30"), ("tw30", "twS"), ("any7", "any30"), ("any30", "anyS"), ("twS", "anyS"), ("debutS", "anyS")]
+    check("lee_probability_range", all(v is None or valid_probability(v) for v in ps.values()), True, ps)
+    chain = [("tw7", "tw30"), ("tw30", "twS"), ("any7", "any30"), ("any30", "anyS"), ("twS", "anyS"), ("tw7", "any7"), ("tw30", "any30"), ("debutS", "anyS")]
     check("lee_probability_nesting", all(ps[a] is None or ps[b] is None or ps[a] <= ps[b] + 5e-5 for a, b in chain), True, ps)
     bad = [p["name"] for p in board["players"] for a, b in chain if p.get(a) is not None and p.get(b) is not None and p[a] > p[b] + 5e-5]
     check("board_probability_nesting", not bad, True, bad[:5])
-    check("board_probability_range", all(all(v is None or 0 <= v <= 1 for v in (p.get("twS"), p.get("anyS"))) for p in board["players"]), True)
+    check("board_probability_range", all(all(p.get(k) is None or valid_probability(p[k]) for k in ps) for p in board["players"]), True)
+    check("lee_probability_intervals", all(valid_interval(lee_p, k) for k in ("twS", "anyS")), True)
+    check("board_probability_intervals", all(valid_interval(p, "twS") for p in board["players"]), True)
     # ranks and populations
     n_tw = sum(1 for p in board["players"] if p.get("twS") is not None)
     n_any = sum(1 for p in board["players"] if p.get("anyS") is not None)
@@ -84,18 +125,32 @@ def main():
     # same data date everywhere; explanation reproduces the published number
     dates = {"latest": d, "board": board.get("date"), "why": (why or {}).get("data_date"), "profile_edge": ((prof or {}).get("edge_meta") or {}).get("date"),
              "rosters": (rost or {}).get("date")}
-    check("json_dates_match", len({v for v in dates.values() if v}) == 1, True, dates)
-    check("why_reproduces_published", bool(why and why["reproduction"]["published_matches"]), True)
+    check("json_dates_match", all(isinstance(v, str) and v == d for v in dates.values()), True, dates)
+    check("why_reproduces_published", reproduce_why(why, lee_p.get("twS")) if lee_p.get("twS") is not None else True, True)
     # contract market: official tracker vs model input (known v1.0 definition gap: warning, documented in DATA LAB)
     model_open = next((f["raw"] for f in (why or {}).get("features", []) if f["feature"] == "open_slots"), None)
     if rost:
         check("tracker_within_cap", rost["filled"] <= rost["total_slots"], True, f"{rost['filled']}/{rost['total_slots']}")
         check("tracker_vs_model_open_slots", model_open is not None and abs((rost["total_slots"] - rost["filled"]) - model_open) <= 3, False,
               f"tracker open {rost['total_slots'] - rost['filled']} vs model input {model_open}")
-    # freshness: a scheduled Lee game that ended >36 h before the data date but is missing
-    sched = [x for x in (latest.get("past_schedule") or [])]
-    lag = (pd.Timestamp(d) - pd.Timestamp(latest["last_game"])).days if latest.get("last_game") else None
-    check("data_freshness_days_since_last_game", lag is None or lag <= 10, False, lag)
+    # Final team games must exist in the game-log feed. A missing Lee row
+    # alone is not proof of a collection error (he may have been inactive).
+    schedule = latest.get("past_schedule")
+    check("schedule_available", isinstance(schedule, list), True)
+    if isinstance(schedule, list):
+        normalize = lambda x: str(x).zfill(10)
+        ids = {normalize(x) for x in cur.GAME_ID}
+        missing = [x["game_id"] for x in schedule if normalize(x["game_id"]) not in ids]
+        check("final_team_games_present", not missing, True, missing[:10])
+        lee_ids = {normalize(x) for x in lee.GAME_ID}
+        absent = [x["game_id"] for x in schedule if normalize(x["game_id"]) not in lee_ids]
+        check("lee_absence_requires_review", not absent, False, absent[:10])
+    try:
+        lag = (datetime.now(timezone.utc) - pd.Timestamp(latest["updated_at"]).to_pydatetime()).total_seconds() / 3600
+        fresh = 0 <= lag <= 36
+    except (KeyError, TypeError, ValueError):
+        lag, fresh = None, False
+    check("export_timestamp_fresh", fresh, True, lag)
     severe = [c for c in out if not c["ok"] and c["severity"] == "severe"]
     res = dict(generated_at=datetime.now(timezone.utc).isoformat(), data_date=d, passed=not severe,
                n=len(out), failed_severe=len(severe), warnings=sum(1 for c in out if not c["ok"] and c["severity"] == "warn"), checks=out)
