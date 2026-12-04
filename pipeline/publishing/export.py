@@ -333,7 +333,8 @@ def main():
                           drafted=int(s.drafted) if s is not None and pd.notna(s.drafted) else None,
                           nba_g=int(rr.nba_games_prior), tw_eligible=int(rr.twoway_eligible_approx),
                           twS=r(rr.twS), twS_lo=r(getattr(rr, "twS_lo", None)), twS_hi=r(getattr(rr, "twS_hi", None)),
-                          anyS=r(rr.anyS), debutS=r(rr.debutS), tw30=r(rr.tw30), any30=r(rr.any30),
+                          anyS=r(rr.anyS), anyS_lo=r(getattr(rr, "anyS_lo", None)), anyS_hi=r(getattr(rr, "anyS_hi", None)),
+                          debutS=r(rr.debutS), tw7=r(rr.tw7), any7=r(rr.any7), tw30=r(rr.tw30), any30=r(rr.any30),
                           d_tw=r(rr.twS - rr.tw_prev) if pd.notna(rr.tw_prev) and pd.notna(rr.twS) else None,
                           d_any=r(rr.anyS - rr.any_prev) if pd.notna(rr.any_prev) else None))
     tw_rank = latest.twS.rank(ascending=False, method="min")
