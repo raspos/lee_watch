@@ -193,7 +193,7 @@ def why(S, latest, P_all):
                        prior_strength=r(k, 3), adjusted=r(val, 6), difference=r(val - m_ / a_ if a_ else None, 6),
                        weight_on_own=r(a_ / (a_ + k), 4)))
     # lay step 1: historical observed rate at the same point of season (protocol §3)
-    H = S[(S.observed == 1) & (S.at_risk == 1) & (S.twoway_eligible_approx == 1) & (S.days_to_deadline >= 0) & (S.days_to_end >= 0)]
+    H = S[(S.season < CURRENT) & (S.observed == 1) & (S.at_risk == 1) & (S.twoway_eligible_approx == 1) & (S.days_to_deadline >= 0) & (S.days_to_end >= 0)]
     win = H[(H.days_since_start - row.days_since_start).abs() <= 7].sort_values("landmark").drop_duplicates(["PLAYER_ID", "season"])
     k_, n_ = int(win.twS.sum()), int(len(win))
     lo, hi = wilson(k_, n_)
