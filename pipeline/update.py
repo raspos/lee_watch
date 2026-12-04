@@ -83,6 +83,8 @@ def main():
     # publication gate: severe data errors stop here (no commit, no deploy, last validated site stays)
     from pipeline.validation import daily_checks
     daily_checks.main()
+    from pipeline.validation import tracker_history
+    tracker_history.archive()
 
 
 if __name__ == "__main__":
