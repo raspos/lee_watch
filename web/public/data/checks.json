@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T19:55:48.032060+00:00",
+ "generated_at": "2026-12-05T01:19:59.624452+00:00",
  "data_date": "2026-12-04",
  "passed": true,
  "n": 19,
@@ -82,13 +82,13 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 322/339 board 322/339"
+   "detail": "latest 324/341 board 324/341"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "40 vs 40"
+   "detail": "42 vs 42"
   },
   {
    "key": "json_dates_match",
