@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T06:16:34.177113+00:00",
- "data_date": "2026-12-08",
+ "generated_at": "2026-12-10T01:20:55.303164+00:00",
+ "data_date": "2026-12-10",
  "passed": true,
  "n": 19,
  "failed_severe": 0,
@@ -34,13 +34,13 @@
    "key": "lee_games_match_processed",
    "ok": true,
    "severity": "severe",
-   "detail": "10 vs 10"
+   "detail": "11 vs 11"
   },
   {
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "10 < 10"
+   "detail": "11 < 10"
   },
   {
    "key": "shot_coordinates_complete",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0063, 'tw30': 0.1102, 'twS': 0.2591, 'any7': 0.0222, 'any30': 0.1231, 'anyS': 0.3761, 'debutS': 0.3162}"
+   "detail": "{'tw7': 0.0113, 'tw30': 0.1061, 'twS': 0.2428, 'any7': 0.0231, 'any30': 0.1205, 'anyS': 0.3715, 'debutS': 0.3246}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0063, 'tw30': 0.1102, 'twS': 0.2591, 'any7': 0.0222, 'any30': 0.1231, 'anyS': 0.3761, 'debutS': 0.3162}"
+   "detail": "{'tw7': 0.0113, 'tw30': 0.1061, 'twS': 0.2428, 'any7': 0.0231, 'any30': 0.1205, 'anyS': 0.3715, 'debutS': 0.3246}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,19 +82,19 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 326/344 board 326/344"
+   "detail": "latest 327/345 board 327/345"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "49 vs 49"
+   "detail": "51 vs 51"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2026-12-08', 'board': '2026-12-08', 'why': '2026-12-08', 'profile_edge': '2026-12-08', 'rosters': '2026-12-08'}"
+   "detail": "{'latest': '2026-12-10', 'board': '2026-12-10', 'why': '2026-12-10', 'profile_edge': '2026-12-10', 'rosters': '2026-12-10'}"
   },
   {
    "key": "why_reproduces_published",
@@ -112,7 +112,7 @@
    "key": "tracker_vs_model_open_slots",
    "ok": false,
    "severity": "warn",
-   "detail": "tracker open 0 vs model input 12.0"
+   "detail": "tracker open 0 vs model input 11.0"
   },
   {
    "key": "data_freshness_days_since_last_game",
