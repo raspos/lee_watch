@@ -51,7 +51,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - name: Collect, predict with the frozen model, export
-        run: python -m pipeline.update
+        # one retry after 2 minutes: the league stats server sometimes fails transiently (12-09: two runs lost)
+        run: python -m pipeline.update || (echo "retrying in 120s" && sleep 120 && python -m pipeline.update)
       - name: Tests (leakage, logical consistency, append-only log)
         run: python -m pytest -q tests
       - name: Commit data
