@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-12T04:32:50.777960+00:00",
+ "generated_at": "2026-12-12T09:56:24.832357+00:00",
  "data_date": "2026-12-12",
  "passed": true,
  "n": 19,
  "failed_severe": 0,
- "warnings": 1,
+ "warnings": 2,
  "checks": [
   {
    "key": "duplicate_player_game",
@@ -34,19 +34,19 @@
    "key": "lee_games_match_processed",
    "ok": true,
    "severity": "severe",
-   "detail": "11 vs 11"
+   "detail": "12 vs 12"
   },
   {
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "11 < 11"
+   "detail": "12 < 11"
   },
   {
    "key": "shot_coordinates_complete",
-   "ok": true,
+   "ok": false,
    "severity": "warn",
-   "detail": "[]"
+   "detail": "[('2026-12-11', 0, 13)]"
   },
   {
    "key": "shot_makes_le_fgm",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0109, 'tw30': 0.1046, 'twS': 0.2318, 'any7': 0.0226, 'any30': 0.1164, 'anyS': 0.353, 'debutS': 0.3074}"
+   "detail": "{'tw7': 0.0064, 'tw30': 0.1287, 'twS': 0.2667, 'any7': 0.0234, 'any30': 0.1287, 'anyS': 0.3781, 'debutS': 0.3284}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0109, 'tw30': 0.1046, 'twS': 0.2318, 'any7': 0.0226, 'any30': 0.1164, 'anyS': 0.353, 'debutS': 0.3074}"
+   "detail": "{'tw7': 0.0064, 'tw30': 0.1287, 'twS': 0.2667, 'any7': 0.0234, 'any30': 0.1287, 'anyS': 0.3781, 'debutS': 0.3284}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,13 +82,13 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 330/348 board 330/348"
+   "detail": "latest 331/349 board 331/349"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "53 vs 53"
+   "detail": "47 vs 47"
   },
   {
    "key": "json_dates_match",
@@ -118,7 +118,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "4"
+   "detail": "1"
   }
  ]
 }
