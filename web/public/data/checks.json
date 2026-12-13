@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T03:19:50.375639+00:00",
+ "generated_at": "2026-12-13T07:45:31.681069+00:00",
  "data_date": "2026-12-13",
  "passed": true,
  "n": 19,
@@ -34,19 +34,19 @@
    "key": "lee_games_match_processed",
    "ok": true,
    "severity": "severe",
-   "detail": "12 vs 12"
+   "detail": "13 vs 13"
   },
   {
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "12 < 12"
+   "detail": "13 < 12"
   },
   {
    "key": "shot_coordinates_complete",
    "ok": false,
    "severity": "warn",
-   "detail": "[('2026-12-11', 0, 13)]"
+   "detail": "[('2026-12-11', 0, 13), ('2026-12-12', 0, 14)]"
   },
   {
    "key": "shot_makes_le_fgm",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0065, 'tw30': 0.1264, 'twS': 0.2624, 'any7': 0.0219, 'any30': 0.1264, 'anyS': 0.3684, 'debutS': 0.3245}"
+   "detail": "{'tw7': 0.0101, 'tw30': 0.155, 'twS': 0.2982, 'any7': 0.0261, 'any30': 0.155, 'anyS': 0.4131, 'debutS': 0.3703}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0065, 'tw30': 0.1264, 'twS': 0.2624, 'any7': 0.0219, 'any30': 0.1264, 'anyS': 0.3684, 'debutS': 0.3245}"
+   "detail": "{'tw7': 0.0101, 'tw30': 0.155, 'twS': 0.2982, 'any7': 0.0261, 'any30': 0.155, 'anyS': 0.4131, 'debutS': 0.3703}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,13 +82,13 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 331/349 board 331/349"
+   "detail": "latest 334/352 board 334/352"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "48 vs 48"
+   "detail": "39 vs 39"
   },
   {
    "key": "json_dates_match",
@@ -118,7 +118,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "2"
+   "detail": "1"
   }
  ]
 }
