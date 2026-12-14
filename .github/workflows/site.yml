@@ -63,6 +63,11 @@ jobs:
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
   deploy:
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     needs: [changes, update]
     if: always() && needs.changes.result == 'success' && (needs.update.result == 'success' || needs.update.result == 'skipped')
     runs-on: ubuntu-latest
@@ -79,7 +84,33 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: web/dist }
+      - name: Verify built files, source ledger and published dates
+        working-directory: web
+        run: |
+          node scripts/check-pages.mjs
+          node --test scripts/check-pages.test.mjs
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist, name: github-pages }
+      - name: Verify uploaded Pages artifact belongs to this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOAD_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -eu
+          test -n "$UPLOAD_ID"
+          for delay in 0 5 15; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" |
+              jq -e --arg id "$UPLOAD_ID" '
+                [.artifacts[] | select(.name == "github-pages" and .expired == false)] |
+                length == 1 and (.[0].id | tostring) == $id and .[0].size_in_bytes > 0
+              ' >/dev/null; then
+              echo "Verified github-pages artifact $UPLOAD_ID for run $GITHUB_RUN_ID"
+              exit 0
+            fi
+          done
+          echo "::error::The github-pages upload is absent, empty, expired, or ambiguous. No deployment attempted."
+          exit 1
       - id: d
         uses: actions/deploy-pages@v4

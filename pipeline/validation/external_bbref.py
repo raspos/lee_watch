@@ -105,7 +105,7 @@ def main():
                        type_agree_rate_among_found=float(f.type_agrees.mean()) if len(f) else None,
                        name_not_in_bbref=int((~g.name_in_bbref).sum()))
     res["v1_events_vs_bbref"] = summ
-    res["v1_events_not_found"] = ev[~ev.found].to_dict("records")
+    res["v1_events_not_found"] = ev[~ev.found].assign(day_diff=None).to_dict("records")
     res["v1_events_type_disagree"] = ev[ev.found & ~ev.type_agrees].to_dict("records")[:100]
     # 2. reverse recall: BBRef two-way signings of at-risk eligible players
     E2 = A[(A.twoway_eligible_approx == 1) & (A.days_to_deadline >= 0)]
@@ -146,7 +146,7 @@ def main():
                        bbref_signings_in_window=x[["date", "kind", "text"]].astype(str).to_dict("records") if len(x) else []))
     res["no_event_sample"] = dict(n=len(ne), with_bbref_signing=sum(bool(z["bbref_signings_in_window"]) for z in ne), rows=ne)
     out = ROOT / "docs" / "external-bbref-results.json"
-    out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({k: res[k] for k in ("bbref_rows", "v1_events_vs_bbref")}, indent=1),
           {k: v for k, v in res["bbref_twoway_signings_of_at_risk_players"].items() if k != "missed"},
           res["no_event_sample"]["n"], res["no_event_sample"]["with_bbref_signing"])
