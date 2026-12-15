@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-14T08:15:53.621068+00:00",
- "data_date": "2026-12-14",
+ "generated_at": "2026-12-15T08:58:26.583691+00:00",
+ "data_date": "2026-12-15",
  "passed": true,
  "n": 19,
  "failed_severe": 0,
- "warnings": 2,
+ "warnings": 1,
  "checks": [
   {
    "key": "duplicate_player_game",
@@ -44,9 +44,9 @@
   },
   {
    "key": "shot_coordinates_complete",
-   "ok": false,
+   "ok": true,
    "severity": "warn",
-   "detail": "[('2026-12-12', 0, 14)]"
+   "detail": "[]"
   },
   {
    "key": "shot_makes_le_fgm",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0098, 'tw30': 0.1537, 'twS': 0.2917, 'any7': 0.0259, 'any30': 0.1537, 'anyS': 0.4033, 'debutS': 0.361}"
+   "detail": "{'tw7': 0.0117, 'tw30': 0.1526, 'twS': 0.2855, 'any7': 0.0256, 'any30': 0.1526, 'anyS': 0.3936, 'debutS': 0.3518}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0098, 'tw30': 0.1537, 'twS': 0.2917, 'any7': 0.0259, 'any30': 0.1537, 'anyS': 0.4033, 'debutS': 0.361}"
+   "detail": "{'tw7': 0.0117, 'tw30': 0.1526, 'twS': 0.2855, 'any7': 0.0256, 'any30': 0.1526, 'anyS': 0.3936, 'debutS': 0.3518}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,19 +82,19 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 333/351 board 333/351"
+   "detail": "latest 335/353 board 335/353"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "39 vs 39"
+   "detail": "42 vs 42"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2026-12-14', 'board': '2026-12-14', 'why': '2026-12-14', 'profile_edge': '2026-12-14', 'rosters': '2026-12-14'}"
+   "detail": "{'latest': '2026-12-15', 'board': '2026-12-15', 'why': '2026-12-15', 'profile_edge': '2026-12-15', 'rosters': '2026-12-15'}"
   },
   {
    "key": "why_reproduces_published",
@@ -118,7 +118,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "2"
+   "detail": "3"
   }
  ]
 }
