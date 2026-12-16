@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-15T14:25:57.194063+00:00",
- "data_date": "2026-12-15",
+ "generated_at": "2026-12-16T05:17:14.501115+00:00",
+ "data_date": "2026-12-16",
  "passed": true,
  "n": 19,
  "failed_severe": 0,
- "warnings": 1,
+ "warnings": 2,
  "checks": [
   {
    "key": "duplicate_player_game",
@@ -34,19 +34,19 @@
    "key": "lee_games_match_processed",
    "ok": true,
    "severity": "severe",
-   "detail": "13 vs 13"
+   "detail": "14 vs 14"
   },
   {
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "13 < 13"
+   "detail": "14 < 13"
   },
   {
    "key": "shot_coordinates_complete",
-   "ok": true,
+   "ok": false,
    "severity": "warn",
-   "detail": "[]"
+   "detail": "[('2026-12-15', 0, 9)]"
   },
   {
    "key": "shot_makes_le_fgm",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0117, 'tw30': 0.1526, 'twS': 0.2855, 'any7': 0.0256, 'any30': 0.1526, 'anyS': 0.3936, 'debutS': 0.3518}"
+   "detail": "{'tw7': 0.01, 'tw30': 0.1243, 'twS': 0.2556, 'any7': 0.0217, 'any30': 0.1244, 'anyS': 0.373, 'debutS': 0.3238}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0117, 'tw30': 0.1526, 'twS': 0.2855, 'any7': 0.0256, 'any30': 0.1526, 'anyS': 0.3936, 'debutS': 0.3518}"
+   "detail": "{'tw7': 0.01, 'tw30': 0.1243, 'twS': 0.2556, 'any7': 0.0217, 'any30': 0.1244, 'anyS': 0.373, 'debutS': 0.3238}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,19 +82,19 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 335/353 board 335/353"
+   "detail": "latest 336/354 board 336/354"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "42 vs 42"
+   "detail": "47 vs 47"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2026-12-15', 'board': '2026-12-15', 'why': '2026-12-15', 'profile_edge': '2026-12-15', 'rosters': '2026-12-15'}"
+   "detail": "{'latest': '2026-12-16', 'board': '2026-12-16', 'why': '2026-12-16', 'profile_edge': '2026-12-16', 'rosters': '2026-12-16'}"
   },
   {
    "key": "why_reproduces_published",
@@ -118,7 +118,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "3"
+   "detail": "1"
   }
  ]
 }
