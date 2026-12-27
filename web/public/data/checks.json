@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T17:37:21.456327+00:00",
- "data_date": "2026-12-27",
+ "generated_at": "2026-12-27T22:40:06.894291+00:00",
+ "data_date": "2026-12-28",
  "passed": true,
  "n": 22,
  "failed_severe": 0,
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0171, 'tw30': 0.1172, 'twS': 0.2018, 'any7': 0.0187, 'any30': 0.1172, 'anyS': 0.292, 'debutS': 0.2602}"
+   "detail": "{'tw7': 0.0175, 'tw30': 0.1162, 'twS': 0.1968, 'any7': 0.0185, 'any30': 0.1162, 'anyS': 0.2837, 'debutS': 0.2526}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0171, 'tw30': 0.1172, 'twS': 0.2018, 'any7': 0.0187, 'any30': 0.1172, 'anyS': 0.292, 'debutS': 0.2602}"
+   "detail": "{'tw7': 0.0175, 'tw30': 0.1162, 'twS': 0.1968, 'any7': 0.0185, 'any30': 0.1162, 'anyS': 0.2837, 'debutS': 0.2526}"
   },
   {
    "key": "board_probability_nesting",
@@ -88,25 +88,25 @@
    "key": "ten_day_up_to_date",
    "ok": true,
    "severity": "warn",
-   "detail": "2026-12-27"
+   "detail": "2026-12-28"
   },
   {
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 341/360 board 341/360"
+   "detail": "latest 342/361 board 342/361"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "46 vs 46"
+   "detail": "48 vs 48"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2026-12-27', 'board': '2026-12-27', 'why': '2026-12-27', 'profile_edge': '2026-12-27', 'rosters': '2026-12-27'}"
+   "detail": "{'latest': '2026-12-28', 'board': '2026-12-28', 'why': '2026-12-28', 'profile_edge': '2026-12-28', 'rosters': '2026-12-28'}"
   },
   {
    "key": "why_reproduces_published",
@@ -136,7 +136,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "6"
+   "detail": "7"
   }
  ]
 }
