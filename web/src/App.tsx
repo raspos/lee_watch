@@ -257,7 +257,7 @@ function Pending() {
 function LastNext({ latest, games }: { latest: Latest | null; games: Game[] }) {
   const lang = useLang();
   const g = games[games.length - 1];
-  const nx = latest?.next_games?.[0];
+  const nx = latest?.next_games?.find((x) => new Date(x.date).getTime() > Date.now());
   return (
     <section className="sec light tight">
       <div className="wrap two">

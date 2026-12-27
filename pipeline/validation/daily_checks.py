@@ -92,6 +92,8 @@ def main():
         check("tracker_within_cap", rost["filled"] <= rost["total_slots"], True, f"{rost['filled']}/{rost['total_slots']}")
         check("tracker_vs_model_open_slots", model_open is not None and abs((rost["total_slots"] - rost["filled"]) - model_open) <= 3, False,
               f"tracker open {rost['total_slots'] - rost['filled']} vs model input {model_open}")
+    nxt = latest.get("next_games") or []
+    check("next_game_in_future", all(pd.Timestamp(x["date"]) > pd.Timestamp(latest["updated_at"]) for x in nxt), True, [x["date"] for x in nxt][:3])
     # freshness: a scheduled Lee game that ended >36 h before the data date but is missing
     sched = [x for x in (latest.get("past_schedule") or [])]
     lag = (pd.Timestamp(d) - pd.Timestamp(latest["last_game"])).days if latest.get("last_game") else None

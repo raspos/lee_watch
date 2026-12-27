@@ -85,3 +85,11 @@ def test_numpy_reproduction_script():
     latest = json.loads((WEB / "latest.json").read_text(encoding="utf-8"))
     if x["data_date"] == latest["data_date"]:
         assert abs(max(p, p30, latest["lee"].get("tw7") or 0) - latest["lee"]["twS"]) < 5e-5
+
+
+def test_next_games_exclude_past_games_left_as_scheduled():
+    from datetime import datetime, timezone
+    from pipeline.publishing.export import upcoming
+    s = [dict(date="2026-12-31T20:00:00Z"), dict(date="2026-11-21T01:00:00Z"), dict(date="2026-12-29T23:00:00Z")]
+    got = [g["date"] for g in upcoming(s, datetime(2026, 12, 27, tzinfo=timezone.utc))]
+    assert got == ["2026-12-29T23:00:00Z", "2026-12-31T20:00:00Z"]

@@ -162,6 +162,12 @@ def headline(g, prev_games, d_tw, first):
     return (f"{pts}득점 {reb}리바운드 {ast}어시스트", f"{pts} pts, {reb} reb, {ast} ast")
 
 
+def upcoming(sched, now):
+    """Games that have not started yet, soonest first. The official schedule leaves some finished games at
+    gameStatus 1 ("scheduled"), so the start time decides (2026-12-27: a Nov 21 game was shown as next)."""
+    return sorted((g for g in sched if pd.Timestamp(g["date"]) > pd.Timestamp(now)), key=lambda g: g["date"])
+
+
 def main():
     now = datetime.now(timezone.utc)
     S = pd.read_parquet(PROC / "snapshots.parquet")
@@ -484,6 +490,7 @@ def main():
                                       away_name=f'{g["awayTeam"]["teamCity"]} {g["awayTeam"]["teamName"]}'))
     except Exception as e:
         print("schedule", e)
+    sched = upcoming(sched, now)
     lp = lee_now.iloc[0] if len(lee_now) else None
     prev_pub = lee_log[lee_log.data_date < today.strftime("%Y-%m-%d")]
     latest_json = dict(updated_at=now.isoformat(), data_date=today, last_game=games[-1]["date"] if games else None,
@@ -498,7 +505,7 @@ def main():
                            prev_twS=r(prev_pub.twS.iloc[-1]) if len(prev_pub) else None,
                            prev_date=prev_pub.data_date.iloc[-1] if len(prev_pub) else None,
                            days_to_deadline=int((pd.Timestamp(REGIME[CURRENT]["deadline"]) - today).days)),
-                       next_games=sched[:3], consistency_violations=viol, phase="THE CHASE")
+                       next_games=sched[:5], consistency_violations=viol, phase="THE CHASE")
     jdump("latest.json", latest_json)
     # Explain the exact frozen M2 prediction, not a heuristic score or a historical base rate.
     # The reference is the fitted intercept (all standardized design columns = 0).
