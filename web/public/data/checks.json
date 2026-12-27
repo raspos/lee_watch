@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T04:55:17.417098+00:00",
- "data_date": "2026-12-26",
+ "generated_at": "2026-12-27T17:37:21.456327+00:00",
+ "data_date": "2026-12-27",
  "passed": true,
  "n": 22,
  "failed_severe": 0,
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0153, 'tw30': 0.1171, 'twS': 0.2085, 'any7': 0.0178, 'any30': 0.1171, 'anyS': 0.3003, 'debutS': 0.2723}"
+   "detail": "{'tw7': 0.0171, 'tw30': 0.1172, 'twS': 0.2018, 'any7': 0.0187, 'any30': 0.1172, 'anyS': 0.292, 'debutS': 0.2602}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0153, 'tw30': 0.1171, 'twS': 0.2085, 'any7': 0.0178, 'any30': 0.1171, 'anyS': 0.3003, 'debutS': 0.2723}"
+   "detail": "{'tw7': 0.0171, 'tw30': 0.1172, 'twS': 0.2018, 'any7': 0.0187, 'any30': 0.1172, 'anyS': 0.292, 'debutS': 0.2602}"
   },
   {
    "key": "board_probability_nesting",
@@ -88,7 +88,7 @@
    "key": "ten_day_up_to_date",
    "ok": true,
    "severity": "warn",
-   "detail": "2026-12-26"
+   "detail": "2026-12-27"
   },
   {
    "key": "population_counts",
@@ -100,13 +100,13 @@
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "45 vs 45"
+   "detail": "46 vs 46"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2026-12-26', 'board': '2026-12-26', 'why': '2026-12-26', 'profile_edge': '2026-12-26', 'rosters': '2026-12-26'}"
+   "detail": "{'latest': '2026-12-27', 'board': '2026-12-27', 'why': '2026-12-27', 'profile_edge': '2026-12-27', 'rosters': '2026-12-27'}"
   },
   {
    "key": "why_reproduces_published",
@@ -124,7 +124,7 @@
    "key": "tracker_vs_model_open_slots",
    "ok": false,
    "severity": "warn",
-   "detail": "tracker open 0 vs model input 9.0"
+   "detail": "tracker open 0 vs model input 10.0"
   },
   {
    "key": "next_game_in_future",
@@ -136,7 +136,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "5"
+   "detail": "6"
   }
  ]
 }
