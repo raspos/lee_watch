@@ -18,7 +18,7 @@ export type Game = {
   game_type: string; min: number; pts: number; reb: number; oreb: number; dreb: number; ast: number; stl: number; blk: number;
   tov: number; pf: number; fgm: number; fga: number; fg3m: number; fg3a: number; ftm: number; fta: number; pm: number; ts: number | null;
   tw_pre: number | null; tw_post: number | null; any_pre: number | null; any_post: number | null; d_tw: number | null;
-  headline_ko: string; headline_en: string; contrib: Contrib[] | null; pred_type: string; shots: Shot[];
+  headline_ko: string; headline_en: string; contrib: Contrib[] | null; pred_type: string; shots: Shot[]; event?: string | null;
 };
 export type Hist = { date: string; type: string; version: string; twS: number | null; lo: number | null; hi: number | null; anyS: number | null; rank: number | null; pool: number };
 export type ProbFile = { history: Hist[]; events: { date: string; ko: string; en: string; detail?: string }[]; key_dates: { date: string; ko: string; en: string }[]; launch: string };

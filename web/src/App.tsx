@@ -264,7 +264,7 @@ function LastNext({ latest, games }: { latest: Latest | null; games: Game[] }) {
         {g && (
           <div className="card-dark">
             <div className="cd-kicker">{tr(lang, "최근 경기", "LAST GAME")} · GAME {String(g.n).padStart(2, "0")}</div>
-            <div className="cd-title">{fmtDate(g.date, lang)} {g.home ? "vs" : "@"} {g.opp_name}</div>
+            <div className="cd-title">{fmtDate(g.date, lang)} {g.home || g.event ? "vs" : "@"} {g.opp_name}{g.event === "winter_showcase" && <span className="g-event">{tr(lang, "윈터 쇼케이스", "Winter Showcase")}</span>}</div>
             <div className="cd-score">{g.wl} {g.team_pts}–{g.opp_pts}</div>
             <div className="statline">
               <Stat v={g.pts} k={tr(lang, "득점", "PTS")} /><Stat v={g.reb} k={tr(lang, "리바운드", "REB")} /><Stat v={g.ast} k={tr(lang, "어시스트", "AST")} />
@@ -300,7 +300,7 @@ function Journey({ games, banner, now }: { games: Game[]; banner?: Photo; now?: 
             <article className="game" key={g.game_id}>
               <header>
                 <div className="g-no">GAME {String(g.n).padStart(2, "0")}</div>
-                <div className="g-when">{fmtDate(g.date, lang)} · {g.home ? "vs" : "@"} {g.opp_name}</div>
+                <div className="g-when">{fmtDate(g.date, lang)} · {g.home || g.event ? "vs" : "@"} {g.opp_name}{g.event === "winter_showcase" && <span className="g-event">{tr(lang, "윈터 쇼케이스", "Winter Showcase")}</span>}</div>
                 <div className={`g-res ${g.wl === "W" ? "w" : "l"}`}>{g.wl} {g.team_pts}–{g.opp_pts}</div>
               </header>
               <h3 className="g-head">{lang === "ko" ? g.headline_ko : g.headline_en}</h3>

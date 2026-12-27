@@ -162,6 +162,16 @@ def headline(g, prev_games, d_tw, first):
     return (f"{pts}득점 {reb}리바운드 {ast}어시스트", f"{pts} pts, {reb} reb, {ast} ast")
 
 
+WINTER_SHOWCASE_ARENA = "Orange County Convention Center"  # neutral site, Orlando; games count as regular season
+
+
+def winter_showcase_ids(schedule):
+    """Game IDs played at the Winter Showcase. The league logs them as ordinary regular-season games
+    with nominal home/away teams, so the venue in the official schedule identifies them."""
+    return {g["gameId"] for d in schedule["leagueSchedule"]["gameDates"] for g in d["games"]
+            if g.get("arenaName") == WINTER_SHOWCASE_ARENA and g["gameDateTimeUTC"][5:7] == "12"}
+
+
 def upcoming(sched, now):
     """Games that have not started yet, soonest first. The official schedule leaves some finished games at
     gameStatus 1 ("scheduled"), so the start time decides (2026-12-27: a Nov 21 game was shown as next)."""
@@ -297,6 +307,14 @@ def main():
             print("shots", st, e)
     for g in games:
         g["shots"] = [s for s in shots if s["g"] == g["game_id"]]
+    try:
+        ws = winter_showcase_ids(gl("scheduleleaguev2", {"LeagueID": "20", "Season": CURRENT}, "schedule", f"gl_{CURRENT}", refresh=True))
+    except Exception as e:  # keep the labels already published
+        print("winter showcase labels", e)
+        old = WEB / "lee-games.json"
+        ws = {x["game_id"] for x in json.loads(old.read_text(encoding="utf-8"))["games"] if x.get("event") == "winter_showcase"} if old.exists() else set()
+    for g in games:
+        g["event"] = "winter_showcase" if g["game_id"] in ws else None
     jdump("lee-games.json", dict(season=CURRENT, games=games))
 
     # probability history

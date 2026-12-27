@@ -93,3 +93,12 @@ def test_next_games_exclude_past_games_left_as_scheduled():
     s = [dict(date="2026-12-31T20:00:00Z"), dict(date="2026-11-21T01:00:00Z"), dict(date="2026-12-29T23:00:00Z")]
     got = [g["date"] for g in upcoming(s, datetime(2026, 12, 27, tzinfo=timezone.utc))]
     assert got == ["2026-12-29T23:00:00Z", "2026-12-31T20:00:00Z"]
+
+
+def test_winter_showcase_label_uses_venue_and_month():
+    from pipeline.publishing.export import winter_showcase_ids
+    g = lambda i, a, d: dict(gameId=i, arenaName=a, gameDateTimeUTC=d)
+    s = dict(leagueSchedule=dict(gameDates=[dict(games=[
+        g("2022600007", "Orange County Convention Center", "2026-12-20T01:00:00Z"),
+        g("2022600051", "Chiles Center", "2026-12-29T23:00:00Z")])]))
+    assert winter_showcase_ids(s) == {"2022600007"}
