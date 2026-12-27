@@ -302,10 +302,10 @@ function Journey({ games, banner, now }: { games: Game[]; banner?: Photo; now?: 
             <article className="game" key={g.game_id}>
               <header>
                 <div className="g-no">GAME {String(g.n).padStart(2, "0")}</div>
-                <div className="g-when">{fmtDate(g.date, lang)} · {g.home || g.event ? "vs" : "@"} {g.opp_name}{g.event === "winter_showcase" && <span className="g-event">{tr(lang, "윈터 쇼케이스", "Winter Showcase")}</span>}</div>
+                <div className="g-when">{fmtDate(g.date, lang)} · {g.home || g.event ? "vs" : "@"} {g.opp_name}</div>
                 <div className={`g-res ${g.wl === "W" ? "w" : "l"}`}>{g.wl} {g.team_pts}–{g.opp_pts}</div>
               </header>
-              <h3 className="g-head">{lang === "ko" ? g.headline_ko : g.headline_en}</h3>
+              <h3 className="g-head">{lang === "ko" ? g.headline_ko : g.headline_en}{g.event === "winter_showcase" && <span className="g-event">{tr(lang, "윈터 쇼케이스", "Winter Showcase")}</span>}</h3>
               <div className="statline light">
                 <Stat v={g.pts} k={tr(lang, "득점", "PTS")} /><Stat v={g.reb} k={tr(lang, "리바", "REB")} /><Stat v={g.ast} k={tr(lang, "어시", "AST")} />
                 <Stat v={`${g.fg3m}/${g.fg3a}`} k="3PT" /><Stat v={g.min} k={tr(lang, "분", "MIN")} />
