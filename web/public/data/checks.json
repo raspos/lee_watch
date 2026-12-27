@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-27T04:24:09.386729+00:00",
+ "generated_at": "2026-12-27T04:55:17.417098+00:00",
  "data_date": "2026-12-26",
  "passed": true,
- "n": 20,
+ "n": 22,
  "failed_severe": 0,
  "warnings": 1,
  "checks": [
@@ -77,6 +77,18 @@
    "ok": true,
    "severity": "severe",
    "detail": ""
+  },
+  {
+   "key": "ten_day_base_rate_valid",
+   "ok": true,
+   "severity": "severe",
+   "detail": "{'rate': 0.0641, 'lo': 0.0553, 'hi': 0.0742, 'signed': 167, 'player_seasons': 2604}"
+  },
+  {
+   "key": "ten_day_up_to_date",
+   "ok": true,
+   "severity": "warn",
+   "detail": "2026-12-26"
   },
   {
    "key": "population_counts",
