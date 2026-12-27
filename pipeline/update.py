@@ -72,6 +72,13 @@ def main():
     export.main()
     og.main()
     try:
+        from pipeline.publishing import ten_day
+        ten_day.main()
+    except Exception as e:  # separate product: a failure hides the card (date mismatch), never blocks v1.0
+        import traceback
+        traceback.print_exc()
+        print("10-day export failed:", e)
+    try:
         from pipeline.publishing import datalab
         from pipeline.validation import summary
         datalab.main()

@@ -6,6 +6,7 @@ import Court from "./components/Court";
 import { WhyCard, LabPage } from "./DataLab";
 import { Edge } from "./Edge";
 import Visitors from "./Visitors";
+import TenDay from "./TenDay";
 
 type Photos = { items: Photo[]; missing_eras: { era: string; note_ko: string }[] };
 
@@ -52,6 +53,7 @@ export default function App() {
       <main>
         <Trend latest={latest} prob={prob} games={games?.games || []} />
         <WhyCard latest={latest} />
+        <TenDay latest={latest} />
         <LastNext latest={latest} games={games?.games || []} />
         <Journey games={games?.games || []} banner={nat[0]} now={latest} />
         <Edge data={profile as any} />

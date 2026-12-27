@@ -74,6 +74,11 @@ def main():
     bad = [p["name"] for p in board["players"] for a, b in chain if p.get(a) is not None and p.get(b) is not None and p[a] > p[b] + 5e-5]
     check("board_probability_nesting", not bad, True, bad[:5])
     check("board_probability_range", all(all(v is None or 0 <= v <= 1 for v in (p.get("twS"), p.get("anyS"))) for p in board["players"]), True)
+    # 10-day card: observed historical rate only
+    td = load("ten-day.json")
+    b = (td or {}).get("base")
+    check("ten_day_base_rate_valid", b is None or (0 <= b["lo"] <= b["rate"] <= b["hi"] <= 1 and b["signed"] <= b["player_seasons"]), True, b)
+    check("ten_day_up_to_date", bool(td) and td["data_date"] == d, False, (td or {}).get("data_date"))
     # ranks and populations
     n_tw = sum(1 for p in board["players"] if p.get("twS") is not None)
     n_any = sum(1 for p in board["players"] if p.get("anyS") is not None)

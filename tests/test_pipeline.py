@@ -102,3 +102,14 @@ def test_winter_showcase_label_uses_venue_and_month():
         g("2022600007", "Orange County Convention Center", "2026-12-20T01:00:00Z"),
         g("2022600051", "Chiles Center", "2026-12-29T23:00:00Z")])]))
     assert winter_showcase_ids(s) == {"2022600007"}
+
+
+def test_ten_day_outcome_window():
+    from pipeline.models.ten_day import outcome
+    ts = pd.Timestamp
+    D = pd.DataFrame(dict(PLAYER_ID=[1, 1, 2, 3], season=["2024-25"] * 4, landmark=[ts("2024-12-20"), ts("2025-01-20"), ts("2024-12-20"), ts("2024-12-20")],
+                          days_to_end=[114, 83, 114, 114]))
+    m = pd.DataFrame(dict(PLAYER_ID=[1, 2, 3], event=["sign_ten_day", "sign_ten_day", "sign_two_way"],
+                          date=[ts("2025-01-10"), ts("2024-12-28"), ts("2025-02-01")]))
+    # counted from Jan 5; already signed before the landmark -> 0; hardship deal before Jan 5 -> 0; two-way is not a 10-day deal
+    assert outcome(D, m).tolist() == [1, 0, 0, 0]

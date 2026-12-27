@@ -468,3 +468,12 @@ ul.dl { list-style: none; padding: 0; margin: 0; } ul.dl li { display: grid; gri
 .sb-foot .stale { color: #ff9b5e; }
 
 .g-event { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: #fff; font-family: var(--sans); font-size: 11px; font-weight: 700; vertical-align: middle; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- 10-day contract */
+.tenday { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px 32px; align-items: center; background: var(--white); border-top: 4px solid var(--orange); border-radius: 12px; padding: 22px 24px; }
+.td-num { font-family: var(--cond); font-weight: 700; font-size: clamp(56px, 8vw, 88px); line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
+.td-sub { margin: 6px 0 0; font-size: 14px; color: var(--ink2); word-break: keep-all; }
+.td-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.td-side dt { font-size: 13px; color: var(--ink2); word-break: keep-all; } .td-side dd { margin: 2px 0 0; font-family: var(--cond); font-size: 28px; font-weight: 700; }
+.td-note { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 760px) { .tenday { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; } }
