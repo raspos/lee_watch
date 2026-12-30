@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T23:57:00.988187+00:00",
+ "generated_at": "2026-12-30T18:44:16.006151+00:00",
  "data_date": "2026-12-30",
  "passed": true,
  "n": 22,
@@ -34,13 +34,13 @@
    "key": "lee_games_match_processed",
    "ok": true,
    "severity": "severe",
-   "detail": "16 vs 16"
+   "detail": "17 vs 17"
   },
   {
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "16 < 16"
+   "detail": "17 < 16"
   },
   {
    "key": "shot_coordinates_complete",
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0174, 'tw30': 0.1143, 'twS': 0.1871, 'any7': 0.0181, 'any30': 0.1143, 'anyS': 0.2674, 'debutS': 0.2377}"
+   "detail": "{'tw7': 0.0059, 'tw30': 0.1136, 'twS': 0.1906, 'any7': 0.0194, 'any30': 0.1136, 'anyS': 0.2923, 'debutS': 0.2468}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0174, 'tw30': 0.1143, 'twS': 0.1871, 'any7': 0.0181, 'any30': 0.1143, 'anyS': 0.2674, 'debutS': 0.2377}"
+   "detail": "{'tw7': 0.0059, 'tw30': 0.1136, 'twS': 0.1906, 'any7': 0.0194, 'any30': 0.1136, 'anyS': 0.2923, 'debutS': 0.2468}"
   },
   {
    "key": "board_probability_nesting",
@@ -94,13 +94,13 @@
    "key": "population_counts",
    "ok": true,
    "severity": "severe",
-   "detail": "latest 344/363 board 344/363"
+   "detail": "latest 346/365 board 346/365"
   },
   {
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "54 vs 54"
+   "detail": "52 vs 52"
   },
   {
    "key": "json_dates_match",
@@ -136,7 +136,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "9"
+   "detail": "1"
   }
  ]
 }
