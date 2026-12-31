@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T18:44:16.006151+00:00",
+ "generated_at": "2026-12-31T00:00:32.040542+00:00",
  "data_date": "2026-12-30",
  "passed": true,
  "n": 22,
@@ -40,7 +40,7 @@
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "17 < 16"
+   "detail": "17 < 17"
   },
   {
    "key": "shot_coordinates_complete",
