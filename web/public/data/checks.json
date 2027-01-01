@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-31T23:53:55.687980+00:00",
+ "generated_at": "2027-01-01T19:04:01.025065+00:00",
  "data_date": "2027-01-01",
  "passed": true,
  "n": 22,
  "failed_severe": 0,
- "warnings": 2,
+ "warnings": 1,
  "checks": [
   {
    "key": "duplicate_player_game",
@@ -40,13 +40,13 @@
    "key": "lee_games_not_fewer_than_published",
    "ok": true,
    "severity": "severe",
-   "detail": "18 < 17"
+   "detail": "18 < 18"
   },
   {
    "key": "shot_coordinates_complete",
-   "ok": false,
+   "ok": true,
    "severity": "warn",
-   "detail": "[('2026-12-31', 0, 7)]"
+   "detail": "[]"
   },
   {
    "key": "shot_makes_le_fgm",
@@ -100,7 +100,7 @@
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "59 vs 59"
+   "detail": "60 vs 60"
   },
   {
    "key": "json_dates_match",
