@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T00:06:51.841016+00:00",
+ "generated_at": "2027-01-02T17:37:32.178621+00:00",
  "data_date": "2027-01-02",
  "passed": true,
  "n": 22,
@@ -100,7 +100,7 @@
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "61 vs 61"
+   "detail": "62 vs 62"
   },
   {
    "key": "json_dates_match",
