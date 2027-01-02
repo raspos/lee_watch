@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T19:04:01.025065+00:00",
- "data_date": "2027-01-01",
+ "generated_at": "2027-01-02T00:06:51.841016+00:00",
+ "data_date": "2027-01-02",
  "passed": true,
  "n": 22,
  "failed_severe": 0,
@@ -58,13 +58,13 @@
    "key": "lee_probability_range",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0071, 'tw30': 0.0912, 'twS': 0.1585, 'any7': 0.0168, 'any30': 0.0912, 'anyS': 0.2577, 'debutS': 0.2113}"
+   "detail": "{'tw7': 0.007, 'tw30': 0.0904, 'twS': 0.1544, 'any7': 0.0166, 'any30': 0.0904, 'anyS': 0.25, 'debutS': 0.2047}"
   },
   {
    "key": "lee_probability_nesting",
    "ok": true,
    "severity": "severe",
-   "detail": "{'tw7': 0.0071, 'tw30': 0.0912, 'twS': 0.1585, 'any7': 0.0168, 'any30': 0.0912, 'anyS': 0.2577, 'debutS': 0.2113}"
+   "detail": "{'tw7': 0.007, 'tw30': 0.0904, 'twS': 0.1544, 'any7': 0.0166, 'any30': 0.0904, 'anyS': 0.25, 'debutS': 0.2047}"
   },
   {
    "key": "board_probability_nesting",
@@ -82,13 +82,13 @@
    "key": "ten_day_base_rate_valid",
    "ok": true,
    "severity": "severe",
-   "detail": "{'rate': 0.0639, 'lo': 0.0552, 'hi': 0.0737, 'signed': 172, 'player_seasons': 2693}"
+   "detail": "{'rate': 0.0609, 'lo': 0.0524, 'hi': 0.0707, 'signed': 161, 'player_seasons': 2644}"
   },
   {
    "key": "ten_day_up_to_date",
    "ok": true,
    "severity": "warn",
-   "detail": "2027-01-01"
+   "detail": "2027-01-02"
   },
   {
    "key": "population_counts",
@@ -100,13 +100,13 @@
    "key": "lee_rank_consistent",
    "ok": true,
    "severity": "severe",
-   "detail": "60 vs 60"
+   "detail": "61 vs 61"
   },
   {
    "key": "json_dates_match",
    "ok": true,
    "severity": "severe",
-   "detail": "{'latest': '2027-01-01', 'board': '2027-01-01', 'why': '2027-01-01', 'profile_edge': '2027-01-01', 'rosters': '2027-01-01'}"
+   "detail": "{'latest': '2027-01-02', 'board': '2027-01-02', 'why': '2027-01-02', 'profile_edge': '2027-01-02', 'rosters': '2027-01-02'}"
   },
   {
    "key": "why_reproduces_published",
@@ -136,7 +136,7 @@
    "key": "data_freshness_days_since_last_game",
    "ok": true,
    "severity": "warn",
-   "detail": "1"
+   "detail": "2"
   }
  ]
 }
